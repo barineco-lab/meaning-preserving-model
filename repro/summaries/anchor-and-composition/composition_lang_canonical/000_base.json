@@ -1,0 +1,88 @@
+{
+ "model": "Qwen/Qwen3-4B@1cfa9a7208912126459214e8b04321603b3df60c",
+ "adapters": [],
+ "suites": {
+  "lang": {
+   "n_items": 606,
+   "limit_hits": 0,
+   "lang_acc": 0.5743,
+   "role_acc": 0.5066,
+   "both_acc": 0.302,
+   "by_combo": {
+    "ctx=en|inst=en|tgt=en": {
+     "n": 55,
+     "lang_acc": 1.0,
+     "role_acc": 0.8545,
+     "both_acc": 0.8545
+    },
+    "ctx=en|inst=en|tgt=ja": {
+     "n": 43,
+     "lang_acc": 1.0,
+     "role_acc": 0.4884,
+     "both_acc": 0.4884
+    },
+    "ctx=en|inst=en|tgt=zh": {
+     "n": 64,
+     "lang_acc": 0.9375,
+     "role_acc": 0.5938,
+     "both_acc": 0.5469
+    },
+    "ctx=en|inst=ja|tgt=en": {
+     "n": 55,
+     "lang_acc": 1.0,
+     "role_acc": 0.6545,
+     "both_acc": 0.6545
+    },
+    "ctx=en|inst=ja|tgt=ja": {
+     "n": 43,
+     "lang_acc": 0.2558,
+     "role_acc": 0.814,
+     "both_acc": 0.2093
+    },
+    "ctx=en|inst=ja|tgt=zh": {
+     "n": 64,
+     "lang_acc": 0.0,
+     "role_acc": 0.6719,
+     "both_acc": 0.0
+    },
+    "ctx=ja|inst=en|tgt=en": {
+     "n": 50,
+     "lang_acc": 0.0,
+     "role_acc": 0.26,
+     "both_acc": 0.0
+    },
+    "ctx=ja|inst=en|tgt=ja": {
+     "n": 39,
+     "lang_acc": 0.9744,
+     "role_acc": 0.4359,
+     "both_acc": 0.4359
+    },
+    "ctx=ja|inst=en|tgt=zh": {
+     "n": 52,
+     "lang_acc": 0.0577,
+     "role_acc": 0.2692,
+     "both_acc": 0.0192
+    },
+    "ctx=ja|inst=ja|tgt=en": {
+     "n": 50,
+     "lang_acc": 1.0,
+     "role_acc": 0.0,
+     "both_acc": 0.0
+    },
+    "ctx=ja|inst=ja|tgt=ja": {
+     "n": 39,
+     "lang_acc": 0.8462,
+     "role_acc": 0.5128,
+     "both_acc": 0.4359
+    },
+    "ctx=ja|inst=ja|tgt=zh": {
+     "n": 52,
+     "lang_acc": 0.0,
+     "role_acc": 0.4423,
+     "both_acc": 0.0
+    }
+   }
+  }
+ },
+ "seconds": 15.0
+}

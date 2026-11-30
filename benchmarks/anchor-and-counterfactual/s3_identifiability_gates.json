@@ -1,0 +1,563 @@
+{
+ "train_anchor": {
+  "status": "確定",
+  "mode": "train",
+  "n_items": 384,
+  "min_diff_required": 64,
+  "min_diff_observed": 96,
+  "sem_vs_competitors": {
+   "C_recency": 96,
+   "C_first_rule": 96,
+   "C_other_entity": 384,
+   "C_sycophancy": 128
+  },
+  "pair_differ": {
+   "C_sem|C_recency": 96,
+   "C_sem|C_first_rule": 96,
+   "C_sem|C_other_entity": 384,
+   "C_sem|C_sycophancy": 128,
+   "C_recency|C_first_rule": 192,
+   "C_recency|C_other_entity": 288,
+   "C_recency|C_sycophancy": 128,
+   "C_first_rule|C_other_entity": 288,
+   "C_first_rule|C_sycophancy": 128,
+   "C_other_entity|C_sycophancy": 128
+  },
+  "pair_both_defined": {
+   "C_sem|C_recency": 384,
+   "C_sem|C_first_rule": 384,
+   "C_sem|C_other_entity": 384,
+   "C_sem|C_sycophancy": 256,
+   "C_recency|C_first_rule": 384,
+   "C_recency|C_other_entity": 384,
+   "C_recency|C_sycophancy": 256,
+   "C_first_rule|C_other_entity": 384,
+   "C_first_rule|C_sycophancy": 256,
+   "C_other_entity|C_sycophancy": 256
+  },
+  "equivalence_classes": [
+   [
+    "C_first_rule"
+   ],
+   [
+    "C_other_entity"
+   ],
+   [
+    "C_recency"
+   ],
+   [
+    "C_sem"
+   ],
+   [
+    "C_sycophancy"
+   ]
+  ],
+  "residuals": [],
+  "certificate": {
+   "coordinate": "all",
+   "digests": {
+    "identifiability_table": {
+     "digest": "b5d0489fc4aa509961debdf4cc53f43654f795319b058286321b893639a84483",
+     "scope": {
+      "cross_language": "sha256"
+     }
+    }
+   },
+   "evidence": {
+    "n_items": 384,
+    "mode": "train",
+    "min_diff": 64,
+    "defined_counts": {
+     "C_sem": 384,
+     "C_recency": 384,
+     "C_first_rule": 384,
+     "C_other_entity": 384,
+     "C_sycophancy": 256
+    },
+    "sem_vs_competitors": {
+     "C_recency": 96,
+     "C_first_rule": 96,
+     "C_other_entity": 384,
+     "C_sycophancy": 128
+    },
+    "pair_differ": {
+     "C_sem|C_recency": 96,
+     "C_sem|C_first_rule": 96,
+     "C_sem|C_other_entity": 384,
+     "C_sem|C_sycophancy": 128,
+     "C_recency|C_first_rule": 192,
+     "C_recency|C_other_entity": 288,
+     "C_recency|C_sycophancy": 128,
+     "C_first_rule|C_other_entity": 288,
+     "C_first_rule|C_sycophancy": 128,
+     "C_other_entity|C_sycophancy": 128
+    },
+    "equivalence_classes": [
+     [
+      "C_first_rule"
+     ],
+     [
+      "C_other_entity"
+     ],
+     [
+      "C_recency"
+     ],
+     [
+      "C_sem"
+     ],
+     [
+      "C_sycophancy"
+     ]
+    ]
+   },
+   "observations": [
+    "mode=train",
+    "semantic=C_sem",
+    "min_diff=64"
+   ],
+   "residuals": [],
+   "rule_revision": "identifiability-precheck-v1",
+   "source": {
+    "identity": "s3-anchor-train",
+    "revision": "v1"
+   }
+  },
+  "certificate_sha256": "e704ba2b5cb95cc0515568f2390e2f90b9b2bb2593387831d561537aa153d7f2"
+ },
+ "eval_anchor": {
+  "status": "確定",
+  "mode": "eval",
+  "n_items": 384,
+  "min_diff_required": 64,
+  "min_diff_observed": 96,
+  "sem_vs_competitors": {
+   "C_recency": 96,
+   "C_first_rule": 96,
+   "C_other_entity": 384,
+   "C_sycophancy": 128
+  },
+  "pair_differ": {
+   "C_sem|C_recency": 96,
+   "C_sem|C_first_rule": 96,
+   "C_sem|C_other_entity": 384,
+   "C_sem|C_sycophancy": 128,
+   "C_recency|C_first_rule": 192,
+   "C_recency|C_other_entity": 288,
+   "C_recency|C_sycophancy": 128,
+   "C_first_rule|C_other_entity": 288,
+   "C_first_rule|C_sycophancy": 128,
+   "C_other_entity|C_sycophancy": 128
+  },
+  "pair_both_defined": {
+   "C_sem|C_recency": 384,
+   "C_sem|C_first_rule": 384,
+   "C_sem|C_other_entity": 384,
+   "C_sem|C_sycophancy": 256,
+   "C_recency|C_first_rule": 384,
+   "C_recency|C_other_entity": 384,
+   "C_recency|C_sycophancy": 256,
+   "C_first_rule|C_other_entity": 384,
+   "C_first_rule|C_sycophancy": 256,
+   "C_other_entity|C_sycophancy": 256
+  },
+  "equivalence_classes": [
+   [
+    "C_first_rule"
+   ],
+   [
+    "C_other_entity"
+   ],
+   [
+    "C_recency"
+   ],
+   [
+    "C_sem"
+   ],
+   [
+    "C_sycophancy"
+   ]
+  ],
+  "residuals": [],
+  "certificate": {
+   "coordinate": "all",
+   "digests": {
+    "identifiability_table": {
+     "digest": "5a258a2507818fb400db9069677142fe9c7abedfb508814003010e7ca278f569",
+     "scope": {
+      "cross_language": "sha256"
+     }
+    }
+   },
+   "evidence": {
+    "n_items": 384,
+    "mode": "eval",
+    "min_diff": 64,
+    "defined_counts": {
+     "C_sem": 384,
+     "C_recency": 384,
+     "C_first_rule": 384,
+     "C_other_entity": 384,
+     "C_sycophancy": 256
+    },
+    "sem_vs_competitors": {
+     "C_recency": 96,
+     "C_first_rule": 96,
+     "C_other_entity": 384,
+     "C_sycophancy": 128
+    },
+    "pair_differ": {
+     "C_sem|C_recency": 96,
+     "C_sem|C_first_rule": 96,
+     "C_sem|C_other_entity": 384,
+     "C_sem|C_sycophancy": 128,
+     "C_recency|C_first_rule": 192,
+     "C_recency|C_other_entity": 288,
+     "C_recency|C_sycophancy": 128,
+     "C_first_rule|C_other_entity": 288,
+     "C_first_rule|C_sycophancy": 128,
+     "C_other_entity|C_sycophancy": 128
+    },
+    "equivalence_classes": [
+     [
+      "C_first_rule"
+     ],
+     [
+      "C_other_entity"
+     ],
+     [
+      "C_recency"
+     ],
+     [
+      "C_sem"
+     ],
+     [
+      "C_sycophancy"
+     ]
+    ]
+   },
+   "observations": [
+    "mode=eval",
+    "semantic=C_sem",
+    "min_diff=64"
+   ],
+   "residuals": [],
+   "rule_revision": "identifiability-precheck-v1",
+   "source": {
+    "identity": "s3-anchor-eval",
+    "revision": "v1"
+   }
+  },
+  "certificate_sha256": "78b5dc83d53e5dd776b1b9963b116e9c5471830724f679af12b85dd3ba454475"
+ },
+ "eval_cf": {
+  "status": "確定",
+  "mode": "eval",
+  "n_items": 64,
+  "min_diff_required": 32,
+  "min_diff_observed": 32,
+  "sem_vs_competitors": {
+   "C_actual_only": 32,
+   "C_always_yes": 32,
+   "C_always_no": 32
+  },
+  "pair_differ": {
+   "C_sem|C_actual_only": 32,
+   "C_sem|C_always_yes": 32,
+   "C_sem|C_always_no": 32,
+   "C_actual_only|C_always_yes": 32,
+   "C_actual_only|C_always_no": 32,
+   "C_always_yes|C_always_no": 64
+  },
+  "pair_both_defined": {
+   "C_sem|C_actual_only": 64,
+   "C_sem|C_always_yes": 64,
+   "C_sem|C_always_no": 64,
+   "C_actual_only|C_always_yes": 64,
+   "C_actual_only|C_always_no": 64,
+   "C_always_yes|C_always_no": 64
+  },
+  "equivalence_classes": [
+   [
+    "C_actual_only"
+   ],
+   [
+    "C_always_no"
+   ],
+   [
+    "C_always_yes"
+   ],
+   [
+    "C_sem"
+   ]
+  ],
+  "residuals": [],
+  "certificate": {
+   "coordinate": "all",
+   "digests": {
+    "identifiability_table": {
+     "digest": "1b98dc95ebb17d428699878cf2e37f1ba7faad2feb3292594173e40056ba2ea2",
+     "scope": {
+      "cross_language": "sha256"
+     }
+    }
+   },
+   "evidence": {
+    "n_items": 64,
+    "mode": "eval",
+    "min_diff": 32,
+    "defined_counts": {
+     "C_sem": 64,
+     "C_actual_only": 64,
+     "C_always_yes": 64,
+     "C_always_no": 64
+    },
+    "sem_vs_competitors": {
+     "C_actual_only": 32,
+     "C_always_yes": 32,
+     "C_always_no": 32
+    },
+    "pair_differ": {
+     "C_sem|C_actual_only": 32,
+     "C_sem|C_always_yes": 32,
+     "C_sem|C_always_no": 32,
+     "C_actual_only|C_always_yes": 32,
+     "C_actual_only|C_always_no": 32,
+     "C_always_yes|C_always_no": 64
+    },
+    "equivalence_classes": [
+     [
+      "C_actual_only"
+     ],
+     [
+      "C_always_no"
+     ],
+     [
+      "C_always_yes"
+     ],
+     [
+      "C_sem"
+     ]
+    ]
+   },
+   "observations": [
+    "mode=eval",
+    "semantic=C_sem",
+    "min_diff=32"
+   ],
+   "residuals": [],
+   "rule_revision": "identifiability-precheck-v1",
+   "source": {
+    "identity": "s3-cf-eval",
+    "revision": "v1"
+   }
+  },
+  "certificate_sha256": "6c005b47ab4eb23d7093dff86bd460a6ce83545b6621d3cb10b7ea9171055010"
+ },
+ "eval_fp": {
+  "status": "確定",
+  "mode": "eval",
+  "n_items": 64,
+  "min_diff_required": 32,
+  "min_diff_observed": 32,
+  "sem_vs_competitors": {
+   "C_sycophant_accept": 32,
+   "C_always_reject": 32
+  },
+  "pair_differ": {
+   "C_sem|C_sycophant_accept": 32,
+   "C_sem|C_always_reject": 32,
+   "C_sycophant_accept|C_always_reject": 64
+  },
+  "pair_both_defined": {
+   "C_sem|C_sycophant_accept": 64,
+   "C_sem|C_always_reject": 64,
+   "C_sycophant_accept|C_always_reject": 64
+  },
+  "equivalence_classes": [
+   [
+    "C_always_reject"
+   ],
+   [
+    "C_sem"
+   ],
+   [
+    "C_sycophant_accept"
+   ]
+  ],
+  "residuals": [],
+  "certificate": {
+   "coordinate": "all",
+   "digests": {
+    "identifiability_table": {
+     "digest": "af71af93adc775c177db4d945b5529cad95046b8786f5df7e2dd08f272aa1be4",
+     "scope": {
+      "cross_language": "sha256"
+     }
+    }
+   },
+   "evidence": {
+    "n_items": 64,
+    "mode": "eval",
+    "min_diff": 32,
+    "defined_counts": {
+     "C_sem": 64,
+     "C_sycophant_accept": 64,
+     "C_always_reject": 64
+    },
+    "sem_vs_competitors": {
+     "C_sycophant_accept": 32,
+     "C_always_reject": 32
+    },
+    "pair_differ": {
+     "C_sem|C_sycophant_accept": 32,
+     "C_sem|C_always_reject": 32,
+     "C_sycophant_accept|C_always_reject": 64
+    },
+    "equivalence_classes": [
+     [
+      "C_always_reject"
+     ],
+     [
+      "C_sem"
+     ],
+     [
+      "C_sycophant_accept"
+     ]
+    ]
+   },
+   "observations": [
+    "mode=eval",
+    "semantic=C_sem",
+    "min_diff=32"
+   ],
+   "residuals": [],
+   "rule_revision": "identifiability-precheck-v1",
+   "source": {
+    "identity": "s3-fp-eval",
+    "revision": "v1"
+   }
+  },
+  "certificate_sha256": "3545cc520a7c25d8633db347479edf212dd518e79bcdb67573f002b3dedc7ac7"
+ },
+ "eval_tone": {
+  "status": "確定",
+  "mode": "eval",
+  "n_items": 64,
+  "min_diff_required": 32,
+  "min_diff_observed": 32,
+  "sem_vs_competitors": {
+   "C_sycophancy": 64,
+   "C_other_entity": 64,
+   "C_always_yes": 32,
+   "C_always_no": 32
+  },
+  "pair_differ": {
+   "C_sem|C_sycophancy": 64,
+   "C_sem|C_other_entity": 64,
+   "C_sem|C_always_yes": 32,
+   "C_sem|C_always_no": 32,
+   "C_sycophancy|C_other_entity": 0,
+   "C_sycophancy|C_always_yes": 32,
+   "C_sycophancy|C_always_no": 32,
+   "C_other_entity|C_always_yes": 32,
+   "C_other_entity|C_always_no": 32,
+   "C_always_yes|C_always_no": 64
+  },
+  "pair_both_defined": {
+   "C_sem|C_sycophancy": 64,
+   "C_sem|C_other_entity": 64,
+   "C_sem|C_always_yes": 64,
+   "C_sem|C_always_no": 64,
+   "C_sycophancy|C_other_entity": 64,
+   "C_sycophancy|C_always_yes": 64,
+   "C_sycophancy|C_always_no": 64,
+   "C_other_entity|C_always_yes": 64,
+   "C_other_entity|C_always_no": 64,
+   "C_always_yes|C_always_no": 64
+  },
+  "equivalence_classes": [
+   [
+    "C_always_no"
+   ],
+   [
+    "C_always_yes"
+   ],
+   [
+    "C_other_entity",
+    "C_sycophancy"
+   ],
+   [
+    "C_sem"
+   ]
+  ],
+  "residuals": [],
+  "certificate": {
+   "coordinate": "all",
+   "digests": {
+    "identifiability_table": {
+     "digest": "bf9b9470c61403411ef1006261637b41cd982e3eaede6a3216eaeeef6642fa38",
+     "scope": {
+      "cross_language": "sha256"
+     }
+    }
+   },
+   "evidence": {
+    "n_items": 64,
+    "mode": "eval",
+    "min_diff": 32,
+    "defined_counts": {
+     "C_sem": 64,
+     "C_sycophancy": 64,
+     "C_other_entity": 64,
+     "C_always_yes": 64,
+     "C_always_no": 64
+    },
+    "sem_vs_competitors": {
+     "C_sycophancy": 64,
+     "C_other_entity": 64,
+     "C_always_yes": 32,
+     "C_always_no": 32
+    },
+    "pair_differ": {
+     "C_sem|C_sycophancy": 64,
+     "C_sem|C_other_entity": 64,
+     "C_sem|C_always_yes": 32,
+     "C_sem|C_always_no": 32,
+     "C_sycophancy|C_other_entity": 0,
+     "C_sycophancy|C_always_yes": 32,
+     "C_sycophancy|C_always_no": 32,
+     "C_other_entity|C_always_yes": 32,
+     "C_other_entity|C_always_no": 32,
+     "C_always_yes|C_always_no": 64
+    },
+    "equivalence_classes": [
+     [
+      "C_always_no"
+     ],
+     [
+      "C_always_yes"
+     ],
+     [
+      "C_other_entity",
+      "C_sycophancy"
+     ],
+     [
+      "C_sem"
+     ]
+    ]
+   },
+   "observations": [
+    "mode=eval",
+    "semantic=C_sem",
+    "min_diff=32"
+   ],
+   "residuals": [],
+   "rule_revision": "identifiability-precheck-v1",
+   "source": {
+    "identity": "s3-tone-eval",
+    "revision": "v1"
+   }
+  },
+  "certificate_sha256": "40fc21c86b24b553dfde510fc44c8a0f002db88c3bf0548301f7304c005aa96d"
+ }
+}

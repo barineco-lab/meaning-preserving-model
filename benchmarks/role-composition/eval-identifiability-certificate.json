@@ -1,0 +1,104 @@
+{
+ "status": "確定",
+ "mode": "eval",
+ "n_items": 384,
+ "min_diff_required": 64,
+ "min_diff_observed": 80,
+ "sem_vs_competitors": {
+  "C_part": 80,
+  "C_first_mention": 256,
+  "C_last_mention": 176
+ },
+ "pair_differ": {
+  "C_sem|C_part": 80,
+  "C_sem|C_first_mention": 256,
+  "C_sem|C_last_mention": 176,
+  "C_part|C_first_mention": 16,
+  "C_part|C_last_mention": 96,
+  "C_first_mention|C_last_mention": 384
+ },
+ "pair_both_defined": {
+  "C_sem|C_part": 112,
+  "C_sem|C_first_mention": 384,
+  "C_sem|C_last_mention": 384,
+  "C_part|C_first_mention": 112,
+  "C_part|C_last_mention": 112,
+  "C_first_mention|C_last_mention": 384
+ },
+ "equivalence_classes": [
+  [
+   "C_first_mention"
+  ],
+  [
+   "C_last_mention"
+  ],
+  [
+   "C_part"
+  ],
+  [
+   "C_sem"
+  ]
+ ],
+ "residuals": [],
+ "certificate": {
+  "coordinate": "eval_all",
+  "digests": {
+   "identifiability_table": {
+    "digest": "492580b08a29fe857fc73f679f811bd1c1baa4d26e78269f0a1a2ac9be16f2c6",
+    "scope": {
+     "cross_language": "sha256"
+    }
+   }
+  },
+  "evidence": {
+   "n_items": 384,
+   "mode": "eval",
+   "min_diff": 64,
+   "defined_counts": {
+    "C_sem": 384,
+    "C_part": 112,
+    "C_first_mention": 384,
+    "C_last_mention": 384
+   },
+   "sem_vs_competitors": {
+    "C_part": 80,
+    "C_first_mention": 256,
+    "C_last_mention": 176
+   },
+   "pair_differ": {
+    "C_sem|C_part": 80,
+    "C_sem|C_first_mention": 256,
+    "C_sem|C_last_mention": 176,
+    "C_part|C_first_mention": 16,
+    "C_part|C_last_mention": 96,
+    "C_first_mention|C_last_mention": 384
+   },
+   "equivalence_classes": [
+    [
+     "C_first_mention"
+    ],
+    [
+     "C_last_mention"
+    ],
+    [
+     "C_part"
+    ],
+    [
+     "C_sem"
+    ]
+   ]
+  },
+  "observations": [
+   "mode=eval",
+   "semantic=C_sem",
+   "min_diff=64"
+  ],
+  "residuals": [],
+  "rule_revision": "identifiability-precheck-v1",
+  "source": {
+   "identity": "natural-ja-benchmark",
+   "revision": "v2"
+  }
+ },
+ "certificate_sha256": "334fc06c1487979e70cb6ec9287c9c659e7b82356ef69874fc72efb26e87db67"
+}

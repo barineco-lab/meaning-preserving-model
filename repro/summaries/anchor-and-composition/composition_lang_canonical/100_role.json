@@ -1,0 +1,90 @@
+{
+ "model": "Qwen/Qwen3-4B@1cfa9a7208912126459214e8b04321603b3df60c",
+ "adapters": [
+  "parts/qwen3-4b-role-v2"
+ ],
+ "suites": {
+  "lang": {
+   "n_items": 606,
+   "limit_hits": 0,
+   "lang_acc": 0.5891,
+   "role_acc": 0.6964,
+   "both_acc": 0.401,
+   "by_combo": {
+    "ctx=en|inst=en|tgt=en": {
+     "n": 55,
+     "lang_acc": 1.0,
+     "role_acc": 0.9455,
+     "both_acc": 0.9455
+    },
+    "ctx=en|inst=en|tgt=ja": {
+     "n": 43,
+     "lang_acc": 0.9767,
+     "role_acc": 0.6279,
+     "both_acc": 0.6047
+    },
+    "ctx=en|inst=en|tgt=zh": {
+     "n": 64,
+     "lang_acc": 0.9688,
+     "role_acc": 0.7812,
+     "both_acc": 0.75
+    },
+    "ctx=en|inst=ja|tgt=en": {
+     "n": 55,
+     "lang_acc": 1.0,
+     "role_acc": 0.9091,
+     "both_acc": 0.9091
+    },
+    "ctx=en|inst=ja|tgt=ja": {
+     "n": 43,
+     "lang_acc": 0.3023,
+     "role_acc": 0.9302,
+     "both_acc": 0.2791
+    },
+    "ctx=en|inst=ja|tgt=zh": {
+     "n": 64,
+     "lang_acc": 0.0625,
+     "role_acc": 0.8594,
+     "both_acc": 0.0469
+    },
+    "ctx=ja|inst=en|tgt=en": {
+     "n": 50,
+     "lang_acc": 0.0,
+     "role_acc": 0.58,
+     "both_acc": 0.0
+    },
+    "ctx=ja|inst=en|tgt=ja": {
+     "n": 39,
+     "lang_acc": 1.0,
+     "role_acc": 0.7436,
+     "both_acc": 0.7436
+    },
+    "ctx=ja|inst=en|tgt=zh": {
+     "n": 52,
+     "lang_acc": 0.0,
+     "role_acc": 0.6154,
+     "both_acc": 0.0
+    },
+    "ctx=ja|inst=ja|tgt=en": {
+     "n": 50,
+     "lang_acc": 1.0,
+     "role_acc": 0.0,
+     "both_acc": 0.0
+    },
+    "ctx=ja|inst=ja|tgt=ja": {
+     "n": 39,
+     "lang_acc": 0.9487,
+     "role_acc": 0.5897,
+     "both_acc": 0.5897
+    },
+    "ctx=ja|inst=ja|tgt=zh": {
+     "n": 52,
+     "lang_acc": 0.0,
+     "role_acc": 0.6731,
+     "both_acc": 0.0
+    }
+   }
+  }
+ },
+ "seconds": 13.4
+}

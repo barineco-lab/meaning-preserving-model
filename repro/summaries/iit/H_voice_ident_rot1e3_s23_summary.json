@@ -1,0 +1,59 @@
+{
+ "config": {
+  "output": "runs/iit/H_voice_ident_rot1e3_s23",
+  "train_classes": "['lend', 'gift', 'passive']",
+  "eval_classes": "['teach', 'causative']",
+  "interchange_weight": "1.0",
+  "layer": "8",
+  "question_layer": "0",
+  "k": "8",
+  "rank": "8",
+  "target_set": "out",
+  "lora_layers": "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]",
+  "steps": "160",
+  "batch": "16",
+  "learning_rate": "0.0001",
+  "rotation_lr": "0.001",
+  "detach_source": "True",
+  "grad_clip": "1.0",
+  "kl_weight": "0.5",
+  "kl_batch": "4",
+  "seed": "23",
+  "local_only": "False"
+ },
+ "train_classes_used": [
+  "lend",
+  "gift",
+  "passive"
+ ],
+ "held_classes_used": [
+  "causative",
+  "teach"
+ ],
+ "final_losses": {
+  "step": 160,
+  "ans_loss": 0.0003,
+  "swap_loss": 0.0,
+  "kl": 0.00429,
+  "grad_norm": 0.073
+ },
+ "eval": {
+  "train_classes": {
+   "n_plain": 576,
+   "n_pairs": 256,
+   "plain_acc": 1.0,
+   "iia": 0.9961,
+   "random_iia": 0.5742,
+   "iia_lift": 0.4219
+  },
+  "held_classes": {
+   "n_plain": 320,
+   "n_pairs": 256,
+   "plain_acc": 0.9281,
+   "iia": 0.7773,
+   "random_iia": 0.4883,
+   "iia_lift": 0.2891
+  }
+ },
+ "seconds": 139.3
+}

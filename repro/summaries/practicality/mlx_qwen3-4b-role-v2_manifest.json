@@ -1,0 +1,31 @@
+{
+ "source_peft_dir": "parts/qwen3-4b-role-v2",
+ "source_peft_sha256": "10a10644fc7bd143b420adf385765191b9e70a8227d45be5fa0eb3019ebf9276",
+ "mlx_dir": "build/mlx/qwen3-4b-role-v2",
+ "mlx_safetensors_sha256": "4418832d4c00ebd942c8d42019efaa2c6903556f7721ac45fcfdc54d2bf05f03",
+ "roundtrip_max_abs_diff": 0.0,
+ "tensor_count": 224,
+ "layers_transformed": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15
+ ],
+ "rank": 16,
+ "lora_alpha": 32.0,
+ "scale": 2.0,
+ "gguf_conversion_command": "python3 llama.cpp/convert_lora_to_gguf.py --base <HF_BASE_MODEL_DIR> --outfile qwen3-4b-role-v2.gguf parts/qwen3-4b-role-v2",
+ "llama_cli_runtime_command": "llama-cli -m <BASE_MODEL_Q4_K_M_OR_Q8_0.gguf> --lora qwen3-4b-role-v2.gguf"
+}

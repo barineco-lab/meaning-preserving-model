@@ -1,0 +1,23 @@
+{
+ "source_peft_dir": "parts/qwen3-4b-output-language",
+ "source_peft_sha256": "81faf9cb37ed208a88bf031ef16f4782355d5d48f7fd141290e5fe55cda37125",
+ "mlx_dir": "build/mlx/qwen3-4b-output-language",
+ "mlx_safetensors_sha256": "b4d4f76f1f167fba06d901f5c2d1fbe8cf35617fec967671bcffb1848817a6b0",
+ "roundtrip_max_abs_diff": 0.0,
+ "tensor_count": 112,
+ "layers_transformed": [
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25
+ ],
+ "rank": 16,
+ "lora_alpha": 32.0,
+ "scale": 2.0,
+ "gguf_conversion_command": "python3 llama.cpp/convert_lora_to_gguf.py --base <HF_BASE_MODEL_DIR> --outfile qwen3-4b-output-language.gguf parts/qwen3-4b-output-language",
+ "llama_cli_runtime_command": "llama-cli -m <BASE_MODEL_Q4_K_M_OR_Q8_0.gguf> --lora qwen3-4b-output-language.gguf"
+}

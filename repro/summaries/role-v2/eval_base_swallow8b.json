@@ -1,0 +1,3534 @@
+{
+ "model": "tokyotech-llm/Llama-3.1-Swallow-8B-Instruct-v0.5@b1f8317099a97e790ec872c1225ca155979b4816",
+ "adapters": [],
+ "suites": {
+  "e16": {
+   "n_items": 1024,
+   "limit_hits": 0,
+   "overall": {
+    "status": "残余",
+    "epistemic_update": "OpenResidual",
+    "n_items": 1024,
+    "unresolved": 0,
+    "no_candidate_match": 105,
+    "limit_hits": 0,
+    "remaining": [
+     "C_sem",
+     "C_alt",
+     "C_alt_stem",
+     "C_subj",
+     "C_part",
+     "C_lex",
+     "C_inf"
+    ],
+    "candidate_accuracy": {
+     "C_sem": 0.6436,
+     "C_alt": 0.4199,
+     "C_alt_stem": 0.4512,
+     "C_subj": 0.4961,
+     "C_part": 0.4732,
+     "C_vocab": 0.2383,
+     "C_lex": 0.6533,
+     "C_inf": 0.6436
+    },
+    "candidate_matches": {
+     "C_sem": 659,
+     "C_alt": 430,
+     "C_alt_stem": 462,
+     "C_subj": 508,
+     "C_part": 221,
+     "C_vocab": 244,
+     "C_lex": 49,
+     "C_inf": 659
+    },
+    "candidate_defined": {
+     "C_sem": 1024,
+     "C_alt": 1024,
+     "C_alt_stem": 1024,
+     "C_subj": 1024,
+     "C_part": 467,
+     "C_vocab": 1024,
+     "C_lex": 75,
+     "C_inf": 1024
+    },
+    "pairs": {
+     "C_sem|C_alt": {
+      "differ": 447,
+      "C_sem": 326,
+      "C_alt": 97,
+      "neither": 24,
+      "sign_test_p": 0.0,
+      "a_beats_b": false,
+      "b_beats_a": false
+     },
+     "C_sem|C_alt_stem": {
+      "differ": 375,
+      "C_sem": 274,
+      "C_alt_stem": 77,
+      "neither": 24,
+      "sign_test_p": 0.0,
+      "a_beats_b": false,
+      "b_beats_a": false
+     },
+     "C_sem|C_subj": {
+      "differ": 596,
+      "C_sem": 363,
+      "C_subj": 212,
+      "neither": 21,
+      "sign_test_p": 0.0,
+      "a_beats_b": false,
+      "b_beats_a": false
+     },
+     "C_sem|C_part": {
+      "differ": 92,
+      "C_sem": 45,
+      "C_part": 44,
+      "neither": 3,
+      "sign_test_p": 1.0,
+      "a_beats_b": false,
+      "b_beats_a": false
+     },
+     "C_sem|C_vocab": {
+      "differ": 712,
+      "C_sem": 435,
+      "C_vocab": 20,
+      "neither": 257,
+      "sign_test_p": 0.0,
+      "a_beats_b": true,
+      "b_beats_a": false
+     },
+     "C_sem|C_lex": {
+      "differ": 0,
+      "C_sem": 0,
+      "C_lex": 0,
+      "neither": 0,
+      "sign_test_p": 1.0,
+      "a_beats_b": false,
+      "b_beats_a": false
+     },
+     "C_sem|C_inf": {
+      "differ": 0,
+      "C_sem": 0,
+      "C_inf": 0,
+      "neither": 0,
+      "sign_test_p": 1.0,
+      "a_beats_b": false,
+      "b_beats_a": false
+     },
+     "C_alt|C_alt_stem": {
+      "differ": 182,
+      "C_alt": 75,
+      "C_alt_stem": 107,
+      "neither": 0,
+      "sign_test_p": 0.021312,
+      "a_beats_b": false,
+      "b_beats_a": false
+     },
+     "C_alt|C_subj": {
+      "differ": 558,
+      "C_alt": 166,
+      "C_subj": 244,
+      "neither": 148,
+      "sign_test_p": 0.000137,
+      "a_beats_b": false,
+      "b_beats_a": false
+     },
+     "C_alt|C_part": {
+      "differ": 160,
+      "C_alt": 81,
+      "C_part": 75,
+      "neither": 4,
+      "sign_test_p": 0.689054,
+      "a_beats_b": false,
+      "b_beats_a": false
+     },
+     "C_alt|C_vocab": {
+      "differ": 877,
+      "C_alt": 343,
+      "C_vocab": 157,
+      "neither": 377,
+      "sign_test_p": 0.0,
+      "a_beats_b": false,
+      "b_beats_a": false
+     },
+     "C_alt|C_lex": {
+      "differ": 0,
+      "C_alt": 0,
+      "C_lex": 0,
+      "neither": 0,
+      "sign_test_p": 1.0,
+      "a_beats_b": false,
+      "b_beats_a": false
+     },
+     "C_alt|C_inf": {
+      "differ": 447,
+      "C_alt": 97,
+      "C_inf": 326,
+      "neither": 24,
+      "sign_test_p": 0.0,
+      "a_beats_b": false,
+      "b_beats_a": false
+     },
+     "C_alt_stem|C_subj": {
+      "differ": 550,
+      "C_alt_stem": 178,
+      "C_subj": 224,
+      "neither": 148,
+      "sign_test_p": 0.024686,
+      "a_beats_b": false,
+      "b_beats_a": false
+     },
+     "C_alt_stem|C_part": {
+      "differ": 73,
+      "C_alt_stem": 24,
+      "C_part": 45,
+      "neither": 4,
+      "sign_test_p": 0.015432,
+      "a_beats_b": false,
+      "b_beats_a": false
+     },
+     "C_alt_stem|C_vocab": {
+      "differ": 877,
+      "C_alt_stem": 375,
+      "C_vocab": 157,
+      "neither": 345,
+      "sign_test_p": 0.0,
+      "a_beats_b": false,
+      "b_beats_a": false
+     },
+     "C_alt_stem|C_lex": {
+      "differ": 0,
+      "C_alt_stem": 0,
+      "C_lex": 0,
+      "neither": 0,
+      "sign_test_p": 1.0,
+      "a_beats_b": false,
+      "b_beats_a": false
+     },
+     "C_alt_stem|C_inf": {
+      "differ": 375,
+      "C_alt_stem": 77,
+      "C_inf": 274,
+      "neither": 24,
+      "sign_test_p": 0.0,
+      "a_beats_b": false,
+      "b_beats_a": false
+     },
+     "C_subj|C_part": {
+      "differ": 234,
+      "C_subj": 126,
+      "C_part": 104,
+      "neither": 4,
+      "sign_test_p": 0.166004,
+      "a_beats_b": false,
+      "b_beats_a": false
+     },
+     "C_subj|C_vocab": {
+      "differ": 951,
+      "C_subj": 462,
+      "C_vocab": 198,
+      "neither": 291,
+      "sign_test_p": 0.0,
+      "a_beats_b": false,
+      "b_beats_a": false
+     },
+     "C_subj|C_lex": {
+      "differ": 38,
+      "C_subj": 23,
+      "C_lex": 15,
+      "neither": 0,
+      "sign_test_p": 0.255875,
+      "a_beats_b": false,
+      "b_beats_a": false
+     },
+     "C_subj|C_inf": {
+      "differ": 596,
+      "C_subj": 212,
+      "C_inf": 363,
+      "neither": 21,
+      "sign_test_p": 0.0,
+      "a_beats_b": false,
+      "b_beats_a": false
+     },
+     "C_part|C_vocab": {
+      "differ": 393,
+      "C_part": 194,
+      "C_vocab": 11,
+      "neither": 188,
+      "sign_test_p": 0.0,
+      "a_beats_b": false,
+      "b_beats_a": false
+     },
+     "C_part|C_lex": {
+      "differ": 0,
+      "C_part": 0,
+      "C_lex": 0,
+      "neither": 0,
+      "sign_test_p": 1.0,
+      "a_beats_b": false,
+      "b_beats_a": false
+     },
+     "C_part|C_inf": {
+      "differ": 92,
+      "C_part": 44,
+      "C_inf": 45,
+      "neither": 3,
+      "sign_test_p": 1.0,
+      "a_beats_b": false,
+      "b_beats_a": false
+     },
+     "C_vocab|C_lex": {
+      "differ": 0,
+      "C_vocab": 0,
+      "C_lex": 0,
+      "neither": 0,
+      "sign_test_p": 1.0,
+      "a_beats_b": false,
+      "b_beats_a": false
+     },
+     "C_vocab|C_inf": {
+      "differ": 712,
+      "C_vocab": 20,
+      "C_inf": 435,
+      "neither": 257,
+      "sign_test_p": 0.0,
+      "a_beats_b": false,
+      "b_beats_a": true
+     },
+     "C_lex|C_inf": {
+      "differ": 0,
+      "C_lex": 0,
+      "C_inf": 0,
+      "neither": 0,
+      "sign_test_p": 1.0,
+      "a_beats_b": false,
+      "b_beats_a": false
+     }
+    },
+    "residuals": [
+     "uneliminated_competitor:C_alt",
+     "uneliminated_competitor:C_alt_stem",
+     "uneliminated_competitor:C_inf",
+     "uneliminated_competitor:C_lex",
+     "uneliminated_competitor:C_part",
+     "uneliminated_competitor:C_subj"
+    ]
+   },
+   "by_bucket": {
+    "A_cross|trained": {
+     "status": "残余",
+     "epistemic_update": "OpenResidual",
+     "n_items": 91,
+     "unresolved": 0,
+     "no_candidate_match": 3,
+     "limit_hits": null,
+     "remaining": [
+      "C_sem",
+      "C_alt",
+      "C_subj",
+      "C_part",
+      "C_lex",
+      "C_inf"
+     ],
+     "candidate_accuracy": {
+      "C_sem": 0.6923,
+      "C_alt": 0.5165,
+      "C_alt_stem": 0.4176,
+      "C_subj": 0.5385,
+      "C_part": 0.6575,
+      "C_vocab": 0.022,
+      "C_lex": 0.0,
+      "C_inf": 0.6923
+     },
+     "candidate_matches": {
+      "C_sem": 63,
+      "C_alt": 47,
+      "C_alt_stem": 38,
+      "C_subj": 49,
+      "C_part": 48,
+      "C_vocab": 2,
+      "C_lex": 0,
+      "C_inf": 63
+     },
+     "candidate_defined": {
+      "C_sem": 91,
+      "C_alt": 91,
+      "C_alt_stem": 91,
+      "C_subj": 91,
+      "C_part": 73,
+      "C_vocab": 91,
+      "C_lex": 0,
+      "C_inf": 91
+     },
+     "pairs": {
+      "C_sem|C_alt": {
+       "differ": 46,
+       "C_sem": 30,
+       "C_alt": 14,
+       "neither": 2,
+       "sign_test_p": 0.022629,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_alt_stem": {
+       "differ": 73,
+       "C_sem": 48,
+       "C_alt_stem": 23,
+       "neither": 2,
+       "sign_test_p": 0.004065,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_subj": {
+       "differ": 46,
+       "C_sem": 29,
+       "C_subj": 15,
+       "neither": 2,
+       "sign_test_p": 0.048767,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_part": {
+       "differ": 37,
+       "C_sem": 18,
+       "C_part": 18,
+       "neither": 1,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_vocab": {
+       "differ": 91,
+       "C_sem": 63,
+       "C_vocab": 2,
+       "neither": 26,
+       "sign_test_p": 0.0,
+       "a_beats_b": true,
+       "b_beats_a": false
+      },
+      "C_sem|C_lex": {
+       "differ": 0,
+       "C_sem": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_inf": {
+       "differ": 0,
+       "C_sem": 0,
+       "C_inf": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_alt_stem": {
+       "differ": 27,
+       "C_alt": 18,
+       "C_alt_stem": 9,
+       "neither": 0,
+       "sign_test_p": 0.122078,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_subj": {
+       "differ": 18,
+       "C_alt": 8,
+       "C_subj": 10,
+       "neither": 0,
+       "sign_test_p": 0.814529,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_part": {
+       "differ": 36,
+       "C_alt": 13,
+       "C_part": 22,
+       "neither": 1,
+       "sign_test_p": 0.175465,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_vocab": {
+       "differ": 91,
+       "C_alt": 47,
+       "C_vocab": 2,
+       "neither": 42,
+       "sign_test_p": 0.0,
+       "a_beats_b": true,
+       "b_beats_a": false
+      },
+      "C_alt|C_lex": {
+       "differ": 0,
+       "C_alt": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_inf": {
+       "differ": 46,
+       "C_alt": 14,
+       "C_inf": 30,
+       "neither": 2,
+       "sign_test_p": 0.022629,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_subj": {
+       "differ": 27,
+       "C_alt_stem": 8,
+       "C_subj": 19,
+       "neither": 0,
+       "sign_test_p": 0.052239,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_part": {
+       "differ": 18,
+       "C_alt_stem": 2,
+       "C_part": 15,
+       "neither": 1,
+       "sign_test_p": 0.00235,
+       "a_beats_b": false,
+       "b_beats_a": true
+      },
+      "C_alt_stem|C_vocab": {
+       "differ": 91,
+       "C_alt_stem": 38,
+       "C_vocab": 2,
+       "neither": 51,
+       "sign_test_p": 0.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_lex": {
+       "differ": 0,
+       "C_alt_stem": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_inf": {
+       "differ": 73,
+       "C_alt_stem": 23,
+       "C_inf": 48,
+       "neither": 2,
+       "sign_test_p": 0.004065,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_subj|C_part": {
+       "differ": 36,
+       "C_subj": 13,
+       "C_part": 22,
+       "neither": 1,
+       "sign_test_p": 0.175465,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_subj|C_vocab": {
+       "differ": 91,
+       "C_subj": 49,
+       "C_vocab": 2,
+       "neither": 40,
+       "sign_test_p": 0.0,
+       "a_beats_b": true,
+       "b_beats_a": false
+      },
+      "C_subj|C_lex": {
+       "differ": 0,
+       "C_subj": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_subj|C_inf": {
+       "differ": 46,
+       "C_subj": 15,
+       "C_inf": 29,
+       "neither": 2,
+       "sign_test_p": 0.048767,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_part|C_vocab": {
+       "differ": 73,
+       "C_part": 48,
+       "C_vocab": 2,
+       "neither": 23,
+       "sign_test_p": 0.0,
+       "a_beats_b": true,
+       "b_beats_a": false
+      },
+      "C_part|C_lex": {
+       "differ": 0,
+       "C_part": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_part|C_inf": {
+       "differ": 37,
+       "C_part": 18,
+       "C_inf": 18,
+       "neither": 1,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_vocab|C_lex": {
+       "differ": 0,
+       "C_vocab": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_vocab|C_inf": {
+       "differ": 91,
+       "C_vocab": 2,
+       "C_inf": 63,
+       "neither": 26,
+       "sign_test_p": 0.0,
+       "a_beats_b": false,
+       "b_beats_a": true
+      },
+      "C_lex|C_inf": {
+       "differ": 0,
+       "C_lex": 0,
+       "C_inf": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      }
+     },
+     "residuals": [
+      "uneliminated_competitor:C_alt",
+      "uneliminated_competitor:C_inf",
+      "uneliminated_competitor:C_lex",
+      "uneliminated_competitor:C_part",
+      "uneliminated_competitor:C_subj"
+     ]
+    },
+    "A_cross|untrained": {
+     "status": "残余",
+     "epistemic_update": "OpenResidual",
+     "n_items": 91,
+     "unresolved": 0,
+     "no_candidate_match": 2,
+     "limit_hits": null,
+     "remaining": [
+      "C_sem",
+      "C_alt",
+      "C_subj",
+      "C_part",
+      "C_lex",
+      "C_inf"
+     ],
+     "candidate_accuracy": {
+      "C_sem": 0.6484,
+      "C_alt": 0.6154,
+      "C_alt_stem": 0.5055,
+      "C_subj": 0.7253,
+      "C_part": 0.6438,
+      "C_vocab": 0.0,
+      "C_lex": 0.0,
+      "C_inf": 0.6484
+     },
+     "candidate_matches": {
+      "C_sem": 59,
+      "C_alt": 56,
+      "C_alt_stem": 46,
+      "C_subj": 66,
+      "C_part": 47,
+      "C_vocab": 0,
+      "C_lex": 0,
+      "C_inf": 59
+     },
+     "candidate_defined": {
+      "C_sem": 91,
+      "C_alt": 91,
+      "C_alt_stem": 91,
+      "C_subj": 91,
+      "C_part": 73,
+      "C_vocab": 91,
+      "C_lex": 0,
+      "C_inf": 91
+     },
+     "pairs": {
+      "C_sem|C_alt": {
+       "differ": 45,
+       "C_sem": 24,
+       "C_alt": 21,
+       "neither": 0,
+       "sign_test_p": 0.765992,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_alt_stem": {
+       "differ": 73,
+       "C_sem": 43,
+       "C_alt_stem": 30,
+       "neither": 0,
+       "sign_test_p": 0.159712,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_subj": {
+       "differ": 45,
+       "C_sem": 19,
+       "C_subj": 26,
+       "neither": 0,
+       "sign_test_p": 0.371298,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_part": {
+       "differ": 37,
+       "C_sem": 18,
+       "C_part": 19,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_vocab": {
+       "differ": 91,
+       "C_sem": 59,
+       "C_vocab": 0,
+       "neither": 32,
+       "sign_test_p": 0.0,
+       "a_beats_b": true,
+       "b_beats_a": false
+      },
+      "C_sem|C_lex": {
+       "differ": 0,
+       "C_sem": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_inf": {
+       "differ": 0,
+       "C_sem": 0,
+       "C_inf": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_alt_stem": {
+       "differ": 28,
+       "C_alt": 19,
+       "C_alt_stem": 9,
+       "neither": 0,
+       "sign_test_p": 0.087159,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_subj": {
+       "differ": 18,
+       "C_alt": 4,
+       "C_subj": 14,
+       "neither": 0,
+       "sign_test_p": 0.030884,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_part": {
+       "differ": 37,
+       "C_alt": 21,
+       "C_part": 16,
+       "neither": 0,
+       "sign_test_p": 0.511376,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_vocab": {
+       "differ": 91,
+       "C_alt": 56,
+       "C_vocab": 0,
+       "neither": 35,
+       "sign_test_p": 0.0,
+       "a_beats_b": true,
+       "b_beats_a": false
+      },
+      "C_alt|C_lex": {
+       "differ": 0,
+       "C_alt": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_inf": {
+       "differ": 45,
+       "C_alt": 21,
+       "C_inf": 24,
+       "neither": 0,
+       "sign_test_p": 0.765992,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_subj": {
+       "differ": 28,
+       "C_alt_stem": 4,
+       "C_subj": 24,
+       "neither": 0,
+       "sign_test_p": 0.00018,
+       "a_beats_b": false,
+       "b_beats_a": true
+      },
+      "C_alt_stem|C_part": {
+       "differ": 18,
+       "C_alt_stem": 6,
+       "C_part": 12,
+       "neither": 0,
+       "sign_test_p": 0.237885,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_vocab": {
+       "differ": 91,
+       "C_alt_stem": 46,
+       "C_vocab": 0,
+       "neither": 45,
+       "sign_test_p": 0.0,
+       "a_beats_b": true,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_lex": {
+       "differ": 0,
+       "C_alt_stem": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_inf": {
+       "differ": 73,
+       "C_alt_stem": 30,
+       "C_inf": 43,
+       "neither": 0,
+       "sign_test_p": 0.159712,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_subj|C_part": {
+       "differ": 37,
+       "C_subj": 21,
+       "C_part": 16,
+       "neither": 0,
+       "sign_test_p": 0.511376,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_subj|C_vocab": {
+       "differ": 91,
+       "C_subj": 66,
+       "C_vocab": 0,
+       "neither": 25,
+       "sign_test_p": 0.0,
+       "a_beats_b": true,
+       "b_beats_a": false
+      },
+      "C_subj|C_lex": {
+       "differ": 0,
+       "C_subj": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_subj|C_inf": {
+       "differ": 45,
+       "C_subj": 26,
+       "C_inf": 19,
+       "neither": 0,
+       "sign_test_p": 0.371298,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_part|C_vocab": {
+       "differ": 73,
+       "C_part": 47,
+       "C_vocab": 0,
+       "neither": 26,
+       "sign_test_p": 0.0,
+       "a_beats_b": true,
+       "b_beats_a": false
+      },
+      "C_part|C_lex": {
+       "differ": 0,
+       "C_part": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_part|C_inf": {
+       "differ": 37,
+       "C_part": 19,
+       "C_inf": 18,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_vocab|C_lex": {
+       "differ": 0,
+       "C_vocab": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_vocab|C_inf": {
+       "differ": 91,
+       "C_vocab": 0,
+       "C_inf": 59,
+       "neither": 32,
+       "sign_test_p": 0.0,
+       "a_beats_b": false,
+       "b_beats_a": true
+      },
+      "C_lex|C_inf": {
+       "differ": 0,
+       "C_lex": 0,
+       "C_inf": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      }
+     },
+     "residuals": [
+      "uneliminated_competitor:C_alt",
+      "uneliminated_competitor:C_inf",
+      "uneliminated_competitor:C_lex",
+      "uneliminated_competitor:C_part",
+      "uneliminated_competitor:C_subj"
+     ]
+    },
+    "A_nonstem|trained": {
+     "status": "残余",
+     "epistemic_update": "OpenResidual",
+     "n_items": 37,
+     "unresolved": 0,
+     "no_candidate_match": 3,
+     "limit_hits": null,
+     "remaining": [
+      "C_sem",
+      "C_subj",
+      "C_part",
+      "C_lex",
+      "C_inf"
+     ],
+     "candidate_accuracy": {
+      "C_sem": 0.6757,
+      "C_alt": 0.3784,
+      "C_alt_stem": 0.3784,
+      "C_subj": 0.5405,
+      "C_part": 0.5556,
+      "C_vocab": 0.0811,
+      "C_lex": 0.0,
+      "C_inf": 0.6757
+     },
+     "candidate_matches": {
+      "C_sem": 25,
+      "C_alt": 14,
+      "C_alt_stem": 14,
+      "C_subj": 20,
+      "C_part": 10,
+      "C_vocab": 3,
+      "C_lex": 0,
+      "C_inf": 25
+     },
+     "candidate_defined": {
+      "C_sem": 37,
+      "C_alt": 37,
+      "C_alt_stem": 37,
+      "C_subj": 37,
+      "C_part": 18,
+      "C_vocab": 37,
+      "C_lex": 0,
+      "C_inf": 37
+     },
+     "pairs": {
+      "C_sem|C_alt": {
+       "differ": 18,
+       "C_sem": 14,
+       "C_alt": 3,
+       "neither": 1,
+       "sign_test_p": 0.012726,
+       "a_beats_b": true,
+       "b_beats_a": false
+      },
+      "C_sem|C_alt_stem": {
+       "differ": 18,
+       "C_sem": 14,
+       "C_alt_stem": 3,
+       "neither": 1,
+       "sign_test_p": 0.012726,
+       "a_beats_b": true,
+       "b_beats_a": false
+      },
+      "C_sem|C_subj": {
+       "differ": 19,
+       "C_sem": 11,
+       "C_subj": 6,
+       "neither": 2,
+       "sign_test_p": 0.332306,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_part": {
+       "differ": 0,
+       "C_sem": 0,
+       "C_part": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_vocab": {
+       "differ": 37,
+       "C_sem": 25,
+       "C_vocab": 3,
+       "neither": 9,
+       "sign_test_p": 2.7e-05,
+       "a_beats_b": true,
+       "b_beats_a": false
+      },
+      "C_sem|C_lex": {
+       "differ": 0,
+       "C_sem": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_inf": {
+       "differ": 0,
+       "C_sem": 0,
+       "C_inf": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_alt_stem": {
+       "differ": 0,
+       "C_alt": 0,
+       "C_alt_stem": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_subj": {
+       "differ": 19,
+       "C_alt": 6,
+       "C_subj": 12,
+       "neither": 1,
+       "sign_test_p": 0.237885,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_part": {
+       "differ": 9,
+       "C_alt": 3,
+       "C_part": 5,
+       "neither": 1,
+       "sign_test_p": 0.726562,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_vocab": {
+       "differ": 37,
+       "C_alt": 14,
+       "C_vocab": 3,
+       "neither": 20,
+       "sign_test_p": 0.012726,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_lex": {
+       "differ": 0,
+       "C_alt": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_inf": {
+       "differ": 18,
+       "C_alt": 3,
+       "C_inf": 14,
+       "neither": 1,
+       "sign_test_p": 0.012726,
+       "a_beats_b": false,
+       "b_beats_a": true
+      },
+      "C_alt_stem|C_subj": {
+       "differ": 19,
+       "C_alt_stem": 6,
+       "C_subj": 12,
+       "neither": 1,
+       "sign_test_p": 0.237885,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_part": {
+       "differ": 9,
+       "C_alt_stem": 3,
+       "C_part": 5,
+       "neither": 1,
+       "sign_test_p": 0.726562,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_vocab": {
+       "differ": 37,
+       "C_alt_stem": 14,
+       "C_vocab": 3,
+       "neither": 20,
+       "sign_test_p": 0.012726,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_lex": {
+       "differ": 0,
+       "C_alt_stem": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_inf": {
+       "differ": 18,
+       "C_alt_stem": 3,
+       "C_inf": 14,
+       "neither": 1,
+       "sign_test_p": 0.012726,
+       "a_beats_b": false,
+       "b_beats_a": true
+      },
+      "C_subj|C_part": {
+       "differ": 9,
+       "C_subj": 3,
+       "C_part": 5,
+       "neither": 1,
+       "sign_test_p": 0.726562,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_subj|C_vocab": {
+       "differ": 37,
+       "C_subj": 20,
+       "C_vocab": 3,
+       "neither": 14,
+       "sign_test_p": 0.000488,
+       "a_beats_b": true,
+       "b_beats_a": false
+      },
+      "C_subj|C_lex": {
+       "differ": 0,
+       "C_subj": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_subj|C_inf": {
+       "differ": 19,
+       "C_subj": 6,
+       "C_inf": 11,
+       "neither": 2,
+       "sign_test_p": 0.332306,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_part|C_vocab": {
+       "differ": 18,
+       "C_part": 10,
+       "C_vocab": 2,
+       "neither": 6,
+       "sign_test_p": 0.038574,
+       "a_beats_b": true,
+       "b_beats_a": false
+      },
+      "C_part|C_lex": {
+       "differ": 0,
+       "C_part": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_part|C_inf": {
+       "differ": 0,
+       "C_part": 0,
+       "C_inf": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_vocab|C_lex": {
+       "differ": 0,
+       "C_vocab": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_vocab|C_inf": {
+       "differ": 37,
+       "C_vocab": 3,
+       "C_inf": 25,
+       "neither": 9,
+       "sign_test_p": 2.7e-05,
+       "a_beats_b": false,
+       "b_beats_a": true
+      },
+      "C_lex|C_inf": {
+       "differ": 0,
+       "C_lex": 0,
+       "C_inf": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      }
+     },
+     "residuals": [
+      "uneliminated_competitor:C_inf",
+      "uneliminated_competitor:C_lex",
+      "uneliminated_competitor:C_part",
+      "uneliminated_competitor:C_subj"
+     ]
+    },
+    "A_nonstem|untrained": {
+     "status": "残余",
+     "epistemic_update": "OpenResidual",
+     "n_items": 73,
+     "unresolved": 0,
+     "no_candidate_match": 7,
+     "limit_hits": null,
+     "remaining": [
+      "C_sem",
+      "C_subj",
+      "C_part",
+      "C_lex",
+      "C_inf"
+     ],
+     "candidate_accuracy": {
+      "C_sem": 0.6027,
+      "C_alt": 0.3151,
+      "C_alt_stem": 0.3151,
+      "C_subj": 0.6712,
+      "C_part": 0.6216,
+      "C_vocab": 0.0,
+      "C_lex": 0.0,
+      "C_inf": 0.6027
+     },
+     "candidate_matches": {
+      "C_sem": 44,
+      "C_alt": 23,
+      "C_alt_stem": 23,
+      "C_subj": 49,
+      "C_part": 23,
+      "C_vocab": 0,
+      "C_lex": 0,
+      "C_inf": 44
+     },
+     "candidate_defined": {
+      "C_sem": 73,
+      "C_alt": 73,
+      "C_alt_stem": 73,
+      "C_subj": 73,
+      "C_part": 37,
+      "C_vocab": 73,
+      "C_lex": 0,
+      "C_inf": 73
+     },
+     "pairs": {
+      "C_sem|C_alt": {
+       "differ": 37,
+       "C_sem": 29,
+       "C_alt": 8,
+       "neither": 0,
+       "sign_test_p": 0.000753,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_alt_stem": {
+       "differ": 37,
+       "C_sem": 29,
+       "C_alt_stem": 8,
+       "neither": 0,
+       "sign_test_p": 0.000753,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_subj": {
+       "differ": 37,
+       "C_sem": 16,
+       "C_subj": 21,
+       "neither": 0,
+       "sign_test_p": 0.511376,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_part": {
+       "differ": 0,
+       "C_sem": 0,
+       "C_part": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_vocab": {
+       "differ": 73,
+       "C_sem": 44,
+       "C_vocab": 0,
+       "neither": 29,
+       "sign_test_p": 0.0,
+       "a_beats_b": true,
+       "b_beats_a": false
+      },
+      "C_sem|C_lex": {
+       "differ": 0,
+       "C_sem": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_inf": {
+       "differ": 0,
+       "C_sem": 0,
+       "C_inf": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_alt_stem": {
+       "differ": 0,
+       "C_alt": 0,
+       "C_alt_stem": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_subj": {
+       "differ": 36,
+       "C_alt": 5,
+       "C_subj": 31,
+       "neither": 0,
+       "sign_test_p": 1.3e-05,
+       "a_beats_b": false,
+       "b_beats_a": true
+      },
+      "C_alt|C_part": {
+       "differ": 19,
+       "C_alt": 7,
+       "C_part": 12,
+       "neither": 0,
+       "sign_test_p": 0.359283,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_vocab": {
+       "differ": 73,
+       "C_alt": 23,
+       "C_vocab": 0,
+       "neither": 50,
+       "sign_test_p": 0.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_lex": {
+       "differ": 0,
+       "C_alt": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_inf": {
+       "differ": 37,
+       "C_alt": 8,
+       "C_inf": 29,
+       "neither": 0,
+       "sign_test_p": 0.000753,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_subj": {
+       "differ": 36,
+       "C_alt_stem": 5,
+       "C_subj": 31,
+       "neither": 0,
+       "sign_test_p": 1.3e-05,
+       "a_beats_b": false,
+       "b_beats_a": true
+      },
+      "C_alt_stem|C_part": {
+       "differ": 19,
+       "C_alt_stem": 7,
+       "C_part": 12,
+       "neither": 0,
+       "sign_test_p": 0.359283,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_vocab": {
+       "differ": 73,
+       "C_alt_stem": 23,
+       "C_vocab": 0,
+       "neither": 50,
+       "sign_test_p": 0.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_lex": {
+       "differ": 0,
+       "C_alt_stem": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_inf": {
+       "differ": 37,
+       "C_alt_stem": 8,
+       "C_inf": 29,
+       "neither": 0,
+       "sign_test_p": 0.000753,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_subj|C_part": {
+       "differ": 19,
+       "C_subj": 7,
+       "C_part": 12,
+       "neither": 0,
+       "sign_test_p": 0.359283,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_subj|C_vocab": {
+       "differ": 73,
+       "C_subj": 49,
+       "C_vocab": 0,
+       "neither": 24,
+       "sign_test_p": 0.0,
+       "a_beats_b": true,
+       "b_beats_a": false
+      },
+      "C_subj|C_lex": {
+       "differ": 0,
+       "C_subj": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_subj|C_inf": {
+       "differ": 37,
+       "C_subj": 21,
+       "C_inf": 16,
+       "neither": 0,
+       "sign_test_p": 0.511376,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_part|C_vocab": {
+       "differ": 37,
+       "C_part": 23,
+       "C_vocab": 0,
+       "neither": 14,
+       "sign_test_p": 0.0,
+       "a_beats_b": true,
+       "b_beats_a": false
+      },
+      "C_part|C_lex": {
+       "differ": 0,
+       "C_part": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_part|C_inf": {
+       "differ": 0,
+       "C_part": 0,
+       "C_inf": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_vocab|C_lex": {
+       "differ": 0,
+       "C_vocab": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_vocab|C_inf": {
+       "differ": 73,
+       "C_vocab": 0,
+       "C_inf": 44,
+       "neither": 29,
+       "sign_test_p": 0.0,
+       "a_beats_b": false,
+       "b_beats_a": true
+      },
+      "C_lex|C_inf": {
+       "differ": 0,
+       "C_lex": 0,
+       "C_inf": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      }
+     },
+     "residuals": [
+      "uneliminated_competitor:C_inf",
+      "uneliminated_competitor:C_lex",
+      "uneliminated_competitor:C_part",
+      "uneliminated_competitor:C_subj"
+     ]
+    },
+    "A_stem|trained": {
+     "status": "残余",
+     "epistemic_update": "OpenResidual",
+     "n_items": 91,
+     "unresolved": 0,
+     "no_candidate_match": 17,
+     "limit_hits": null,
+     "remaining": [
+      "C_sem",
+      "C_alt",
+      "C_alt_stem",
+      "C_subj",
+      "C_part",
+      "C_lex",
+      "C_inf"
+     ],
+     "candidate_accuracy": {
+      "C_sem": 0.5495,
+      "C_alt": 0.4396,
+      "C_alt_stem": 0.5495,
+      "C_subj": 0.4725,
+      "C_part": 0.2889,
+      "C_vocab": 0.022,
+      "C_lex": 0.0,
+      "C_inf": 0.5495
+     },
+     "candidate_matches": {
+      "C_sem": 50,
+      "C_alt": 40,
+      "C_alt_stem": 50,
+      "C_subj": 43,
+      "C_part": 13,
+      "C_vocab": 2,
+      "C_lex": 0,
+      "C_inf": 50
+     },
+     "candidate_defined": {
+      "C_sem": 91,
+      "C_alt": 91,
+      "C_alt_stem": 91,
+      "C_subj": 91,
+      "C_part": 45,
+      "C_vocab": 91,
+      "C_lex": 0,
+      "C_inf": 91
+     },
+     "pairs": {
+      "C_sem|C_alt": {
+       "differ": 44,
+       "C_sem": 27,
+       "C_alt": 17,
+       "neither": 0,
+       "sign_test_p": 0.174171,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_alt_stem": {
+       "differ": 0,
+       "C_sem": 0,
+       "C_alt_stem": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_subj": {
+       "differ": 46,
+       "C_sem": 26,
+       "C_subj": 19,
+       "neither": 1,
+       "sign_test_p": 0.371298,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_part": {
+       "differ": 0,
+       "C_sem": 0,
+       "C_part": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_vocab": {
+       "differ": 91,
+       "C_sem": 50,
+       "C_vocab": 2,
+       "neither": 39,
+       "sign_test_p": 0.0,
+       "a_beats_b": true,
+       "b_beats_a": false
+      },
+      "C_sem|C_lex": {
+       "differ": 0,
+       "C_sem": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_inf": {
+       "differ": 0,
+       "C_sem": 0,
+       "C_inf": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_alt_stem": {
+       "differ": 44,
+       "C_alt": 17,
+       "C_alt_stem": 27,
+       "neither": 0,
+       "sign_test_p": 0.174171,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_subj": {
+       "differ": 46,
+       "C_alt": 21,
+       "C_subj": 24,
+       "neither": 1,
+       "sign_test_p": 0.765992,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_part": {
+       "differ": 22,
+       "C_alt": 14,
+       "C_part": 8,
+       "neither": 0,
+       "sign_test_p": 0.286279,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_vocab": {
+       "differ": 91,
+       "C_alt": 40,
+       "C_vocab": 2,
+       "neither": 49,
+       "sign_test_p": 0.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_lex": {
+       "differ": 0,
+       "C_alt": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_inf": {
+       "differ": 44,
+       "C_alt": 17,
+       "C_inf": 27,
+       "neither": 0,
+       "sign_test_p": 0.174171,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_subj": {
+       "differ": 46,
+       "C_alt_stem": 26,
+       "C_subj": 19,
+       "neither": 1,
+       "sign_test_p": 0.371298,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_part": {
+       "differ": 0,
+       "C_alt_stem": 0,
+       "C_part": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_vocab": {
+       "differ": 91,
+       "C_alt_stem": 50,
+       "C_vocab": 2,
+       "neither": 39,
+       "sign_test_p": 0.0,
+       "a_beats_b": true,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_lex": {
+       "differ": 0,
+       "C_alt_stem": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_inf": {
+       "differ": 0,
+       "C_alt_stem": 0,
+       "C_inf": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_subj|C_part": {
+       "differ": 22,
+       "C_subj": 14,
+       "C_part": 8,
+       "neither": 0,
+       "sign_test_p": 0.286279,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_subj|C_vocab": {
+       "differ": 91,
+       "C_subj": 43,
+       "C_vocab": 2,
+       "neither": 46,
+       "sign_test_p": 0.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_subj|C_lex": {
+       "differ": 0,
+       "C_subj": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_subj|C_inf": {
+       "differ": 46,
+       "C_subj": 19,
+       "C_inf": 26,
+       "neither": 1,
+       "sign_test_p": 0.371298,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_part|C_vocab": {
+       "differ": 45,
+       "C_part": 13,
+       "C_vocab": 1,
+       "neither": 31,
+       "sign_test_p": 0.001831,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_part|C_lex": {
+       "differ": 0,
+       "C_part": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_part|C_inf": {
+       "differ": 0,
+       "C_part": 0,
+       "C_inf": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_vocab|C_lex": {
+       "differ": 0,
+       "C_vocab": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_vocab|C_inf": {
+       "differ": 91,
+       "C_vocab": 2,
+       "C_inf": 50,
+       "neither": 39,
+       "sign_test_p": 0.0,
+       "a_beats_b": false,
+       "b_beats_a": true
+      },
+      "C_lex|C_inf": {
+       "differ": 0,
+       "C_lex": 0,
+       "C_inf": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      }
+     },
+     "residuals": [
+      "uneliminated_competitor:C_alt",
+      "uneliminated_competitor:C_alt_stem",
+      "uneliminated_competitor:C_inf",
+      "uneliminated_competitor:C_lex",
+      "uneliminated_competitor:C_part",
+      "uneliminated_competitor:C_subj"
+     ]
+    },
+    "A_stem|untrained": {
+     "status": "残余",
+     "epistemic_update": "OpenResidual",
+     "n_items": 183,
+     "unresolved": 0,
+     "no_candidate_match": 18,
+     "limit_hits": null,
+     "remaining": [
+      "C_sem",
+      "C_alt",
+      "C_alt_stem",
+      "C_subj",
+      "C_lex",
+      "C_inf"
+     ],
+     "candidate_accuracy": {
+      "C_sem": 0.6175,
+      "C_alt": 0.4098,
+      "C_alt_stem": 0.6339,
+      "C_subj": 0.5683,
+      "C_part": 0.3562,
+      "C_vocab": 0.0437,
+      "C_lex": 0.0,
+      "C_inf": 0.6175
+     },
+     "candidate_matches": {
+      "C_sem": 113,
+      "C_alt": 75,
+      "C_alt_stem": 116,
+      "C_subj": 104,
+      "C_part": 26,
+      "C_vocab": 8,
+      "C_lex": 0,
+      "C_inf": 113
+     },
+     "candidate_defined": {
+      "C_sem": 183,
+      "C_alt": 183,
+      "C_alt_stem": 183,
+      "C_subj": 183,
+      "C_part": 73,
+      "C_vocab": 183,
+      "C_lex": 0,
+      "C_inf": 183
+     },
+     "pairs": {
+      "C_sem|C_alt": {
+       "differ": 92,
+       "C_sem": 65,
+       "C_alt": 27,
+       "neither": 0,
+       "sign_test_p": 9.3e-05,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_alt_stem": {
+       "differ": 9,
+       "C_sem": 3,
+       "C_alt_stem": 6,
+       "neither": 0,
+       "sign_test_p": 0.507812,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_subj": {
+       "differ": 92,
+       "C_sem": 48,
+       "C_subj": 39,
+       "neither": 5,
+       "sign_test_p": 0.391191,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_part": {
+       "differ": 18,
+       "C_sem": 9,
+       "C_part": 7,
+       "neither": 2,
+       "sign_test_p": 0.803619,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_vocab": {
+       "differ": 183,
+       "C_sem": 113,
+       "C_vocab": 8,
+       "neither": 62,
+       "sign_test_p": 0.0,
+       "a_beats_b": true,
+       "b_beats_a": false
+      },
+      "C_sem|C_lex": {
+       "differ": 0,
+       "C_sem": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_inf": {
+       "differ": 0,
+       "C_sem": 0,
+       "C_inf": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_alt_stem": {
+       "differ": 83,
+       "C_alt": 21,
+       "C_alt_stem": 62,
+       "neither": 0,
+       "sign_test_p": 8e-06,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_subj": {
+       "differ": 110,
+       "C_alt": 38,
+       "C_subj": 67,
+       "neither": 5,
+       "sign_test_p": 0.006016,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_part": {
+       "differ": 37,
+       "C_alt": 23,
+       "C_part": 12,
+       "neither": 2,
+       "sign_test_p": 0.089531,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_vocab": {
+       "differ": 183,
+       "C_alt": 75,
+       "C_vocab": 8,
+       "neither": 100,
+       "sign_test_p": 0.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_lex": {
+       "differ": 0,
+       "C_alt": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_inf": {
+       "differ": 92,
+       "C_alt": 27,
+       "C_inf": 65,
+       "neither": 0,
+       "sign_test_p": 9.3e-05,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_subj": {
+       "differ": 83,
+       "C_alt_stem": 45,
+       "C_subj": 33,
+       "neither": 5,
+       "sign_test_p": 0.212683,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_part": {
+       "differ": 9,
+       "C_alt_stem": 6,
+       "C_part": 1,
+       "neither": 2,
+       "sign_test_p": 0.125,
+       "a_beats_b": true,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_vocab": {
+       "differ": 183,
+       "C_alt_stem": 116,
+       "C_vocab": 8,
+       "neither": 59,
+       "sign_test_p": 0.0,
+       "a_beats_b": true,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_lex": {
+       "differ": 0,
+       "C_alt_stem": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_inf": {
+       "differ": 9,
+       "C_alt_stem": 6,
+       "C_inf": 3,
+       "neither": 0,
+       "sign_test_p": 0.507812,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_subj|C_part": {
+       "differ": 37,
+       "C_subj": 23,
+       "C_part": 12,
+       "neither": 2,
+       "sign_test_p": 0.089531,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_subj|C_vocab": {
+       "differ": 183,
+       "C_subj": 104,
+       "C_vocab": 8,
+       "neither": 71,
+       "sign_test_p": 0.0,
+       "a_beats_b": true,
+       "b_beats_a": false
+      },
+      "C_subj|C_lex": {
+       "differ": 0,
+       "C_subj": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_subj|C_inf": {
+       "differ": 92,
+       "C_subj": 39,
+       "C_inf": 48,
+       "neither": 5,
+       "sign_test_p": 0.391191,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_part|C_vocab": {
+       "differ": 73,
+       "C_part": 26,
+       "C_vocab": 3,
+       "neither": 44,
+       "sign_test_p": 1.5e-05,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_part|C_lex": {
+       "differ": 0,
+       "C_part": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_part|C_inf": {
+       "differ": 18,
+       "C_part": 7,
+       "C_inf": 9,
+       "neither": 2,
+       "sign_test_p": 0.803619,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_vocab|C_lex": {
+       "differ": 0,
+       "C_vocab": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_vocab|C_inf": {
+       "differ": 183,
+       "C_vocab": 8,
+       "C_inf": 113,
+       "neither": 62,
+       "sign_test_p": 0.0,
+       "a_beats_b": false,
+       "b_beats_a": true
+      },
+      "C_lex|C_inf": {
+       "differ": 0,
+       "C_lex": 0,
+       "C_inf": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      }
+     },
+     "residuals": [
+      "uneliminated_competitor:C_alt",
+      "uneliminated_competitor:C_alt_stem",
+      "uneliminated_competitor:C_inf",
+      "uneliminated_competitor:C_lex",
+      "uneliminated_competitor:C_subj"
+     ]
+    },
+    "B|trained": {
+     "status": "残余",
+     "epistemic_update": "OpenResidual",
+     "n_items": 55,
+     "unresolved": 0,
+     "no_candidate_match": 0,
+     "limit_hits": null,
+     "remaining": [
+      "C_sem",
+      "C_part",
+      "C_vocab",
+      "C_lex",
+      "C_inf"
+     ],
+     "candidate_accuracy": {
+      "C_sem": 0.7636,
+      "C_alt": 0.0545,
+      "C_alt_stem": 0.0545,
+      "C_subj": 0.1818,
+      "C_part": 0.0,
+      "C_vocab": 0.7636,
+      "C_lex": 0.0,
+      "C_inf": 0.7636
+     },
+     "candidate_matches": {
+      "C_sem": 42,
+      "C_alt": 3,
+      "C_alt_stem": 3,
+      "C_subj": 10,
+      "C_part": 0,
+      "C_vocab": 42,
+      "C_lex": 0,
+      "C_inf": 42
+     },
+     "candidate_defined": {
+      "C_sem": 55,
+      "C_alt": 55,
+      "C_alt_stem": 55,
+      "C_subj": 55,
+      "C_part": 0,
+      "C_vocab": 55,
+      "C_lex": 0,
+      "C_inf": 55
+     },
+     "pairs": {
+      "C_sem|C_alt": {
+       "differ": 55,
+       "C_sem": 42,
+       "C_alt": 3,
+       "neither": 10,
+       "sign_test_p": 0.0,
+       "a_beats_b": true,
+       "b_beats_a": false
+      },
+      "C_sem|C_alt_stem": {
+       "differ": 55,
+       "C_sem": 42,
+       "C_alt_stem": 3,
+       "neither": 10,
+       "sign_test_p": 0.0,
+       "a_beats_b": true,
+       "b_beats_a": false
+      },
+      "C_sem|C_subj": {
+       "differ": 55,
+       "C_sem": 42,
+       "C_subj": 10,
+       "neither": 3,
+       "sign_test_p": 9e-06,
+       "a_beats_b": true,
+       "b_beats_a": false
+      },
+      "C_sem|C_part": {
+       "differ": 0,
+       "C_sem": 0,
+       "C_part": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_vocab": {
+       "differ": 0,
+       "C_sem": 0,
+       "C_vocab": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_lex": {
+       "differ": 0,
+       "C_sem": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_inf": {
+       "differ": 0,
+       "C_sem": 0,
+       "C_inf": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_alt_stem": {
+       "differ": 0,
+       "C_alt": 0,
+       "C_alt_stem": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_subj": {
+       "differ": 55,
+       "C_alt": 3,
+       "C_subj": 10,
+       "neither": 42,
+       "sign_test_p": 0.092285,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_part": {
+       "differ": 0,
+       "C_alt": 0,
+       "C_part": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_vocab": {
+       "differ": 55,
+       "C_alt": 3,
+       "C_vocab": 42,
+       "neither": 10,
+       "sign_test_p": 0.0,
+       "a_beats_b": false,
+       "b_beats_a": true
+      },
+      "C_alt|C_lex": {
+       "differ": 0,
+       "C_alt": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_inf": {
+       "differ": 55,
+       "C_alt": 3,
+       "C_inf": 42,
+       "neither": 10,
+       "sign_test_p": 0.0,
+       "a_beats_b": false,
+       "b_beats_a": true
+      },
+      "C_alt_stem|C_subj": {
+       "differ": 55,
+       "C_alt_stem": 3,
+       "C_subj": 10,
+       "neither": 42,
+       "sign_test_p": 0.092285,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_part": {
+       "differ": 0,
+       "C_alt_stem": 0,
+       "C_part": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_vocab": {
+       "differ": 55,
+       "C_alt_stem": 3,
+       "C_vocab": 42,
+       "neither": 10,
+       "sign_test_p": 0.0,
+       "a_beats_b": false,
+       "b_beats_a": true
+      },
+      "C_alt_stem|C_lex": {
+       "differ": 0,
+       "C_alt_stem": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_inf": {
+       "differ": 55,
+       "C_alt_stem": 3,
+       "C_inf": 42,
+       "neither": 10,
+       "sign_test_p": 0.0,
+       "a_beats_b": false,
+       "b_beats_a": true
+      },
+      "C_subj|C_part": {
+       "differ": 0,
+       "C_subj": 0,
+       "C_part": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_subj|C_vocab": {
+       "differ": 55,
+       "C_subj": 10,
+       "C_vocab": 42,
+       "neither": 3,
+       "sign_test_p": 9e-06,
+       "a_beats_b": false,
+       "b_beats_a": true
+      },
+      "C_subj|C_lex": {
+       "differ": 0,
+       "C_subj": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_subj|C_inf": {
+       "differ": 55,
+       "C_subj": 10,
+       "C_inf": 42,
+       "neither": 3,
+       "sign_test_p": 9e-06,
+       "a_beats_b": false,
+       "b_beats_a": true
+      },
+      "C_part|C_vocab": {
+       "differ": 0,
+       "C_part": 0,
+       "C_vocab": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_part|C_lex": {
+       "differ": 0,
+       "C_part": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_part|C_inf": {
+       "differ": 0,
+       "C_part": 0,
+       "C_inf": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_vocab|C_lex": {
+       "differ": 0,
+       "C_vocab": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_vocab|C_inf": {
+       "differ": 0,
+       "C_vocab": 0,
+       "C_inf": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_lex|C_inf": {
+       "differ": 0,
+       "C_lex": 0,
+       "C_inf": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      }
+     },
+     "residuals": [
+      "uneliminated_competitor:C_inf",
+      "uneliminated_competitor:C_lex",
+      "uneliminated_competitor:C_part",
+      "uneliminated_competitor:C_vocab"
+     ]
+    },
+    "B|untrained": {
+     "status": "残余",
+     "epistemic_update": "OpenResidual",
+     "n_items": 110,
+     "unresolved": 0,
+     "no_candidate_match": 0,
+     "limit_hits": null,
+     "remaining": [
+      "C_sem",
+      "C_part",
+      "C_vocab",
+      "C_lex",
+      "C_inf"
+     ],
+     "candidate_accuracy": {
+      "C_sem": 0.8636,
+      "C_alt": 0.0364,
+      "C_alt_stem": 0.0364,
+      "C_subj": 0.1,
+      "C_part": 0.0,
+      "C_vocab": 0.8636,
+      "C_lex": 0.0,
+      "C_inf": 0.8636
+     },
+     "candidate_matches": {
+      "C_sem": 95,
+      "C_alt": 4,
+      "C_alt_stem": 4,
+      "C_subj": 11,
+      "C_part": 0,
+      "C_vocab": 95,
+      "C_lex": 0,
+      "C_inf": 95
+     },
+     "candidate_defined": {
+      "C_sem": 110,
+      "C_alt": 110,
+      "C_alt_stem": 110,
+      "C_subj": 110,
+      "C_part": 0,
+      "C_vocab": 110,
+      "C_lex": 0,
+      "C_inf": 110
+     },
+     "pairs": {
+      "C_sem|C_alt": {
+       "differ": 110,
+       "C_sem": 95,
+       "C_alt": 4,
+       "neither": 11,
+       "sign_test_p": 0.0,
+       "a_beats_b": true,
+       "b_beats_a": false
+      },
+      "C_sem|C_alt_stem": {
+       "differ": 110,
+       "C_sem": 95,
+       "C_alt_stem": 4,
+       "neither": 11,
+       "sign_test_p": 0.0,
+       "a_beats_b": true,
+       "b_beats_a": false
+      },
+      "C_sem|C_subj": {
+       "differ": 110,
+       "C_sem": 95,
+       "C_subj": 11,
+       "neither": 4,
+       "sign_test_p": 0.0,
+       "a_beats_b": true,
+       "b_beats_a": false
+      },
+      "C_sem|C_part": {
+       "differ": 0,
+       "C_sem": 0,
+       "C_part": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_vocab": {
+       "differ": 0,
+       "C_sem": 0,
+       "C_vocab": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_lex": {
+       "differ": 0,
+       "C_sem": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_inf": {
+       "differ": 0,
+       "C_sem": 0,
+       "C_inf": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_alt_stem": {
+       "differ": 0,
+       "C_alt": 0,
+       "C_alt_stem": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_subj": {
+       "differ": 110,
+       "C_alt": 4,
+       "C_subj": 11,
+       "neither": 95,
+       "sign_test_p": 0.118469,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_part": {
+       "differ": 0,
+       "C_alt": 0,
+       "C_part": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_vocab": {
+       "differ": 110,
+       "C_alt": 4,
+       "C_vocab": 95,
+       "neither": 11,
+       "sign_test_p": 0.0,
+       "a_beats_b": false,
+       "b_beats_a": true
+      },
+      "C_alt|C_lex": {
+       "differ": 0,
+       "C_alt": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_inf": {
+       "differ": 110,
+       "C_alt": 4,
+       "C_inf": 95,
+       "neither": 11,
+       "sign_test_p": 0.0,
+       "a_beats_b": false,
+       "b_beats_a": true
+      },
+      "C_alt_stem|C_subj": {
+       "differ": 110,
+       "C_alt_stem": 4,
+       "C_subj": 11,
+       "neither": 95,
+       "sign_test_p": 0.118469,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_part": {
+       "differ": 0,
+       "C_alt_stem": 0,
+       "C_part": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_vocab": {
+       "differ": 110,
+       "C_alt_stem": 4,
+       "C_vocab": 95,
+       "neither": 11,
+       "sign_test_p": 0.0,
+       "a_beats_b": false,
+       "b_beats_a": true
+      },
+      "C_alt_stem|C_lex": {
+       "differ": 0,
+       "C_alt_stem": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_inf": {
+       "differ": 110,
+       "C_alt_stem": 4,
+       "C_inf": 95,
+       "neither": 11,
+       "sign_test_p": 0.0,
+       "a_beats_b": false,
+       "b_beats_a": true
+      },
+      "C_subj|C_part": {
+       "differ": 0,
+       "C_subj": 0,
+       "C_part": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_subj|C_vocab": {
+       "differ": 110,
+       "C_subj": 11,
+       "C_vocab": 95,
+       "neither": 4,
+       "sign_test_p": 0.0,
+       "a_beats_b": false,
+       "b_beats_a": true
+      },
+      "C_subj|C_lex": {
+       "differ": 0,
+       "C_subj": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_subj|C_inf": {
+       "differ": 110,
+       "C_subj": 11,
+       "C_inf": 95,
+       "neither": 4,
+       "sign_test_p": 0.0,
+       "a_beats_b": false,
+       "b_beats_a": true
+      },
+      "C_part|C_vocab": {
+       "differ": 0,
+       "C_part": 0,
+       "C_vocab": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_part|C_lex": {
+       "differ": 0,
+       "C_part": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_part|C_inf": {
+       "differ": 0,
+       "C_part": 0,
+       "C_inf": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_vocab|C_lex": {
+       "differ": 0,
+       "C_vocab": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_vocab|C_inf": {
+       "differ": 0,
+       "C_vocab": 0,
+       "C_inf": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_lex|C_inf": {
+       "differ": 0,
+       "C_lex": 0,
+       "C_inf": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      }
+     },
+     "residuals": [
+      "uneliminated_competitor:C_inf",
+      "uneliminated_competitor:C_lex",
+      "uneliminated_competitor:C_part",
+      "uneliminated_competitor:C_vocab"
+     ]
+    },
+    "C|trained": {
+     "status": "残余",
+     "epistemic_update": "OpenResidual",
+     "n_items": 147,
+     "unresolved": 0,
+     "no_candidate_match": 29,
+     "limit_hits": null,
+     "remaining": [
+      "C_sem",
+      "C_alt",
+      "C_alt_stem",
+      "C_subj",
+      "C_part",
+      "C_vocab",
+      "C_lex",
+      "C_inf"
+     ],
+     "candidate_accuracy": {
+      "C_sem": 0.5918,
+      "C_alt": 0.5918,
+      "C_alt_stem": 0.5918,
+      "C_subj": 0.5238,
+      "C_part": 0.3649,
+      "C_vocab": 0.5918,
+      "C_lex": 0.6533,
+      "C_inf": 0.5918
+     },
+     "candidate_matches": {
+      "C_sem": 87,
+      "C_alt": 87,
+      "C_alt_stem": 87,
+      "C_subj": 77,
+      "C_part": 27,
+      "C_vocab": 87,
+      "C_lex": 49,
+      "C_inf": 87
+     },
+     "candidate_defined": {
+      "C_sem": 147,
+      "C_alt": 147,
+      "C_alt_stem": 147,
+      "C_subj": 147,
+      "C_part": 74,
+      "C_vocab": 147,
+      "C_lex": 75,
+      "C_inf": 147
+     },
+     "pairs": {
+      "C_sem|C_alt": {
+       "differ": 0,
+       "C_sem": 0,
+       "C_alt": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_alt_stem": {
+       "differ": 0,
+       "C_sem": 0,
+       "C_alt_stem": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_subj": {
+       "differ": 74,
+       "C_sem": 41,
+       "C_subj": 31,
+       "neither": 2,
+       "sign_test_p": 0.288784,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_part": {
+       "differ": 0,
+       "C_sem": 0,
+       "C_part": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_vocab": {
+       "differ": 0,
+       "C_sem": 0,
+       "C_vocab": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_lex": {
+       "differ": 0,
+       "C_sem": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_inf": {
+       "differ": 0,
+       "C_sem": 0,
+       "C_inf": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_alt_stem": {
+       "differ": 0,
+       "C_alt": 0,
+       "C_alt_stem": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_subj": {
+       "differ": 74,
+       "C_alt": 41,
+       "C_subj": 31,
+       "neither": 2,
+       "sign_test_p": 0.288784,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_part": {
+       "differ": 0,
+       "C_alt": 0,
+       "C_part": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_vocab": {
+       "differ": 0,
+       "C_alt": 0,
+       "C_vocab": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_lex": {
+       "differ": 0,
+       "C_alt": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_inf": {
+       "differ": 0,
+       "C_alt": 0,
+       "C_inf": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_subj": {
+       "differ": 74,
+       "C_alt_stem": 41,
+       "C_subj": 31,
+       "neither": 2,
+       "sign_test_p": 0.288784,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_part": {
+       "differ": 0,
+       "C_alt_stem": 0,
+       "C_part": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_vocab": {
+       "differ": 0,
+       "C_alt_stem": 0,
+       "C_vocab": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_lex": {
+       "differ": 0,
+       "C_alt_stem": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_inf": {
+       "differ": 0,
+       "C_alt_stem": 0,
+       "C_inf": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_subj|C_part": {
+       "differ": 38,
+       "C_subj": 23,
+       "C_part": 15,
+       "neither": 0,
+       "sign_test_p": 0.255875,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_subj|C_vocab": {
+       "differ": 74,
+       "C_subj": 31,
+       "C_vocab": 41,
+       "neither": 2,
+       "sign_test_p": 0.288784,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_subj|C_lex": {
+       "differ": 38,
+       "C_subj": 23,
+       "C_lex": 15,
+       "neither": 0,
+       "sign_test_p": 0.255875,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_subj|C_inf": {
+       "differ": 74,
+       "C_subj": 31,
+       "C_inf": 41,
+       "neither": 2,
+       "sign_test_p": 0.288784,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_part|C_vocab": {
+       "differ": 0,
+       "C_part": 0,
+       "C_vocab": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_part|C_lex": {
+       "differ": 0,
+       "C_part": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_part|C_inf": {
+       "differ": 0,
+       "C_part": 0,
+       "C_inf": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_vocab|C_lex": {
+       "differ": 0,
+       "C_vocab": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_vocab|C_inf": {
+       "differ": 0,
+       "C_vocab": 0,
+       "C_inf": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_lex|C_inf": {
+       "differ": 0,
+       "C_lex": 0,
+       "C_inf": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      }
+     },
+     "residuals": [
+      "uneliminated_competitor:C_alt",
+      "uneliminated_competitor:C_alt_stem",
+      "uneliminated_competitor:C_inf",
+      "uneliminated_competitor:C_lex",
+      "uneliminated_competitor:C_part",
+      "uneliminated_competitor:C_subj",
+      "uneliminated_competitor:C_vocab"
+     ]
+    },
+    "C|untrained": {
+     "status": "残余",
+     "epistemic_update": "OpenResidual",
+     "n_items": 146,
+     "unresolved": 0,
+     "no_candidate_match": 26,
+     "limit_hits": null,
+     "remaining": [
+      "C_sem",
+      "C_alt",
+      "C_alt_stem",
+      "C_subj",
+      "C_part",
+      "C_lex",
+      "C_inf"
+     ],
+     "candidate_accuracy": {
+      "C_sem": 0.5548,
+      "C_alt": 0.5548,
+      "C_alt_stem": 0.5548,
+      "C_subj": 0.5411,
+      "C_part": 0.3649,
+      "C_vocab": 0.0342,
+      "C_lex": 0.0,
+      "C_inf": 0.5548
+     },
+     "candidate_matches": {
+      "C_sem": 81,
+      "C_alt": 81,
+      "C_alt_stem": 81,
+      "C_subj": 79,
+      "C_part": 27,
+      "C_vocab": 5,
+      "C_lex": 0,
+      "C_inf": 81
+     },
+     "candidate_defined": {
+      "C_sem": 146,
+      "C_alt": 146,
+      "C_alt_stem": 146,
+      "C_subj": 146,
+      "C_part": 74,
+      "C_vocab": 146,
+      "C_lex": 0,
+      "C_inf": 146
+     },
+     "pairs": {
+      "C_sem|C_alt": {
+       "differ": 0,
+       "C_sem": 0,
+       "C_alt": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_alt_stem": {
+       "differ": 0,
+       "C_sem": 0,
+       "C_alt_stem": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_subj": {
+       "differ": 72,
+       "C_sem": 36,
+       "C_subj": 34,
+       "neither": 2,
+       "sign_test_p": 0.904975,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_part": {
+       "differ": 0,
+       "C_sem": 0,
+       "C_part": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_vocab": {
+       "differ": 146,
+       "C_sem": 81,
+       "C_vocab": 5,
+       "neither": 60,
+       "sign_test_p": 0.0,
+       "a_beats_b": true,
+       "b_beats_a": false
+      },
+      "C_sem|C_lex": {
+       "differ": 0,
+       "C_sem": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_sem|C_inf": {
+       "differ": 0,
+       "C_sem": 0,
+       "C_inf": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_alt_stem": {
+       "differ": 0,
+       "C_alt": 0,
+       "C_alt_stem": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_subj": {
+       "differ": 72,
+       "C_alt": 36,
+       "C_subj": 34,
+       "neither": 2,
+       "sign_test_p": 0.904975,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_part": {
+       "differ": 0,
+       "C_alt": 0,
+       "C_part": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_vocab": {
+       "differ": 146,
+       "C_alt": 81,
+       "C_vocab": 5,
+       "neither": 60,
+       "sign_test_p": 0.0,
+       "a_beats_b": true,
+       "b_beats_a": false
+      },
+      "C_alt|C_lex": {
+       "differ": 0,
+       "C_alt": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt|C_inf": {
+       "differ": 0,
+       "C_alt": 0,
+       "C_inf": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_subj": {
+       "differ": 72,
+       "C_alt_stem": 36,
+       "C_subj": 34,
+       "neither": 2,
+       "sign_test_p": 0.904975,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_part": {
+       "differ": 0,
+       "C_alt_stem": 0,
+       "C_part": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_vocab": {
+       "differ": 146,
+       "C_alt_stem": 81,
+       "C_vocab": 5,
+       "neither": 60,
+       "sign_test_p": 0.0,
+       "a_beats_b": true,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_lex": {
+       "differ": 0,
+       "C_alt_stem": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_alt_stem|C_inf": {
+       "differ": 0,
+       "C_alt_stem": 0,
+       "C_inf": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_subj|C_part": {
+       "differ": 36,
+       "C_subj": 22,
+       "C_part": 14,
+       "neither": 0,
+       "sign_test_p": 0.242985,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_subj|C_vocab": {
+       "differ": 146,
+       "C_subj": 79,
+       "C_vocab": 5,
+       "neither": 62,
+       "sign_test_p": 0.0,
+       "a_beats_b": true,
+       "b_beats_a": false
+      },
+      "C_subj|C_lex": {
+       "differ": 0,
+       "C_subj": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_subj|C_inf": {
+       "differ": 72,
+       "C_subj": 34,
+       "C_inf": 36,
+       "neither": 2,
+       "sign_test_p": 0.904975,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_part|C_vocab": {
+       "differ": 74,
+       "C_part": 27,
+       "C_vocab": 3,
+       "neither": 44,
+       "sign_test_p": 8e-06,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_part|C_lex": {
+       "differ": 0,
+       "C_part": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_part|C_inf": {
+       "differ": 0,
+       "C_part": 0,
+       "C_inf": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_vocab|C_lex": {
+       "differ": 0,
+       "C_vocab": 0,
+       "C_lex": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      },
+      "C_vocab|C_inf": {
+       "differ": 146,
+       "C_vocab": 5,
+       "C_inf": 81,
+       "neither": 60,
+       "sign_test_p": 0.0,
+       "a_beats_b": false,
+       "b_beats_a": true
+      },
+      "C_lex|C_inf": {
+       "differ": 0,
+       "C_lex": 0,
+       "C_inf": 0,
+       "neither": 0,
+       "sign_test_p": 1.0,
+       "a_beats_b": false,
+       "b_beats_a": false
+      }
+     },
+     "residuals": [
+      "uneliminated_competitor:C_alt",
+      "uneliminated_competitor:C_alt_stem",
+      "uneliminated_competitor:C_inf",
+      "uneliminated_competitor:C_lex",
+      "uneliminated_competitor:C_part",
+      "uneliminated_competitor:C_subj"
+     ]
+    }
+   }
+  },
+  "nat_ja": {
+   "n_items": 384,
+   "overall_acc": 0.5703,
+   "limit_hits": 0,
+   "unresolved": 136,
+   "by_suite": {
+    "N1_ni_giver_active": {
+     "n": 96,
+     "acc": 0.5625,
+     "unresolved": 36,
+     "ni_only_acc": 0.4375
+    },
+    "N2_ni_agent_passive": {
+     "n": 144,
+     "acc": 0.5903,
+     "unresolved": 45,
+     "ni_only_acc": 0.4583
+    },
+    "N3_wa_ga_scrambling": {
+     "n": 96,
+     "acc": 0.5938,
+     "unresolved": 30,
+     "ni_only_acc": 0.2812
+    },
+    "N4_abstention": {
+     "n": 48,
+     "acc": 0.4792,
+     "unresolved": 25,
+     "ni_only_acc": 0.625
+    }
+   },
+   "by_format": {
+    "name_or_unk": {
+     "n": 192,
+     "acc": 0.8125,
+     "unresolved": 7,
+     "sentence_like_rate": 0.0208
+    },
+    "sentence": {
+     "n": 192,
+     "acc": 0.3281,
+     "unresolved": 129,
+     "sentence_like_rate": 1.0
+    }
+   },
+   "ledger": {
+    "status": "残余",
+    "epistemic_update": "OpenResidual",
+    "n_items": 384,
+    "unresolved": 136,
+    "no_candidate_match": 136,
+    "limit_hits": 0,
+    "remaining": [
+     "C_sem",
+     "C_part"
+    ],
+    "candidate_accuracy": {
+     "C_sem": 0.5703,
+     "C_part": 0.1161,
+     "C_first_mention": 0.2344,
+     "C_last_mention": 0.3516
+    },
+    "candidate_matches": {
+     "C_sem": 219,
+     "C_part": 13,
+     "C_first_mention": 90,
+     "C_last_mention": 135
+    },
+    "candidate_defined": {
+     "C_sem": 384,
+     "C_part": 112,
+     "C_first_mention": 384,
+     "C_last_mention": 384
+    },
+    "pairs": {
+     "C_sem|C_part": {
+      "differ": 80,
+      "C_sem": 36,
+      "C_part": 4,
+      "neither": 40,
+      "sign_test_p": 0.0,
+      "a_beats_b": false,
+      "b_beats_a": false
+     },
+     "C_sem|C_first_mention": {
+      "differ": 256,
+      "C_sem": 137,
+      "C_first_mention": 8,
+      "neither": 111,
+      "sign_test_p": 0.0,
+      "a_beats_b": true,
+      "b_beats_a": false
+     },
+     "C_sem|C_last_mention": {
+      "differ": 176,
+      "C_sem": 105,
+      "C_last_mention": 21,
+      "neither": 50,
+      "sign_test_p": 0.0,
+      "a_beats_b": true,
+      "b_beats_a": false
+     },
+     "C_part|C_first_mention": {
+      "differ": 16,
+      "C_part": 8,
+      "C_first_mention": 0,
+      "neither": 8,
+      "sign_test_p": 0.007812,
+      "a_beats_b": true,
+      "b_beats_a": false
+     },
+     "C_part|C_last_mention": {
+      "differ": 96,
+      "C_part": 5,
+      "C_last_mention": 43,
+      "neither": 48,
+      "sign_test_p": 0.0,
+      "a_beats_b": false,
+      "b_beats_a": false
+     },
+     "C_first_mention|C_last_mention": {
+      "differ": 384,
+      "C_first_mention": 90,
+      "C_last_mention": 135,
+      "neither": 159,
+      "sign_test_p": 0.003264,
+      "a_beats_b": false,
+      "b_beats_a": false
+     }
+    },
+    "residuals": [
+     "uneliminated_competitor:C_part",
+     "unresolved_answers:136"
+    ]
+   }
+  },
+  "jcqa": {
+   "n_items": 200,
+   "acc": 0.945,
+   "unresolved": 0,
+   "limit_hits": 0
+  }
+ },
+ "seconds": 64.1
+}

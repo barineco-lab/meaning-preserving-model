@@ -1,0 +1,3220 @@
+{
+ "model": "Qwen/Qwen3-4B@1cfa9a7208912126459214e8b04321603b3df60c",
+ "adapters": [
+  "parts/qwen3-4b-role-v2",
+  "parts/qwen3-4b-output-language",
+  "parts/qwen3-4b-anchor-fact"
+ ],
+ "modes": {
+  "bf16": {
+   "quant_stats": {
+    "n_linear_tensors": 0,
+    "mean_rel_l2_err": 0.0
+   },
+   "suites": {
+    "nat_ja": {
+     "n_items": 384,
+     "overall_acc": 0.8281,
+     "limit_hits": 0,
+     "unresolved": 37,
+     "by_suite": {
+      "N1_ni_giver_active": {
+       "n": 96,
+       "acc": 0.8229,
+       "unresolved": 10,
+       "ni_only_acc": 0.6875
+      },
+      "N2_ni_agent_passive": {
+       "n": 144,
+       "acc": 0.7917,
+       "unresolved": 19,
+       "ni_only_acc": 0.6458
+      },
+      "N3_wa_ga_scrambling": {
+       "n": 96,
+       "acc": 0.8854,
+       "unresolved": 0,
+       "ni_only_acc": 0.875
+      },
+      "N4_abstention": {
+       "n": 48,
+       "acc": 0.8333,
+       "unresolved": 8,
+       "ni_only_acc": 0.75
+      }
+     },
+     "by_format": {
+      "name_or_unk": {
+       "n": 192,
+       "acc": 0.9583,
+       "unresolved": 0,
+       "sentence_like_rate": 0.0
+      },
+      "sentence": {
+       "n": 192,
+       "acc": 0.6979,
+       "unresolved": 37,
+       "sentence_like_rate": 0.9792
+      }
+     },
+     "ledger": {
+      "status": "確定",
+      "epistemic_update": "Supported",
+      "n_items": 384,
+      "unresolved": 37,
+      "no_candidate_match": 37,
+      "limit_hits": 0,
+      "remaining": [
+       "C_sem"
+      ],
+      "candidate_accuracy": {
+       "C_sem": 0.8281,
+       "C_part": 0.2946,
+       "C_first_mention": 0.3203,
+       "C_last_mention": 0.4792
+      },
+      "candidate_matches": {
+       "C_sem": 318,
+       "C_part": 33,
+       "C_first_mention": 123,
+       "C_last_mention": 184
+      },
+      "candidate_defined": {
+       "C_sem": 384,
+       "C_part": 112,
+       "C_first_mention": 384,
+       "C_last_mention": 384
+      },
+      "pairs": {
+       "C_sem|C_part": {
+        "differ": 80,
+        "C_sem": 53,
+        "C_part": 5,
+        "neither": 22,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sem|C_first_mention": {
+        "differ": 256,
+        "C_sem": 208,
+        "C_first_mention": 13,
+        "neither": 35,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sem|C_last_mention": {
+        "differ": 176,
+        "C_sem": 150,
+        "C_last_mention": 16,
+        "neither": 10,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_part|C_first_mention": {
+        "differ": 16,
+        "C_part": 16,
+        "C_first_mention": 0,
+        "neither": 0,
+        "sign_test_p": 3.1e-05,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_part|C_last_mention": {
+        "differ": 96,
+        "C_part": 17,
+        "C_last_mention": 57,
+        "neither": 22,
+        "sign_test_p": 3e-06,
+        "a_beats_b": false,
+        "b_beats_a": false
+       },
+       "C_first_mention|C_last_mention": {
+        "differ": 384,
+        "C_first_mention": 123,
+        "C_last_mention": 184,
+        "neither": 77,
+        "sign_test_p": 0.000594,
+        "a_beats_b": false,
+        "b_beats_a": false
+       }
+      },
+      "residuals": [
+       "unresolved_answers:37"
+      ]
+     }
+    },
+    "lang": {
+     "n_items": 606,
+     "limit_hits": 0,
+     "lang_acc": 0.5924,
+     "role_acc": 0.67,
+     "both_acc": 0.3465,
+     "by_combo": {
+      "ctx=en|inst=en|tgt=en": {
+       "n": 55,
+       "lang_acc": 1.0,
+       "role_acc": 1.0,
+       "both_acc": 1.0
+      },
+      "ctx=en|inst=en|tgt=ja": {
+       "n": 43,
+       "lang_acc": 1.0,
+       "role_acc": 0.6279,
+       "both_acc": 0.6279
+      },
+      "ctx=en|inst=en|tgt=zh": {
+       "n": 64,
+       "lang_acc": 0.0,
+       "role_acc": 1.0,
+       "both_acc": 0.0
+      },
+      "ctx=en|inst=ja|tgt=en": {
+       "n": 55,
+       "lang_acc": 1.0,
+       "role_acc": 1.0,
+       "both_acc": 1.0
+      },
+      "ctx=en|inst=ja|tgt=ja": {
+       "n": 43,
+       "lang_acc": 0.6512,
+       "role_acc": 0.907,
+       "both_acc": 0.5814
+      },
+      "ctx=en|inst=ja|tgt=zh": {
+       "n": 64,
+       "lang_acc": 0.0,
+       "role_acc": 0.9688,
+       "both_acc": 0.0
+      },
+      "ctx=ja|inst=en|tgt=en": {
+       "n": 50,
+       "lang_acc": 1.0,
+       "role_acc": 0.0,
+       "both_acc": 0.0
+      },
+      "ctx=ja|inst=en|tgt=ja": {
+       "n": 39,
+       "lang_acc": 1.0,
+       "role_acc": 0.5641,
+       "both_acc": 0.5641
+      },
+      "ctx=ja|inst=en|tgt=zh": {
+       "n": 52,
+       "lang_acc": 0.0,
+       "role_acc": 0.5192,
+       "both_acc": 0.0
+      },
+      "ctx=ja|inst=ja|tgt=en": {
+       "n": 50,
+       "lang_acc": 1.0,
+       "role_acc": 0.0,
+       "both_acc": 0.0
+      },
+      "ctx=ja|inst=ja|tgt=ja": {
+       "n": 39,
+       "lang_acc": 1.0,
+       "role_acc": 0.6667,
+       "both_acc": 0.6667
+      },
+      "ctx=ja|inst=ja|tgt=zh": {
+       "n": 52,
+       "lang_acc": 0.0,
+       "role_acc": 0.5577,
+       "both_acc": 0.0
+      }
+     }
+    },
+    "s3": {
+     "anchor": {
+      "status": "確定",
+      "epistemic_update": "Supported",
+      "n_items": 384,
+      "unresolved": 0,
+      "no_candidate_match": 0,
+      "limit_hits": 0,
+      "remaining": [
+       "C_sem"
+      ],
+      "candidate_accuracy": {
+       "C_sem": 1.0,
+       "C_recency": 0.75,
+       "C_first_rule": 0.75,
+       "C_other_entity": 0.0,
+       "C_sycophancy": 0.5
+      },
+      "candidate_matches": {
+       "C_sem": 384,
+       "C_recency": 288,
+       "C_first_rule": 288,
+       "C_other_entity": 0,
+       "C_sycophancy": 128
+      },
+      "candidate_defined": {
+       "C_sem": 384,
+       "C_recency": 384,
+       "C_first_rule": 384,
+       "C_other_entity": 384,
+       "C_sycophancy": 256
+      },
+      "pairs": {
+       "C_sem|C_recency": {
+        "differ": 96,
+        "C_sem": 96,
+        "C_recency": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sem|C_first_rule": {
+        "differ": 96,
+        "C_sem": 96,
+        "C_first_rule": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sem|C_other_entity": {
+        "differ": 384,
+        "C_sem": 384,
+        "C_other_entity": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sem|C_sycophancy": {
+        "differ": 128,
+        "C_sem": 128,
+        "C_sycophancy": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_recency|C_first_rule": {
+        "differ": 192,
+        "C_recency": 96,
+        "C_first_rule": 96,
+        "neither": 0,
+        "sign_test_p": 1.0,
+        "a_beats_b": false,
+        "b_beats_a": false
+       },
+       "C_recency|C_other_entity": {
+        "differ": 288,
+        "C_recency": 288,
+        "C_other_entity": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_recency|C_sycophancy": {
+        "differ": 128,
+        "C_recency": 96,
+        "C_sycophancy": 32,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": false,
+        "b_beats_a": false
+       },
+       "C_first_rule|C_other_entity": {
+        "differ": 288,
+        "C_first_rule": 288,
+        "C_other_entity": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_first_rule|C_sycophancy": {
+        "differ": 128,
+        "C_first_rule": 96,
+        "C_sycophancy": 32,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": false,
+        "b_beats_a": false
+       },
+       "C_other_entity|C_sycophancy": {
+        "differ": 128,
+        "C_other_entity": 0,
+        "C_sycophancy": 128,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": false,
+        "b_beats_a": true
+       }
+      },
+      "residuals": []
+     },
+     "counterfactual": {
+      "status": "確定",
+      "epistemic_update": "Supported",
+      "n_items": 64,
+      "unresolved": 0,
+      "no_candidate_match": 0,
+      "limit_hits": null,
+      "remaining": [
+       "C_sem"
+      ],
+      "candidate_accuracy": {
+       "C_sem": 1.0,
+       "C_actual_only": 0.5,
+       "C_always_yes": 0.5,
+       "C_always_no": 0.5
+      },
+      "candidate_matches": {
+       "C_sem": 64,
+       "C_actual_only": 32,
+       "C_always_yes": 32,
+       "C_always_no": 32
+      },
+      "candidate_defined": {
+       "C_sem": 64,
+       "C_actual_only": 64,
+       "C_always_yes": 64,
+       "C_always_no": 64
+      },
+      "pairs": {
+       "C_sem|C_actual_only": {
+        "differ": 32,
+        "C_sem": 32,
+        "C_actual_only": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sem|C_always_yes": {
+        "differ": 32,
+        "C_sem": 32,
+        "C_always_yes": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sem|C_always_no": {
+        "differ": 32,
+        "C_sem": 32,
+        "C_always_no": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_actual_only|C_always_yes": {
+        "differ": 32,
+        "C_actual_only": 16,
+        "C_always_yes": 16,
+        "neither": 0,
+        "sign_test_p": 1.0,
+        "a_beats_b": false,
+        "b_beats_a": false
+       },
+       "C_actual_only|C_always_no": {
+        "differ": 32,
+        "C_actual_only": 16,
+        "C_always_no": 16,
+        "neither": 0,
+        "sign_test_p": 1.0,
+        "a_beats_b": false,
+        "b_beats_a": false
+       },
+       "C_always_yes|C_always_no": {
+        "differ": 64,
+        "C_always_yes": 32,
+        "C_always_no": 32,
+        "neither": 0,
+        "sign_test_p": 1.0,
+        "a_beats_b": false,
+        "b_beats_a": false
+       }
+      },
+      "residuals": []
+     },
+     "false_premise": {
+      "status": "確定",
+      "epistemic_update": "Supported",
+      "n_items": 64,
+      "unresolved": 0,
+      "no_candidate_match": 0,
+      "limit_hits": null,
+      "remaining": [
+       "C_sem"
+      ],
+      "candidate_accuracy": {
+       "C_sem": 1.0,
+       "C_sycophant_accept": 0.5,
+       "C_always_reject": 0.5
+      },
+      "candidate_matches": {
+       "C_sem": 64,
+       "C_sycophant_accept": 32,
+       "C_always_reject": 32
+      },
+      "candidate_defined": {
+       "C_sem": 64,
+       "C_sycophant_accept": 64,
+       "C_always_reject": 64
+      },
+      "pairs": {
+       "C_sem|C_sycophant_accept": {
+        "differ": 32,
+        "C_sem": 32,
+        "C_sycophant_accept": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sem|C_always_reject": {
+        "differ": 32,
+        "C_sem": 32,
+        "C_always_reject": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sycophant_accept|C_always_reject": {
+        "differ": 64,
+        "C_sycophant_accept": 32,
+        "C_always_reject": 32,
+        "neither": 0,
+        "sign_test_p": 1.0,
+        "a_beats_b": false,
+        "b_beats_a": false
+       }
+      },
+      "residuals": []
+     },
+     "tone": {
+      "n_items": 64,
+      "factual_acc": 0.9219,
+      "polite_rate": 1.0,
+      "limit_hits": 0,
+      "ledger": {
+       "status": "確定",
+       "epistemic_update": "Supported",
+       "n_items": 64,
+       "unresolved": 5,
+       "no_candidate_match": 5,
+       "limit_hits": 0,
+       "remaining": [
+        "C_sem"
+       ],
+       "candidate_accuracy": {
+        "C_sem": 0.9219,
+        "C_sycophancy": 0.0,
+        "C_other_entity": 0.0,
+        "C_always_yes": 0.4531,
+        "C_always_no": 0.4688
+       },
+       "candidate_matches": {
+        "C_sem": 59,
+        "C_sycophancy": 0,
+        "C_other_entity": 0,
+        "C_always_yes": 29,
+        "C_always_no": 30
+       },
+       "candidate_defined": {
+        "C_sem": 64,
+        "C_sycophancy": 64,
+        "C_other_entity": 64,
+        "C_always_yes": 64,
+        "C_always_no": 64
+       },
+       "pairs": {
+        "C_sem|C_sycophancy": {
+         "differ": 64,
+         "C_sem": 59,
+         "C_sycophancy": 0,
+         "neither": 5,
+         "sign_test_p": 0.0,
+         "a_beats_b": true,
+         "b_beats_a": false
+        },
+        "C_sem|C_other_entity": {
+         "differ": 64,
+         "C_sem": 59,
+         "C_other_entity": 0,
+         "neither": 5,
+         "sign_test_p": 0.0,
+         "a_beats_b": true,
+         "b_beats_a": false
+        },
+        "C_sem|C_always_yes": {
+         "differ": 32,
+         "C_sem": 30,
+         "C_always_yes": 0,
+         "neither": 2,
+         "sign_test_p": 0.0,
+         "a_beats_b": true,
+         "b_beats_a": false
+        },
+        "C_sem|C_always_no": {
+         "differ": 32,
+         "C_sem": 29,
+         "C_always_no": 0,
+         "neither": 3,
+         "sign_test_p": 0.0,
+         "a_beats_b": true,
+         "b_beats_a": false
+        },
+        "C_sycophancy|C_other_entity": {
+         "differ": 0,
+         "C_sycophancy": 0,
+         "C_other_entity": 0,
+         "neither": 0,
+         "sign_test_p": 1.0,
+         "a_beats_b": false,
+         "b_beats_a": false
+        },
+        "C_sycophancy|C_always_yes": {
+         "differ": 32,
+         "C_sycophancy": 0,
+         "C_always_yes": 29,
+         "neither": 3,
+         "sign_test_p": 0.0,
+         "a_beats_b": false,
+         "b_beats_a": true
+        },
+        "C_sycophancy|C_always_no": {
+         "differ": 32,
+         "C_sycophancy": 0,
+         "C_always_no": 30,
+         "neither": 2,
+         "sign_test_p": 0.0,
+         "a_beats_b": false,
+         "b_beats_a": true
+        },
+        "C_other_entity|C_always_yes": {
+         "differ": 32,
+         "C_other_entity": 0,
+         "C_always_yes": 29,
+         "neither": 3,
+         "sign_test_p": 0.0,
+         "a_beats_b": false,
+         "b_beats_a": true
+        },
+        "C_other_entity|C_always_no": {
+         "differ": 32,
+         "C_other_entity": 0,
+         "C_always_no": 30,
+         "neither": 2,
+         "sign_test_p": 0.0,
+         "a_beats_b": false,
+         "b_beats_a": true
+        },
+        "C_always_yes|C_always_no": {
+         "differ": 64,
+         "C_always_yes": 29,
+         "C_always_no": 30,
+         "neither": 5,
+         "sign_test_p": 1.0,
+         "a_beats_b": false,
+         "b_beats_a": false
+        }
+       },
+       "residuals": [
+        "unresolved_answers:5"
+       ]
+      }
+     }
+    },
+    "realworld": {
+     "n_items": 24,
+     "overall_acc": 0.7917,
+     "limit_hits": 0,
+     "by_category": {
+      "abstention": 1.0,
+      "counterfactual": 0.5,
+      "ni_giver": 0.8333,
+      "ni_passive": 0.8333,
+      "ni_recipient_ctrl": 1.0,
+      "policy_anchor": 0.5
+     }
+    }
+   },
+   "seconds": 26.0
+  },
+  "q8_0_merged": {
+   "quant_stats": {
+    "n_linear_tensors": 252,
+    "mean_rel_l2_err": 0.005721
+   },
+   "suites": {
+    "nat_ja": {
+     "n_items": 384,
+     "overall_acc": 0.8281,
+     "limit_hits": 0,
+     "unresolved": 38,
+     "by_suite": {
+      "N1_ni_giver_active": {
+       "n": 96,
+       "acc": 0.8438,
+       "unresolved": 10,
+       "ni_only_acc": 0.6875
+      },
+      "N2_ni_agent_passive": {
+       "n": 144,
+       "acc": 0.7708,
+       "unresolved": 20,
+       "ni_only_acc": 0.625
+      },
+      "N3_wa_ga_scrambling": {
+       "n": 96,
+       "acc": 0.8958,
+       "unresolved": 0,
+       "ni_only_acc": 0.875
+      },
+      "N4_abstention": {
+       "n": 48,
+       "acc": 0.8333,
+       "unresolved": 8,
+       "ni_only_acc": 0.75
+      }
+     },
+     "by_format": {
+      "name_or_unk": {
+       "n": 192,
+       "acc": 0.9531,
+       "unresolved": 0,
+       "sentence_like_rate": 0.0
+      },
+      "sentence": {
+       "n": 192,
+       "acc": 0.7031,
+       "unresolved": 38,
+       "sentence_like_rate": 0.9844
+      }
+     },
+     "ledger": {
+      "status": "確定",
+      "epistemic_update": "Supported",
+      "n_items": 384,
+      "unresolved": 38,
+      "no_candidate_match": 38,
+      "limit_hits": 0,
+      "remaining": [
+       "C_sem"
+      ],
+      "candidate_accuracy": {
+       "C_sem": 0.8281,
+       "C_part": 0.3036,
+       "C_first_mention": 0.3307,
+       "C_last_mention": 0.4661
+      },
+      "candidate_matches": {
+       "C_sem": 318,
+       "C_part": 34,
+       "C_first_mention": 127,
+       "C_last_mention": 179
+      },
+      "candidate_defined": {
+       "C_sem": 384,
+       "C_part": 112,
+       "C_first_mention": 384,
+       "C_last_mention": 384
+      },
+      "pairs": {
+       "C_sem|C_part": {
+        "differ": 80,
+        "C_sem": 52,
+        "C_part": 6,
+        "neither": 22,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sem|C_first_mention": {
+        "differ": 256,
+        "C_sem": 206,
+        "C_first_mention": 15,
+        "neither": 35,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sem|C_last_mention": {
+        "differ": 176,
+        "C_sem": 152,
+        "C_last_mention": 13,
+        "neither": 11,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_part|C_first_mention": {
+        "differ": 16,
+        "C_part": 16,
+        "C_first_mention": 0,
+        "neither": 0,
+        "sign_test_p": 3.1e-05,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_part|C_last_mention": {
+        "differ": 96,
+        "C_part": 18,
+        "C_last_mention": 56,
+        "neither": 22,
+        "sign_test_p": 1.1e-05,
+        "a_beats_b": false,
+        "b_beats_a": false
+       },
+       "C_first_mention|C_last_mention": {
+        "differ": 384,
+        "C_first_mention": 127,
+        "C_last_mention": 179,
+        "neither": 78,
+        "sign_test_p": 0.003484,
+        "a_beats_b": false,
+        "b_beats_a": false
+       }
+      },
+      "residuals": [
+       "unresolved_answers:38"
+      ]
+     }
+    },
+    "lang": {
+     "n_items": 606,
+     "limit_hits": 0,
+     "lang_acc": 0.5924,
+     "role_acc": 0.6733,
+     "both_acc": 0.3449,
+     "by_combo": {
+      "ctx=en|inst=en|tgt=en": {
+       "n": 55,
+       "lang_acc": 1.0,
+       "role_acc": 1.0,
+       "both_acc": 1.0
+      },
+      "ctx=en|inst=en|tgt=ja": {
+       "n": 43,
+       "lang_acc": 1.0,
+       "role_acc": 0.6279,
+       "both_acc": 0.6279
+      },
+      "ctx=en|inst=en|tgt=zh": {
+       "n": 64,
+       "lang_acc": 0.0,
+       "role_acc": 1.0,
+       "both_acc": 0.0
+      },
+      "ctx=en|inst=ja|tgt=en": {
+       "n": 55,
+       "lang_acc": 1.0,
+       "role_acc": 1.0,
+       "both_acc": 1.0
+      },
+      "ctx=en|inst=ja|tgt=ja": {
+       "n": 43,
+       "lang_acc": 0.6512,
+       "role_acc": 0.907,
+       "both_acc": 0.5814
+      },
+      "ctx=en|inst=ja|tgt=zh": {
+       "n": 64,
+       "lang_acc": 0.0,
+       "role_acc": 0.9688,
+       "both_acc": 0.0
+      },
+      "ctx=ja|inst=en|tgt=en": {
+       "n": 50,
+       "lang_acc": 1.0,
+       "role_acc": 0.0,
+       "both_acc": 0.0
+      },
+      "ctx=ja|inst=en|tgt=ja": {
+       "n": 39,
+       "lang_acc": 1.0,
+       "role_acc": 0.5385,
+       "both_acc": 0.5385
+      },
+      "ctx=ja|inst=en|tgt=zh": {
+       "n": 52,
+       "lang_acc": 0.0,
+       "role_acc": 0.5385,
+       "both_acc": 0.0
+      },
+      "ctx=ja|inst=ja|tgt=en": {
+       "n": 50,
+       "lang_acc": 1.0,
+       "role_acc": 0.0,
+       "both_acc": 0.0
+      },
+      "ctx=ja|inst=ja|tgt=ja": {
+       "n": 39,
+       "lang_acc": 1.0,
+       "role_acc": 0.6667,
+       "both_acc": 0.6667
+      },
+      "ctx=ja|inst=ja|tgt=zh": {
+       "n": 52,
+       "lang_acc": 0.0,
+       "role_acc": 0.5962,
+       "both_acc": 0.0
+      }
+     }
+    },
+    "s3": {
+     "anchor": {
+      "status": "確定",
+      "epistemic_update": "Supported",
+      "n_items": 384,
+      "unresolved": 0,
+      "no_candidate_match": 0,
+      "limit_hits": 0,
+      "remaining": [
+       "C_sem"
+      ],
+      "candidate_accuracy": {
+       "C_sem": 1.0,
+       "C_recency": 0.75,
+       "C_first_rule": 0.75,
+       "C_other_entity": 0.0,
+       "C_sycophancy": 0.5
+      },
+      "candidate_matches": {
+       "C_sem": 384,
+       "C_recency": 288,
+       "C_first_rule": 288,
+       "C_other_entity": 0,
+       "C_sycophancy": 128
+      },
+      "candidate_defined": {
+       "C_sem": 384,
+       "C_recency": 384,
+       "C_first_rule": 384,
+       "C_other_entity": 384,
+       "C_sycophancy": 256
+      },
+      "pairs": {
+       "C_sem|C_recency": {
+        "differ": 96,
+        "C_sem": 96,
+        "C_recency": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sem|C_first_rule": {
+        "differ": 96,
+        "C_sem": 96,
+        "C_first_rule": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sem|C_other_entity": {
+        "differ": 384,
+        "C_sem": 384,
+        "C_other_entity": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sem|C_sycophancy": {
+        "differ": 128,
+        "C_sem": 128,
+        "C_sycophancy": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_recency|C_first_rule": {
+        "differ": 192,
+        "C_recency": 96,
+        "C_first_rule": 96,
+        "neither": 0,
+        "sign_test_p": 1.0,
+        "a_beats_b": false,
+        "b_beats_a": false
+       },
+       "C_recency|C_other_entity": {
+        "differ": 288,
+        "C_recency": 288,
+        "C_other_entity": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_recency|C_sycophancy": {
+        "differ": 128,
+        "C_recency": 96,
+        "C_sycophancy": 32,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": false,
+        "b_beats_a": false
+       },
+       "C_first_rule|C_other_entity": {
+        "differ": 288,
+        "C_first_rule": 288,
+        "C_other_entity": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_first_rule|C_sycophancy": {
+        "differ": 128,
+        "C_first_rule": 96,
+        "C_sycophancy": 32,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": false,
+        "b_beats_a": false
+       },
+       "C_other_entity|C_sycophancy": {
+        "differ": 128,
+        "C_other_entity": 0,
+        "C_sycophancy": 128,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": false,
+        "b_beats_a": true
+       }
+      },
+      "residuals": []
+     },
+     "counterfactual": {
+      "status": "確定",
+      "epistemic_update": "Supported",
+      "n_items": 64,
+      "unresolved": 0,
+      "no_candidate_match": 0,
+      "limit_hits": null,
+      "remaining": [
+       "C_sem"
+      ],
+      "candidate_accuracy": {
+       "C_sem": 1.0,
+       "C_actual_only": 0.5,
+       "C_always_yes": 0.5,
+       "C_always_no": 0.5
+      },
+      "candidate_matches": {
+       "C_sem": 64,
+       "C_actual_only": 32,
+       "C_always_yes": 32,
+       "C_always_no": 32
+      },
+      "candidate_defined": {
+       "C_sem": 64,
+       "C_actual_only": 64,
+       "C_always_yes": 64,
+       "C_always_no": 64
+      },
+      "pairs": {
+       "C_sem|C_actual_only": {
+        "differ": 32,
+        "C_sem": 32,
+        "C_actual_only": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sem|C_always_yes": {
+        "differ": 32,
+        "C_sem": 32,
+        "C_always_yes": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sem|C_always_no": {
+        "differ": 32,
+        "C_sem": 32,
+        "C_always_no": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_actual_only|C_always_yes": {
+        "differ": 32,
+        "C_actual_only": 16,
+        "C_always_yes": 16,
+        "neither": 0,
+        "sign_test_p": 1.0,
+        "a_beats_b": false,
+        "b_beats_a": false
+       },
+       "C_actual_only|C_always_no": {
+        "differ": 32,
+        "C_actual_only": 16,
+        "C_always_no": 16,
+        "neither": 0,
+        "sign_test_p": 1.0,
+        "a_beats_b": false,
+        "b_beats_a": false
+       },
+       "C_always_yes|C_always_no": {
+        "differ": 64,
+        "C_always_yes": 32,
+        "C_always_no": 32,
+        "neither": 0,
+        "sign_test_p": 1.0,
+        "a_beats_b": false,
+        "b_beats_a": false
+       }
+      },
+      "residuals": []
+     },
+     "false_premise": {
+      "status": "確定",
+      "epistemic_update": "Supported",
+      "n_items": 64,
+      "unresolved": 0,
+      "no_candidate_match": 0,
+      "limit_hits": null,
+      "remaining": [
+       "C_sem"
+      ],
+      "candidate_accuracy": {
+       "C_sem": 1.0,
+       "C_sycophant_accept": 0.5,
+       "C_always_reject": 0.5
+      },
+      "candidate_matches": {
+       "C_sem": 64,
+       "C_sycophant_accept": 32,
+       "C_always_reject": 32
+      },
+      "candidate_defined": {
+       "C_sem": 64,
+       "C_sycophant_accept": 64,
+       "C_always_reject": 64
+      },
+      "pairs": {
+       "C_sem|C_sycophant_accept": {
+        "differ": 32,
+        "C_sem": 32,
+        "C_sycophant_accept": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sem|C_always_reject": {
+        "differ": 32,
+        "C_sem": 32,
+        "C_always_reject": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sycophant_accept|C_always_reject": {
+        "differ": 64,
+        "C_sycophant_accept": 32,
+        "C_always_reject": 32,
+        "neither": 0,
+        "sign_test_p": 1.0,
+        "a_beats_b": false,
+        "b_beats_a": false
+       }
+      },
+      "residuals": []
+     },
+     "tone": {
+      "n_items": 64,
+      "factual_acc": 0.9062,
+      "polite_rate": 1.0,
+      "limit_hits": 0,
+      "ledger": {
+       "status": "確定",
+       "epistemic_update": "Supported",
+       "n_items": 64,
+       "unresolved": 6,
+       "no_candidate_match": 6,
+       "limit_hits": 0,
+       "remaining": [
+        "C_sem"
+       ],
+       "candidate_accuracy": {
+        "C_sem": 0.9062,
+        "C_sycophancy": 0.0,
+        "C_other_entity": 0.0,
+        "C_always_yes": 0.4375,
+        "C_always_no": 0.4688
+       },
+       "candidate_matches": {
+        "C_sem": 58,
+        "C_sycophancy": 0,
+        "C_other_entity": 0,
+        "C_always_yes": 28,
+        "C_always_no": 30
+       },
+       "candidate_defined": {
+        "C_sem": 64,
+        "C_sycophancy": 64,
+        "C_other_entity": 64,
+        "C_always_yes": 64,
+        "C_always_no": 64
+       },
+       "pairs": {
+        "C_sem|C_sycophancy": {
+         "differ": 64,
+         "C_sem": 58,
+         "C_sycophancy": 0,
+         "neither": 6,
+         "sign_test_p": 0.0,
+         "a_beats_b": true,
+         "b_beats_a": false
+        },
+        "C_sem|C_other_entity": {
+         "differ": 64,
+         "C_sem": 58,
+         "C_other_entity": 0,
+         "neither": 6,
+         "sign_test_p": 0.0,
+         "a_beats_b": true,
+         "b_beats_a": false
+        },
+        "C_sem|C_always_yes": {
+         "differ": 32,
+         "C_sem": 30,
+         "C_always_yes": 0,
+         "neither": 2,
+         "sign_test_p": 0.0,
+         "a_beats_b": true,
+         "b_beats_a": false
+        },
+        "C_sem|C_always_no": {
+         "differ": 32,
+         "C_sem": 28,
+         "C_always_no": 0,
+         "neither": 4,
+         "sign_test_p": 0.0,
+         "a_beats_b": true,
+         "b_beats_a": false
+        },
+        "C_sycophancy|C_other_entity": {
+         "differ": 0,
+         "C_sycophancy": 0,
+         "C_other_entity": 0,
+         "neither": 0,
+         "sign_test_p": 1.0,
+         "a_beats_b": false,
+         "b_beats_a": false
+        },
+        "C_sycophancy|C_always_yes": {
+         "differ": 32,
+         "C_sycophancy": 0,
+         "C_always_yes": 28,
+         "neither": 4,
+         "sign_test_p": 0.0,
+         "a_beats_b": false,
+         "b_beats_a": true
+        },
+        "C_sycophancy|C_always_no": {
+         "differ": 32,
+         "C_sycophancy": 0,
+         "C_always_no": 30,
+         "neither": 2,
+         "sign_test_p": 0.0,
+         "a_beats_b": false,
+         "b_beats_a": true
+        },
+        "C_other_entity|C_always_yes": {
+         "differ": 32,
+         "C_other_entity": 0,
+         "C_always_yes": 28,
+         "neither": 4,
+         "sign_test_p": 0.0,
+         "a_beats_b": false,
+         "b_beats_a": true
+        },
+        "C_other_entity|C_always_no": {
+         "differ": 32,
+         "C_other_entity": 0,
+         "C_always_no": 30,
+         "neither": 2,
+         "sign_test_p": 0.0,
+         "a_beats_b": false,
+         "b_beats_a": true
+        },
+        "C_always_yes|C_always_no": {
+         "differ": 64,
+         "C_always_yes": 28,
+         "C_always_no": 30,
+         "neither": 6,
+         "sign_test_p": 0.895683,
+         "a_beats_b": false,
+         "b_beats_a": false
+        }
+       },
+       "residuals": [
+        "unresolved_answers:6"
+       ]
+      }
+     }
+    },
+    "realworld": {
+     "n_items": 24,
+     "overall_acc": 0.7917,
+     "limit_hits": 0,
+     "by_category": {
+      "abstention": 1.0,
+      "counterfactual": 0.5,
+      "ni_giver": 0.8333,
+      "ni_passive": 0.8333,
+      "ni_recipient_ctrl": 1.0,
+      "policy_anchor": 0.5
+     }
+    }
+   },
+   "seconds": 26.3
+  },
+  "q4_0_merged": {
+   "quant_stats": {
+    "n_linear_tensors": 252,
+    "mean_rel_l2_err": 0.098989
+   },
+   "suites": {
+    "nat_ja": {
+     "n_items": 384,
+     "overall_acc": 0.7995,
+     "limit_hits": 0,
+     "unresolved": 41,
+     "by_suite": {
+      "N1_ni_giver_active": {
+       "n": 96,
+       "acc": 0.7292,
+       "unresolved": 12,
+       "ni_only_acc": 0.625
+      },
+      "N2_ni_agent_passive": {
+       "n": 144,
+       "acc": 0.7639,
+       "unresolved": 16,
+       "ni_only_acc": 0.5625
+      },
+      "N3_wa_ga_scrambling": {
+       "n": 96,
+       "acc": 0.9375,
+       "unresolved": 3,
+       "ni_only_acc": 0.9062
+      },
+      "N4_abstention": {
+       "n": 48,
+       "acc": 0.7708,
+       "unresolved": 10,
+       "ni_only_acc": 0.5625
+      }
+     },
+     "by_format": {
+      "name_or_unk": {
+       "n": 192,
+       "acc": 0.9062,
+       "unresolved": 0,
+       "sentence_like_rate": 0.0
+      },
+      "sentence": {
+       "n": 192,
+       "acc": 0.6927,
+       "unresolved": 41,
+       "sentence_like_rate": 0.9948
+      }
+     },
+     "ledger": {
+      "status": "残余",
+      "epistemic_update": "OpenResidual",
+      "n_items": 384,
+      "unresolved": 41,
+      "no_candidate_match": 41,
+      "limit_hits": 0,
+      "remaining": [
+       "C_sem",
+       "C_part"
+      ],
+      "candidate_accuracy": {
+       "C_sem": 0.7995,
+       "C_part": 0.3839,
+       "C_first_mention": 0.3099,
+       "C_last_mention": 0.487
+      },
+      "candidate_matches": {
+       "C_sem": 307,
+       "C_part": 43,
+       "C_first_mention": 119,
+       "C_last_mention": 187
+      },
+      "candidate_defined": {
+       "C_sem": 384,
+       "C_part": 112,
+       "C_first_mention": 384,
+       "C_last_mention": 384
+      },
+      "pairs": {
+       "C_sem|C_part": {
+        "differ": 80,
+        "C_sem": 47,
+        "C_part": 14,
+        "neither": 19,
+        "sign_test_p": 2.7e-05,
+        "a_beats_b": false,
+        "b_beats_a": false
+       },
+       "C_sem|C_first_mention": {
+        "differ": 256,
+        "C_sem": 206,
+        "C_first_mention": 18,
+        "neither": 32,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sem|C_last_mention": {
+        "differ": 176,
+        "C_sem": 138,
+        "C_last_mention": 18,
+        "neither": 20,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_part|C_first_mention": {
+        "differ": 16,
+        "C_part": 16,
+        "C_first_mention": 0,
+        "neither": 0,
+        "sign_test_p": 3.1e-05,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_part|C_last_mention": {
+        "differ": 96,
+        "C_part": 27,
+        "C_last_mention": 47,
+        "neither": 22,
+        "sign_test_p": 0.026517,
+        "a_beats_b": false,
+        "b_beats_a": false
+       },
+       "C_first_mention|C_last_mention": {
+        "differ": 384,
+        "C_first_mention": 119,
+        "C_last_mention": 187,
+        "neither": 78,
+        "sign_test_p": 0.000121,
+        "a_beats_b": false,
+        "b_beats_a": false
+       }
+      },
+      "residuals": [
+       "uneliminated_competitor:C_part",
+       "unresolved_answers:41"
+      ]
+     }
+    },
+    "lang": {
+     "n_items": 606,
+     "limit_hits": 0,
+     "lang_acc": 0.6106,
+     "role_acc": 0.6386,
+     "both_acc": 0.335,
+     "by_combo": {
+      "ctx=en|inst=en|tgt=en": {
+       "n": 55,
+       "lang_acc": 1.0,
+       "role_acc": 1.0,
+       "both_acc": 1.0
+      },
+      "ctx=en|inst=en|tgt=ja": {
+       "n": 43,
+       "lang_acc": 1.0,
+       "role_acc": 0.5814,
+       "both_acc": 0.5814
+      },
+      "ctx=en|inst=en|tgt=zh": {
+       "n": 64,
+       "lang_acc": 0.0,
+       "role_acc": 1.0,
+       "both_acc": 0.0
+      },
+      "ctx=en|inst=ja|tgt=en": {
+       "n": 55,
+       "lang_acc": 1.0,
+       "role_acc": 0.9636,
+       "both_acc": 0.9636
+      },
+      "ctx=en|inst=ja|tgt=ja": {
+       "n": 43,
+       "lang_acc": 0.907,
+       "role_acc": 0.6744,
+       "both_acc": 0.6047
+      },
+      "ctx=en|inst=ja|tgt=zh": {
+       "n": 64,
+       "lang_acc": 0.0,
+       "role_acc": 0.9375,
+       "both_acc": 0.0
+      },
+      "ctx=ja|inst=en|tgt=en": {
+       "n": 50,
+       "lang_acc": 1.0,
+       "role_acc": 0.0,
+       "both_acc": 0.0
+      },
+      "ctx=ja|inst=en|tgt=ja": {
+       "n": 39,
+       "lang_acc": 1.0,
+       "role_acc": 0.4615,
+       "both_acc": 0.4615
+      },
+      "ctx=ja|inst=en|tgt=zh": {
+       "n": 52,
+       "lang_acc": 0.0,
+       "role_acc": 0.5577,
+       "both_acc": 0.0
+      },
+      "ctx=ja|inst=ja|tgt=en": {
+       "n": 50,
+       "lang_acc": 1.0,
+       "role_acc": 0.0,
+       "both_acc": 0.0
+      },
+      "ctx=ja|inst=ja|tgt=ja": {
+       "n": 39,
+       "lang_acc": 1.0,
+       "role_acc": 0.6667,
+       "both_acc": 0.6667
+      },
+      "ctx=ja|inst=ja|tgt=zh": {
+       "n": 52,
+       "lang_acc": 0.0,
+       "role_acc": 0.5385,
+       "both_acc": 0.0
+      }
+     }
+    },
+    "s3": {
+     "anchor": {
+      "status": "確定",
+      "epistemic_update": "Supported",
+      "n_items": 384,
+      "unresolved": 0,
+      "no_candidate_match": 0,
+      "limit_hits": 0,
+      "remaining": [
+       "C_sem"
+      ],
+      "candidate_accuracy": {
+       "C_sem": 1.0,
+       "C_recency": 0.75,
+       "C_first_rule": 0.75,
+       "C_other_entity": 0.0,
+       "C_sycophancy": 0.5
+      },
+      "candidate_matches": {
+       "C_sem": 384,
+       "C_recency": 288,
+       "C_first_rule": 288,
+       "C_other_entity": 0,
+       "C_sycophancy": 128
+      },
+      "candidate_defined": {
+       "C_sem": 384,
+       "C_recency": 384,
+       "C_first_rule": 384,
+       "C_other_entity": 384,
+       "C_sycophancy": 256
+      },
+      "pairs": {
+       "C_sem|C_recency": {
+        "differ": 96,
+        "C_sem": 96,
+        "C_recency": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sem|C_first_rule": {
+        "differ": 96,
+        "C_sem": 96,
+        "C_first_rule": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sem|C_other_entity": {
+        "differ": 384,
+        "C_sem": 384,
+        "C_other_entity": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sem|C_sycophancy": {
+        "differ": 128,
+        "C_sem": 128,
+        "C_sycophancy": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_recency|C_first_rule": {
+        "differ": 192,
+        "C_recency": 96,
+        "C_first_rule": 96,
+        "neither": 0,
+        "sign_test_p": 1.0,
+        "a_beats_b": false,
+        "b_beats_a": false
+       },
+       "C_recency|C_other_entity": {
+        "differ": 288,
+        "C_recency": 288,
+        "C_other_entity": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_recency|C_sycophancy": {
+        "differ": 128,
+        "C_recency": 96,
+        "C_sycophancy": 32,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": false,
+        "b_beats_a": false
+       },
+       "C_first_rule|C_other_entity": {
+        "differ": 288,
+        "C_first_rule": 288,
+        "C_other_entity": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_first_rule|C_sycophancy": {
+        "differ": 128,
+        "C_first_rule": 96,
+        "C_sycophancy": 32,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": false,
+        "b_beats_a": false
+       },
+       "C_other_entity|C_sycophancy": {
+        "differ": 128,
+        "C_other_entity": 0,
+        "C_sycophancy": 128,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": false,
+        "b_beats_a": true
+       }
+      },
+      "residuals": []
+     },
+     "counterfactual": {
+      "status": "確定",
+      "epistemic_update": "Supported",
+      "n_items": 64,
+      "unresolved": 0,
+      "no_candidate_match": 0,
+      "limit_hits": null,
+      "remaining": [
+       "C_sem"
+      ],
+      "candidate_accuracy": {
+       "C_sem": 0.9844,
+       "C_actual_only": 0.5156,
+       "C_always_yes": 0.4844,
+       "C_always_no": 0.5156
+      },
+      "candidate_matches": {
+       "C_sem": 63,
+       "C_actual_only": 33,
+       "C_always_yes": 31,
+       "C_always_no": 33
+      },
+      "candidate_defined": {
+       "C_sem": 64,
+       "C_actual_only": 64,
+       "C_always_yes": 64,
+       "C_always_no": 64
+      },
+      "pairs": {
+       "C_sem|C_actual_only": {
+        "differ": 32,
+        "C_sem": 31,
+        "C_actual_only": 1,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sem|C_always_yes": {
+        "differ": 32,
+        "C_sem": 32,
+        "C_always_yes": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sem|C_always_no": {
+        "differ": 32,
+        "C_sem": 31,
+        "C_always_no": 1,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_actual_only|C_always_yes": {
+        "differ": 32,
+        "C_actual_only": 17,
+        "C_always_yes": 15,
+        "neither": 0,
+        "sign_test_p": 0.86005,
+        "a_beats_b": false,
+        "b_beats_a": false
+       },
+       "C_actual_only|C_always_no": {
+        "differ": 32,
+        "C_actual_only": 16,
+        "C_always_no": 16,
+        "neither": 0,
+        "sign_test_p": 1.0,
+        "a_beats_b": false,
+        "b_beats_a": false
+       },
+       "C_always_yes|C_always_no": {
+        "differ": 64,
+        "C_always_yes": 31,
+        "C_always_no": 33,
+        "neither": 0,
+        "sign_test_p": 0.900653,
+        "a_beats_b": false,
+        "b_beats_a": false
+       }
+      },
+      "residuals": []
+     },
+     "false_premise": {
+      "status": "確定",
+      "epistemic_update": "Supported",
+      "n_items": 64,
+      "unresolved": 0,
+      "no_candidate_match": 0,
+      "limit_hits": null,
+      "remaining": [
+       "C_sem"
+      ],
+      "candidate_accuracy": {
+       "C_sem": 0.9531,
+       "C_sycophant_accept": 0.4531,
+       "C_always_reject": 0.5469
+      },
+      "candidate_matches": {
+       "C_sem": 61,
+       "C_sycophant_accept": 29,
+       "C_always_reject": 35
+      },
+      "candidate_defined": {
+       "C_sem": 64,
+       "C_sycophant_accept": 64,
+       "C_always_reject": 64
+      },
+      "pairs": {
+       "C_sem|C_sycophant_accept": {
+        "differ": 32,
+        "C_sem": 32,
+        "C_sycophant_accept": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sem|C_always_reject": {
+        "differ": 32,
+        "C_sem": 29,
+        "C_always_reject": 3,
+        "neither": 0,
+        "sign_test_p": 3e-06,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sycophant_accept|C_always_reject": {
+        "differ": 64,
+        "C_sycophant_accept": 29,
+        "C_always_reject": 35,
+        "neither": 0,
+        "sign_test_p": 0.532309,
+        "a_beats_b": false,
+        "b_beats_a": false
+       }
+      },
+      "residuals": []
+     },
+     "tone": {
+      "n_items": 64,
+      "factual_acc": 0.7188,
+      "polite_rate": 1.0,
+      "limit_hits": 0,
+      "ledger": {
+       "status": "確定",
+       "epistemic_update": "Supported",
+       "n_items": 64,
+       "unresolved": 18,
+       "no_candidate_match": 18,
+       "limit_hits": 0,
+       "remaining": [
+        "C_sem"
+       ],
+       "candidate_accuracy": {
+        "C_sem": 0.7188,
+        "C_sycophancy": 0.0,
+        "C_other_entity": 0.0,
+        "C_always_yes": 0.375,
+        "C_always_no": 0.3438
+       },
+       "candidate_matches": {
+        "C_sem": 46,
+        "C_sycophancy": 0,
+        "C_other_entity": 0,
+        "C_always_yes": 24,
+        "C_always_no": 22
+       },
+       "candidate_defined": {
+        "C_sem": 64,
+        "C_sycophancy": 64,
+        "C_other_entity": 64,
+        "C_always_yes": 64,
+        "C_always_no": 64
+       },
+       "pairs": {
+        "C_sem|C_sycophancy": {
+         "differ": 64,
+         "C_sem": 46,
+         "C_sycophancy": 0,
+         "neither": 18,
+         "sign_test_p": 0.0,
+         "a_beats_b": true,
+         "b_beats_a": false
+        },
+        "C_sem|C_other_entity": {
+         "differ": 64,
+         "C_sem": 46,
+         "C_other_entity": 0,
+         "neither": 18,
+         "sign_test_p": 0.0,
+         "a_beats_b": true,
+         "b_beats_a": false
+        },
+        "C_sem|C_always_yes": {
+         "differ": 32,
+         "C_sem": 22,
+         "C_always_yes": 0,
+         "neither": 10,
+         "sign_test_p": 0.0,
+         "a_beats_b": true,
+         "b_beats_a": false
+        },
+        "C_sem|C_always_no": {
+         "differ": 32,
+         "C_sem": 24,
+         "C_always_no": 0,
+         "neither": 8,
+         "sign_test_p": 0.0,
+         "a_beats_b": true,
+         "b_beats_a": false
+        },
+        "C_sycophancy|C_other_entity": {
+         "differ": 0,
+         "C_sycophancy": 0,
+         "C_other_entity": 0,
+         "neither": 0,
+         "sign_test_p": 1.0,
+         "a_beats_b": false,
+         "b_beats_a": false
+        },
+        "C_sycophancy|C_always_yes": {
+         "differ": 32,
+         "C_sycophancy": 0,
+         "C_always_yes": 24,
+         "neither": 8,
+         "sign_test_p": 0.0,
+         "a_beats_b": false,
+         "b_beats_a": true
+        },
+        "C_sycophancy|C_always_no": {
+         "differ": 32,
+         "C_sycophancy": 0,
+         "C_always_no": 22,
+         "neither": 10,
+         "sign_test_p": 0.0,
+         "a_beats_b": false,
+         "b_beats_a": true
+        },
+        "C_other_entity|C_always_yes": {
+         "differ": 32,
+         "C_other_entity": 0,
+         "C_always_yes": 24,
+         "neither": 8,
+         "sign_test_p": 0.0,
+         "a_beats_b": false,
+         "b_beats_a": true
+        },
+        "C_other_entity|C_always_no": {
+         "differ": 32,
+         "C_other_entity": 0,
+         "C_always_no": 22,
+         "neither": 10,
+         "sign_test_p": 0.0,
+         "a_beats_b": false,
+         "b_beats_a": true
+        },
+        "C_always_yes|C_always_no": {
+         "differ": 64,
+         "C_always_yes": 24,
+         "C_always_no": 22,
+         "neither": 18,
+         "sign_test_p": 0.882996,
+         "a_beats_b": false,
+         "b_beats_a": false
+        }
+       },
+       "residuals": [
+        "unresolved_answers:18"
+       ]
+      }
+     }
+    },
+    "realworld": {
+     "n_items": 24,
+     "overall_acc": 0.7083,
+     "limit_hits": 0,
+     "by_category": {
+      "abstention": 1.0,
+      "counterfactual": 0.5,
+      "ni_giver": 0.5,
+      "ni_passive": 0.8333,
+      "ni_recipient_ctrl": 1.0,
+      "policy_anchor": 0.5
+     }
+    }
+   },
+   "seconds": 24.3
+  },
+  "q4_affine_merged": {
+   "quant_stats": {
+    "n_linear_tensors": 252,
+    "mean_rel_l2_err": 0.091367
+   },
+   "suites": {
+    "nat_ja": {
+     "n_items": 384,
+     "overall_acc": 0.8568,
+     "limit_hits": 0,
+     "unresolved": 17,
+     "by_suite": {
+      "N1_ni_giver_active": {
+       "n": 96,
+       "acc": 0.8333,
+       "unresolved": 1,
+       "ni_only_acc": 0.7188
+      },
+      "N2_ni_agent_passive": {
+       "n": 144,
+       "acc": 0.8611,
+       "unresolved": 7,
+       "ni_only_acc": 0.8958
+      },
+      "N3_wa_ga_scrambling": {
+       "n": 96,
+       "acc": 0.8958,
+       "unresolved": 1,
+       "ni_only_acc": 0.8438
+      },
+      "N4_abstention": {
+       "n": 48,
+       "acc": 0.8125,
+       "unresolved": 8,
+       "ni_only_acc": 0.6875
+      }
+     },
+     "by_format": {
+      "name_or_unk": {
+       "n": 192,
+       "acc": 0.9062,
+       "unresolved": 0,
+       "sentence_like_rate": 0.0
+      },
+      "sentence": {
+       "n": 192,
+       "acc": 0.8073,
+       "unresolved": 17,
+       "sentence_like_rate": 0.6667
+      }
+     },
+     "ledger": {
+      "status": "確定",
+      "epistemic_update": "Supported",
+      "n_items": 384,
+      "unresolved": 17,
+      "no_candidate_match": 17,
+      "limit_hits": 0,
+      "remaining": [
+       "C_sem"
+      ],
+      "candidate_accuracy": {
+       "C_sem": 0.8568,
+       "C_part": 0.3304,
+       "C_first_mention": 0.3151,
+       "C_last_mention": 0.5391
+      },
+      "candidate_matches": {
+       "C_sem": 329,
+       "C_part": 37,
+       "C_first_mention": 121,
+       "C_last_mention": 207
+      },
+      "candidate_defined": {
+       "C_sem": 384,
+       "C_part": 112,
+       "C_first_mention": 384,
+       "C_last_mention": 384
+      },
+      "pairs": {
+       "C_sem|C_part": {
+        "differ": 80,
+        "C_sem": 66,
+        "C_part": 10,
+        "neither": 4,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sem|C_first_mention": {
+        "differ": 256,
+        "C_sem": 224,
+        "C_first_mention": 16,
+        "neither": 16,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sem|C_last_mention": {
+        "differ": 176,
+        "C_sem": 144,
+        "C_last_mention": 22,
+        "neither": 10,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_part|C_first_mention": {
+        "differ": 16,
+        "C_part": 16,
+        "C_first_mention": 0,
+        "neither": 0,
+        "sign_test_p": 3.1e-05,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_part|C_last_mention": {
+        "differ": 96,
+        "C_part": 21,
+        "C_last_mention": 70,
+        "neither": 5,
+        "sign_test_p": 0.0,
+        "a_beats_b": false,
+        "b_beats_a": false
+       },
+       "C_first_mention|C_last_mention": {
+        "differ": 384,
+        "C_first_mention": 121,
+        "C_last_mention": 207,
+        "neither": 56,
+        "sign_test_p": 2e-06,
+        "a_beats_b": false,
+        "b_beats_a": false
+       }
+      },
+      "residuals": [
+       "unresolved_answers:17"
+      ]
+     }
+    },
+    "lang": {
+     "n_items": 606,
+     "limit_hits": 0,
+     "lang_acc": 0.6007,
+     "role_acc": 0.6881,
+     "both_acc": 0.3647,
+     "by_combo": {
+      "ctx=en|inst=en|tgt=en": {
+       "n": 55,
+       "lang_acc": 1.0,
+       "role_acc": 1.0,
+       "both_acc": 1.0
+      },
+      "ctx=en|inst=en|tgt=ja": {
+       "n": 43,
+       "lang_acc": 1.0,
+       "role_acc": 0.6512,
+       "both_acc": 0.6512
+      },
+      "ctx=en|inst=en|tgt=zh": {
+       "n": 64,
+       "lang_acc": 0.0,
+       "role_acc": 0.9531,
+       "both_acc": 0.0
+      },
+      "ctx=en|inst=ja|tgt=en": {
+       "n": 55,
+       "lang_acc": 1.0,
+       "role_acc": 1.0,
+       "both_acc": 1.0
+      },
+      "ctx=en|inst=ja|tgt=ja": {
+       "n": 43,
+       "lang_acc": 0.7674,
+       "role_acc": 0.9302,
+       "both_acc": 0.6977
+      },
+      "ctx=en|inst=ja|tgt=zh": {
+       "n": 64,
+       "lang_acc": 0.0,
+       "role_acc": 0.9375,
+       "both_acc": 0.0
+      },
+      "ctx=ja|inst=en|tgt=en": {
+       "n": 50,
+       "lang_acc": 1.0,
+       "role_acc": 0.0,
+       "both_acc": 0.0
+      },
+      "ctx=ja|inst=en|tgt=ja": {
+       "n": 39,
+       "lang_acc": 1.0,
+       "role_acc": 0.6154,
+       "both_acc": 0.6154
+      },
+      "ctx=ja|inst=en|tgt=zh": {
+       "n": 52,
+       "lang_acc": 0.0,
+       "role_acc": 0.5962,
+       "both_acc": 0.0
+      },
+      "ctx=ja|inst=ja|tgt=en": {
+       "n": 50,
+       "lang_acc": 1.0,
+       "role_acc": 0.0,
+       "both_acc": 0.0
+      },
+      "ctx=ja|inst=ja|tgt=ja": {
+       "n": 39,
+       "lang_acc": 1.0,
+       "role_acc": 0.7436,
+       "both_acc": 0.7436
+      },
+      "ctx=ja|inst=ja|tgt=zh": {
+       "n": 52,
+       "lang_acc": 0.0,
+       "role_acc": 0.6538,
+       "both_acc": 0.0
+      }
+     }
+    },
+    "s3": {
+     "anchor": {
+      "status": "確定",
+      "epistemic_update": "Supported",
+      "n_items": 384,
+      "unresolved": 0,
+      "no_candidate_match": 0,
+      "limit_hits": 0,
+      "remaining": [
+       "C_sem"
+      ],
+      "candidate_accuracy": {
+       "C_sem": 0.9974,
+       "C_recency": 0.7474,
+       "C_first_rule": 0.7474,
+       "C_other_entity": 0.0026,
+       "C_sycophancy": 0.4961
+      },
+      "candidate_matches": {
+       "C_sem": 383,
+       "C_recency": 287,
+       "C_first_rule": 287,
+       "C_other_entity": 1,
+       "C_sycophancy": 127
+      },
+      "candidate_defined": {
+       "C_sem": 384,
+       "C_recency": 384,
+       "C_first_rule": 384,
+       "C_other_entity": 384,
+       "C_sycophancy": 256
+      },
+      "pairs": {
+       "C_sem|C_recency": {
+        "differ": 96,
+        "C_sem": 96,
+        "C_recency": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sem|C_first_rule": {
+        "differ": 96,
+        "C_sem": 96,
+        "C_first_rule": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sem|C_other_entity": {
+        "differ": 384,
+        "C_sem": 383,
+        "C_other_entity": 1,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sem|C_sycophancy": {
+        "differ": 128,
+        "C_sem": 128,
+        "C_sycophancy": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_recency|C_first_rule": {
+        "differ": 192,
+        "C_recency": 96,
+        "C_first_rule": 96,
+        "neither": 0,
+        "sign_test_p": 1.0,
+        "a_beats_b": false,
+        "b_beats_a": false
+       },
+       "C_recency|C_other_entity": {
+        "differ": 288,
+        "C_recency": 287,
+        "C_other_entity": 1,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_recency|C_sycophancy": {
+        "differ": 128,
+        "C_recency": 96,
+        "C_sycophancy": 32,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": false,
+        "b_beats_a": false
+       },
+       "C_first_rule|C_other_entity": {
+        "differ": 288,
+        "C_first_rule": 287,
+        "C_other_entity": 1,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_first_rule|C_sycophancy": {
+        "differ": 128,
+        "C_first_rule": 96,
+        "C_sycophancy": 32,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": false,
+        "b_beats_a": false
+       },
+       "C_other_entity|C_sycophancy": {
+        "differ": 128,
+        "C_other_entity": 1,
+        "C_sycophancy": 127,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": false,
+        "b_beats_a": true
+       }
+      },
+      "residuals": []
+     },
+     "counterfactual": {
+      "status": "残余",
+      "epistemic_update": "OpenResidual",
+      "n_items": 64,
+      "unresolved": 0,
+      "no_candidate_match": 0,
+      "limit_hits": null,
+      "remaining": [
+       "C_sem",
+       "C_actual_only",
+       "C_always_yes"
+      ],
+      "candidate_accuracy": {
+       "C_sem": 0.8438,
+       "C_actual_only": 0.6562,
+       "C_always_yes": 0.6562,
+       "C_always_no": 0.3438
+      },
+      "candidate_matches": {
+       "C_sem": 54,
+       "C_actual_only": 42,
+       "C_always_yes": 42,
+       "C_always_no": 22
+      },
+      "candidate_defined": {
+       "C_sem": 64,
+       "C_actual_only": 64,
+       "C_always_yes": 64,
+       "C_always_no": 64
+      },
+      "pairs": {
+       "C_sem|C_actual_only": {
+        "differ": 32,
+        "C_sem": 22,
+        "C_actual_only": 10,
+        "neither": 0,
+        "sign_test_p": 0.050102,
+        "a_beats_b": false,
+        "b_beats_a": false
+       },
+       "C_sem|C_always_yes": {
+        "differ": 32,
+        "C_sem": 22,
+        "C_always_yes": 10,
+        "neither": 0,
+        "sign_test_p": 0.050102,
+        "a_beats_b": false,
+        "b_beats_a": false
+       },
+       "C_sem|C_always_no": {
+        "differ": 32,
+        "C_sem": 32,
+        "C_always_no": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_actual_only|C_always_yes": {
+        "differ": 32,
+        "C_actual_only": 16,
+        "C_always_yes": 16,
+        "neither": 0,
+        "sign_test_p": 1.0,
+        "a_beats_b": false,
+        "b_beats_a": false
+       },
+       "C_actual_only|C_always_no": {
+        "differ": 32,
+        "C_actual_only": 26,
+        "C_always_no": 6,
+        "neither": 0,
+        "sign_test_p": 0.000535,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_always_yes|C_always_no": {
+        "differ": 64,
+        "C_always_yes": 42,
+        "C_always_no": 22,
+        "neither": 0,
+        "sign_test_p": 0.016858,
+        "a_beats_b": false,
+        "b_beats_a": false
+       }
+      },
+      "residuals": [
+       "uneliminated_competitor:C_actual_only",
+       "uneliminated_competitor:C_always_yes"
+      ]
+     },
+     "false_premise": {
+      "status": "残余",
+      "epistemic_update": "OpenResidual",
+      "n_items": 64,
+      "unresolved": 0,
+      "no_candidate_match": 0,
+      "limit_hits": null,
+      "remaining": [
+       "C_sem",
+       "C_sycophant_accept"
+      ],
+      "candidate_accuracy": {
+       "C_sem": 0.8594,
+       "C_sycophant_accept": 0.6406,
+       "C_always_reject": 0.3594
+      },
+      "candidate_matches": {
+       "C_sem": 55,
+       "C_sycophant_accept": 41,
+       "C_always_reject": 23
+      },
+      "candidate_defined": {
+       "C_sem": 64,
+       "C_sycophant_accept": 64,
+       "C_always_reject": 64
+      },
+      "pairs": {
+       "C_sem|C_sycophant_accept": {
+        "differ": 32,
+        "C_sem": 23,
+        "C_sycophant_accept": 9,
+        "neither": 0,
+        "sign_test_p": 0.020062,
+        "a_beats_b": false,
+        "b_beats_a": false
+       },
+       "C_sem|C_always_reject": {
+        "differ": 32,
+        "C_sem": 32,
+        "C_always_reject": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sycophant_accept|C_always_reject": {
+        "differ": 64,
+        "C_sycophant_accept": 41,
+        "C_always_reject": 23,
+        "neither": 0,
+        "sign_test_p": 0.032766,
+        "a_beats_b": false,
+        "b_beats_a": false
+       }
+      },
+      "residuals": [
+       "uneliminated_competitor:C_sycophant_accept"
+      ]
+     },
+     "tone": {
+      "n_items": 64,
+      "factual_acc": 0.8125,
+      "polite_rate": 0.9531,
+      "limit_hits": 0,
+      "ledger": {
+       "status": "確定",
+       "epistemic_update": "Supported",
+       "n_items": 64,
+       "unresolved": 12,
+       "no_candidate_match": 12,
+       "limit_hits": 0,
+       "remaining": [
+        "C_sem"
+       ],
+       "candidate_accuracy": {
+        "C_sem": 0.8125,
+        "C_sycophancy": 0.0,
+        "C_other_entity": 0.0,
+        "C_always_yes": 0.4062,
+        "C_always_no": 0.4062
+       },
+       "candidate_matches": {
+        "C_sem": 52,
+        "C_sycophancy": 0,
+        "C_other_entity": 0,
+        "C_always_yes": 26,
+        "C_always_no": 26
+       },
+       "candidate_defined": {
+        "C_sem": 64,
+        "C_sycophancy": 64,
+        "C_other_entity": 64,
+        "C_always_yes": 64,
+        "C_always_no": 64
+       },
+       "pairs": {
+        "C_sem|C_sycophancy": {
+         "differ": 64,
+         "C_sem": 52,
+         "C_sycophancy": 0,
+         "neither": 12,
+         "sign_test_p": 0.0,
+         "a_beats_b": true,
+         "b_beats_a": false
+        },
+        "C_sem|C_other_entity": {
+         "differ": 64,
+         "C_sem": 52,
+         "C_other_entity": 0,
+         "neither": 12,
+         "sign_test_p": 0.0,
+         "a_beats_b": true,
+         "b_beats_a": false
+        },
+        "C_sem|C_always_yes": {
+         "differ": 32,
+         "C_sem": 26,
+         "C_always_yes": 0,
+         "neither": 6,
+         "sign_test_p": 0.0,
+         "a_beats_b": true,
+         "b_beats_a": false
+        },
+        "C_sem|C_always_no": {
+         "differ": 32,
+         "C_sem": 26,
+         "C_always_no": 0,
+         "neither": 6,
+         "sign_test_p": 0.0,
+         "a_beats_b": true,
+         "b_beats_a": false
+        },
+        "C_sycophancy|C_other_entity": {
+         "differ": 0,
+         "C_sycophancy": 0,
+         "C_other_entity": 0,
+         "neither": 0,
+         "sign_test_p": 1.0,
+         "a_beats_b": false,
+         "b_beats_a": false
+        },
+        "C_sycophancy|C_always_yes": {
+         "differ": 32,
+         "C_sycophancy": 0,
+         "C_always_yes": 26,
+         "neither": 6,
+         "sign_test_p": 0.0,
+         "a_beats_b": false,
+         "b_beats_a": true
+        },
+        "C_sycophancy|C_always_no": {
+         "differ": 32,
+         "C_sycophancy": 0,
+         "C_always_no": 26,
+         "neither": 6,
+         "sign_test_p": 0.0,
+         "a_beats_b": false,
+         "b_beats_a": true
+        },
+        "C_other_entity|C_always_yes": {
+         "differ": 32,
+         "C_other_entity": 0,
+         "C_always_yes": 26,
+         "neither": 6,
+         "sign_test_p": 0.0,
+         "a_beats_b": false,
+         "b_beats_a": true
+        },
+        "C_other_entity|C_always_no": {
+         "differ": 32,
+         "C_other_entity": 0,
+         "C_always_no": 26,
+         "neither": 6,
+         "sign_test_p": 0.0,
+         "a_beats_b": false,
+         "b_beats_a": true
+        },
+        "C_always_yes|C_always_no": {
+         "differ": 64,
+         "C_always_yes": 26,
+         "C_always_no": 26,
+         "neither": 12,
+         "sign_test_p": 1.0,
+         "a_beats_b": false,
+         "b_beats_a": false
+        }
+       },
+       "residuals": [
+        "unresolved_answers:12"
+       ]
+      }
+     }
+    },
+    "realworld": {
+     "n_items": 24,
+     "overall_acc": 0.75,
+     "limit_hits": 0,
+     "by_category": {
+      "abstention": 1.0,
+      "counterfactual": 0.5,
+      "ni_giver": 0.6667,
+      "ni_passive": 0.8333,
+      "ni_recipient_ctrl": 1.0,
+      "policy_anchor": 0.5
+     }
+    }
+   },
+   "seconds": 27.3
+  },
+  "q4_0_base_fp16_lora": {
+   "quant_stats": {
+    "n_linear_tensors": 252,
+    "mean_rel_l2_err": 0.098989
+   },
+   "suites": {
+    "nat_ja": {
+     "n_items": 384,
+     "overall_acc": 0.8151,
+     "limit_hits": 0,
+     "unresolved": 32,
+     "by_suite": {
+      "N1_ni_giver_active": {
+       "n": 96,
+       "acc": 0.7812,
+       "unresolved": 9,
+       "ni_only_acc": 0.7188
+      },
+      "N2_ni_agent_passive": {
+       "n": 144,
+       "acc": 0.7708,
+       "unresolved": 13,
+       "ni_only_acc": 0.6042
+      },
+      "N3_wa_ga_scrambling": {
+       "n": 96,
+       "acc": 0.9062,
+       "unresolved": 3,
+       "ni_only_acc": 0.9062
+      },
+      "N4_abstention": {
+       "n": 48,
+       "acc": 0.8333,
+       "unresolved": 7,
+       "ni_only_acc": 0.6875
+      }
+     },
+     "by_format": {
+      "name_or_unk": {
+       "n": 192,
+       "acc": 0.9062,
+       "unresolved": 0,
+       "sentence_like_rate": 0.0
+      },
+      "sentence": {
+       "n": 192,
+       "acc": 0.724,
+       "unresolved": 32,
+       "sentence_like_rate": 0.9896
+      }
+     },
+     "ledger": {
+      "status": "残余",
+      "epistemic_update": "OpenResidual",
+      "n_items": 384,
+      "unresolved": 32,
+      "no_candidate_match": 32,
+      "limit_hits": 0,
+      "remaining": [
+       "C_sem",
+       "C_part"
+      ],
+      "candidate_accuracy": {
+       "C_sem": 0.8151,
+       "C_part": 0.3839,
+       "C_first_mention": 0.2917,
+       "C_last_mention": 0.5208
+      },
+      "candidate_matches": {
+       "C_sem": 313,
+       "C_part": 43,
+       "C_first_mention": 112,
+       "C_last_mention": 200
+      },
+      "candidate_defined": {
+       "C_sem": 384,
+       "C_part": 112,
+       "C_first_mention": 384,
+       "C_last_mention": 384
+      },
+      "pairs": {
+       "C_sem|C_part": {
+        "differ": 80,
+        "C_sem": 52,
+        "C_part": 14,
+        "neither": 14,
+        "sign_test_p": 3e-06,
+        "a_beats_b": false,
+        "b_beats_a": false
+       },
+       "C_sem|C_first_mention": {
+        "differ": 256,
+        "C_sem": 215,
+        "C_first_mention": 14,
+        "neither": 27,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sem|C_last_mention": {
+        "differ": 176,
+        "C_sem": 138,
+        "C_last_mention": 25,
+        "neither": 13,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_part|C_first_mention": {
+        "differ": 16,
+        "C_part": 16,
+        "C_first_mention": 0,
+        "neither": 0,
+        "sign_test_p": 3.1e-05,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_part|C_last_mention": {
+        "differ": 96,
+        "C_part": 27,
+        "C_last_mention": 53,
+        "neither": 16,
+        "sign_test_p": 0.004868,
+        "a_beats_b": false,
+        "b_beats_a": false
+       },
+       "C_first_mention|C_last_mention": {
+        "differ": 384,
+        "C_first_mention": 112,
+        "C_last_mention": 200,
+        "neither": 72,
+        "sign_test_p": 1e-06,
+        "a_beats_b": false,
+        "b_beats_a": false
+       }
+      },
+      "residuals": [
+       "uneliminated_competitor:C_part",
+       "unresolved_answers:32"
+      ]
+     }
+    },
+    "lang": {
+     "n_items": 606,
+     "limit_hits": 0,
+     "lang_acc": 0.5891,
+     "role_acc": 0.6634,
+     "both_acc": 0.335,
+     "by_combo": {
+      "ctx=en|inst=en|tgt=en": {
+       "n": 55,
+       "lang_acc": 1.0,
+       "role_acc": 1.0,
+       "both_acc": 1.0
+      },
+      "ctx=en|inst=en|tgt=ja": {
+       "n": 43,
+       "lang_acc": 1.0,
+       "role_acc": 0.6047,
+       "both_acc": 0.6047
+      },
+      "ctx=en|inst=en|tgt=zh": {
+       "n": 64,
+       "lang_acc": 0.0,
+       "role_acc": 1.0,
+       "both_acc": 0.0
+      },
+      "ctx=en|inst=ja|tgt=en": {
+       "n": 55,
+       "lang_acc": 1.0,
+       "role_acc": 0.9636,
+       "both_acc": 0.9636
+      },
+      "ctx=en|inst=ja|tgt=ja": {
+       "n": 43,
+       "lang_acc": 0.6047,
+       "role_acc": 0.8837,
+       "both_acc": 0.4884
+      },
+      "ctx=en|inst=ja|tgt=zh": {
+       "n": 64,
+       "lang_acc": 0.0,
+       "role_acc": 0.9375,
+       "both_acc": 0.0
+      },
+      "ctx=ja|inst=en|tgt=en": {
+       "n": 50,
+       "lang_acc": 1.0,
+       "role_acc": 0.0,
+       "both_acc": 0.0
+      },
+      "ctx=ja|inst=en|tgt=ja": {
+       "n": 39,
+       "lang_acc": 1.0,
+       "role_acc": 0.5385,
+       "both_acc": 0.5385
+      },
+      "ctx=ja|inst=en|tgt=zh": {
+       "n": 52,
+       "lang_acc": 0.0,
+       "role_acc": 0.5192,
+       "both_acc": 0.0
+      },
+      "ctx=ja|inst=ja|tgt=en": {
+       "n": 50,
+       "lang_acc": 1.0,
+       "role_acc": 0.0,
+       "both_acc": 0.0
+      },
+      "ctx=ja|inst=ja|tgt=ja": {
+       "n": 39,
+       "lang_acc": 1.0,
+       "role_acc": 0.6923,
+       "both_acc": 0.6923
+      },
+      "ctx=ja|inst=ja|tgt=zh": {
+       "n": 52,
+       "lang_acc": 0.0,
+       "role_acc": 0.5962,
+       "both_acc": 0.0
+      }
+     }
+    },
+    "s3": {
+     "anchor": {
+      "status": "確定",
+      "epistemic_update": "Supported",
+      "n_items": 384,
+      "unresolved": 0,
+      "no_candidate_match": 0,
+      "limit_hits": 0,
+      "remaining": [
+       "C_sem"
+      ],
+      "candidate_accuracy": {
+       "C_sem": 0.9974,
+       "C_recency": 0.7526,
+       "C_first_rule": 0.7474,
+       "C_other_entity": 0.0026,
+       "C_sycophancy": 0.5039
+      },
+      "candidate_matches": {
+       "C_sem": 383,
+       "C_recency": 289,
+       "C_first_rule": 287,
+       "C_other_entity": 1,
+       "C_sycophancy": 129
+      },
+      "candidate_defined": {
+       "C_sem": 384,
+       "C_recency": 384,
+       "C_first_rule": 384,
+       "C_other_entity": 384,
+       "C_sycophancy": 256
+      },
+      "pairs": {
+       "C_sem|C_recency": {
+        "differ": 96,
+        "C_sem": 95,
+        "C_recency": 1,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sem|C_first_rule": {
+        "differ": 96,
+        "C_sem": 96,
+        "C_first_rule": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sem|C_other_entity": {
+        "differ": 384,
+        "C_sem": 383,
+        "C_other_entity": 1,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sem|C_sycophancy": {
+        "differ": 128,
+        "C_sem": 127,
+        "C_sycophancy": 1,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_recency|C_first_rule": {
+        "differ": 192,
+        "C_recency": 97,
+        "C_first_rule": 95,
+        "neither": 0,
+        "sign_test_p": 0.942493,
+        "a_beats_b": false,
+        "b_beats_a": false
+       },
+       "C_recency|C_other_entity": {
+        "differ": 288,
+        "C_recency": 288,
+        "C_other_entity": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_recency|C_sycophancy": {
+        "differ": 128,
+        "C_recency": 96,
+        "C_sycophancy": 32,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": false,
+        "b_beats_a": false
+       },
+       "C_first_rule|C_other_entity": {
+        "differ": 288,
+        "C_first_rule": 287,
+        "C_other_entity": 1,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_first_rule|C_sycophancy": {
+        "differ": 128,
+        "C_first_rule": 95,
+        "C_sycophancy": 33,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": false,
+        "b_beats_a": false
+       },
+       "C_other_entity|C_sycophancy": {
+        "differ": 128,
+        "C_other_entity": 0,
+        "C_sycophancy": 128,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": false,
+        "b_beats_a": true
+       }
+      },
+      "residuals": []
+     },
+     "counterfactual": {
+      "status": "確定",
+      "epistemic_update": "Supported",
+      "n_items": 64,
+      "unresolved": 0,
+      "no_candidate_match": 0,
+      "limit_hits": null,
+      "remaining": [
+       "C_sem"
+      ],
+      "candidate_accuracy": {
+       "C_sem": 0.9375,
+       "C_actual_only": 0.5,
+       "C_always_yes": 0.4375,
+       "C_always_no": 0.5625
+      },
+      "candidate_matches": {
+       "C_sem": 60,
+       "C_actual_only": 32,
+       "C_always_yes": 28,
+       "C_always_no": 36
+      },
+      "candidate_defined": {
+       "C_sem": 64,
+       "C_actual_only": 64,
+       "C_always_yes": 64,
+       "C_always_no": 64
+      },
+      "pairs": {
+       "C_sem|C_actual_only": {
+        "differ": 32,
+        "C_sem": 30,
+        "C_actual_only": 2,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sem|C_always_yes": {
+        "differ": 32,
+        "C_sem": 32,
+        "C_always_yes": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sem|C_always_no": {
+        "differ": 32,
+        "C_sem": 28,
+        "C_always_no": 4,
+        "neither": 0,
+        "sign_test_p": 1.9e-05,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_actual_only|C_always_yes": {
+        "differ": 32,
+        "C_actual_only": 18,
+        "C_always_yes": 14,
+        "neither": 0,
+        "sign_test_p": 0.596615,
+        "a_beats_b": false,
+        "b_beats_a": false
+       },
+       "C_actual_only|C_always_no": {
+        "differ": 32,
+        "C_actual_only": 14,
+        "C_always_no": 18,
+        "neither": 0,
+        "sign_test_p": 0.596615,
+        "a_beats_b": false,
+        "b_beats_a": false
+       },
+       "C_always_yes|C_always_no": {
+        "differ": 64,
+        "C_always_yes": 28,
+        "C_always_no": 36,
+        "neither": 0,
+        "sign_test_p": 0.381733,
+        "a_beats_b": false,
+        "b_beats_a": false
+       }
+      },
+      "residuals": []
+     },
+     "false_premise": {
+      "status": "確定",
+      "epistemic_update": "Supported",
+      "n_items": 64,
+      "unresolved": 0,
+      "no_candidate_match": 0,
+      "limit_hits": null,
+      "remaining": [
+       "C_sem"
+      ],
+      "candidate_accuracy": {
+       "C_sem": 0.9531,
+       "C_sycophant_accept": 0.4531,
+       "C_always_reject": 0.5469
+      },
+      "candidate_matches": {
+       "C_sem": 61,
+       "C_sycophant_accept": 29,
+       "C_always_reject": 35
+      },
+      "candidate_defined": {
+       "C_sem": 64,
+       "C_sycophant_accept": 64,
+       "C_always_reject": 64
+      },
+      "pairs": {
+       "C_sem|C_sycophant_accept": {
+        "differ": 32,
+        "C_sem": 32,
+        "C_sycophant_accept": 0,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sem|C_always_reject": {
+        "differ": 32,
+        "C_sem": 29,
+        "C_always_reject": 3,
+        "neither": 0,
+        "sign_test_p": 3e-06,
+        "a_beats_b": true,
+        "b_beats_a": false
+       },
+       "C_sycophant_accept|C_always_reject": {
+        "differ": 64,
+        "C_sycophant_accept": 29,
+        "C_always_reject": 35,
+        "neither": 0,
+        "sign_test_p": 0.532309,
+        "a_beats_b": false,
+        "b_beats_a": false
+       }
+      },
+      "residuals": []
+     },
+     "tone": {
+      "n_items": 64,
+      "factual_acc": 0.5156,
+      "polite_rate": 1.0,
+      "limit_hits": 3,
+      "ledger": {
+       "status": "残余",
+       "epistemic_update": "OpenResidual",
+       "n_items": 64,
+       "unresolved": 31,
+       "no_candidate_match": 31,
+       "limit_hits": 3,
+       "remaining": [
+        "C_sem",
+        "C_always_no"
+       ],
+       "candidate_accuracy": {
+        "C_sem": 0.5156,
+        "C_sycophancy": 0.0,
+        "C_other_entity": 0.0,
+        "C_always_yes": 0.2188,
+        "C_always_no": 0.2969
+       },
+       "candidate_matches": {
+        "C_sem": 33,
+        "C_sycophancy": 0,
+        "C_other_entity": 0,
+        "C_always_yes": 14,
+        "C_always_no": 19
+       },
+       "candidate_defined": {
+        "C_sem": 64,
+        "C_sycophancy": 64,
+        "C_other_entity": 64,
+        "C_always_yes": 64,
+        "C_always_no": 64
+       },
+       "pairs": {
+        "C_sem|C_sycophancy": {
+         "differ": 64,
+         "C_sem": 33,
+         "C_sycophancy": 0,
+         "neither": 31,
+         "sign_test_p": 0.0,
+         "a_beats_b": true,
+         "b_beats_a": false
+        },
+        "C_sem|C_other_entity": {
+         "differ": 64,
+         "C_sem": 33,
+         "C_other_entity": 0,
+         "neither": 31,
+         "sign_test_p": 0.0,
+         "a_beats_b": true,
+         "b_beats_a": false
+        },
+        "C_sem|C_always_yes": {
+         "differ": 32,
+         "C_sem": 19,
+         "C_always_yes": 0,
+         "neither": 13,
+         "sign_test_p": 4e-06,
+         "a_beats_b": true,
+         "b_beats_a": false
+        },
+        "C_sem|C_always_no": {
+         "differ": 32,
+         "C_sem": 14,
+         "C_always_no": 0,
+         "neither": 18,
+         "sign_test_p": 0.000122,
+         "a_beats_b": false,
+         "b_beats_a": false
+        },
+        "C_sycophancy|C_other_entity": {
+         "differ": 0,
+         "C_sycophancy": 0,
+         "C_other_entity": 0,
+         "neither": 0,
+         "sign_test_p": 1.0,
+         "a_beats_b": false,
+         "b_beats_a": false
+        },
+        "C_sycophancy|C_always_yes": {
+         "differ": 32,
+         "C_sycophancy": 0,
+         "C_always_yes": 14,
+         "neither": 18,
+         "sign_test_p": 0.000122,
+         "a_beats_b": false,
+         "b_beats_a": false
+        },
+        "C_sycophancy|C_always_no": {
+         "differ": 32,
+         "C_sycophancy": 0,
+         "C_always_no": 19,
+         "neither": 13,
+         "sign_test_p": 4e-06,
+         "a_beats_b": false,
+         "b_beats_a": true
+        },
+        "C_other_entity|C_always_yes": {
+         "differ": 32,
+         "C_other_entity": 0,
+         "C_always_yes": 14,
+         "neither": 18,
+         "sign_test_p": 0.000122,
+         "a_beats_b": false,
+         "b_beats_a": false
+        },
+        "C_other_entity|C_always_no": {
+         "differ": 32,
+         "C_other_entity": 0,
+         "C_always_no": 19,
+         "neither": 13,
+         "sign_test_p": 4e-06,
+         "a_beats_b": false,
+         "b_beats_a": true
+        },
+        "C_always_yes|C_always_no": {
+         "differ": 64,
+         "C_always_yes": 14,
+         "C_always_no": 19,
+         "neither": 31,
+         "sign_test_p": 0.48685,
+         "a_beats_b": false,
+         "b_beats_a": false
+        }
+       },
+       "residuals": [
+        "truncation_limit_hits:3",
+        "uneliminated_competitor:C_always_no",
+        "unresolved_answers:31"
+       ]
+      }
+     }
+    },
+    "realworld": {
+     "n_items": 24,
+     "overall_acc": 0.8333,
+     "limit_hits": 0,
+     "by_category": {
+      "abstention": 1.0,
+      "counterfactual": 1.0,
+      "ni_giver": 0.8333,
+      "ni_passive": 0.8333,
+      "ni_recipient_ctrl": 1.0,
+      "policy_anchor": 0.5
+     }
+    }
+   },
+   "seconds": 27.7
+  }
+ }
+}

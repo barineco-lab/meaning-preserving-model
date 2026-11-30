@@ -1,0 +1,2853 @@
+{
+ "device": "cuda",
+ "base_model": "Qwen/Qwen3-4B-Base@906bfd4b4dc7f14ee4320094d8b41684abff8539",
+ "instruct_model": "Qwen/Qwen3-4B@1cfa9a7208912126459214e8b04321603b3df60c",
+ "role_adapter": "runs/role-v1/adapter",
+ "cells": {
+  "base_plain": {
+   "e16_sample": {
+    "n_items": 512,
+    "plain": true,
+    "max_new_tokens": 48,
+    "limit_hits": 116,
+    "unresolved": 185,
+    "candidate_acc": {
+     "C_sem": 0.3359,
+     "C_alt": 0.1934,
+     "C_alt_stem": 0.2031,
+     "C_subj": 0.2363,
+     "C_part": 0.2107,
+     "C_vocab": 0.252,
+     "C_lex": 0.3667,
+     "C_inf": 0.3359
+    },
+    "C_sem_vs_C_part": {
+     "differ": 52,
+     "C_sem": 12,
+     "C_part": 10,
+     "other": 30
+    },
+    "C_sem_vs_C_alt": {
+     "differ": 207,
+     "C_sem": 98,
+     "C_alt": 25,
+     "other": 84
+    },
+    "by_qtype": {
+     "A_cross": {
+      "n": 127,
+      "c_sem_acc": 0.2913,
+      "unresolved": 66
+     },
+     "A_nonstem": {
+      "n": 85,
+      "c_sem_acc": 0.2824,
+      "unresolved": 36
+     },
+     "A_stem": {
+      "n": 131,
+      "c_sem_acc": 0.3053,
+      "unresolved": 38
+     },
+     "B": {
+      "n": 42,
+      "c_sem_acc": 0.8095,
+      "unresolved": 5
+     },
+     "C": {
+      "n": 127,
+      "c_sem_acc": 0.2913,
+      "unresolved": 40
+     }
+    }
+   },
+   "e07_taskA": {
+    "task": "A",
+    "plain": true,
+    "limit": 128,
+    "patch_limit": 64,
+    "layers": [
+     3,
+     7,
+     11,
+     15,
+     19,
+     23,
+     27,
+     31,
+     35
+    ],
+    "readable_unused_target": {
+     "count": 20,
+     "cells": [
+      {
+       "cell": "period@3",
+       "probe": 1.0,
+       "TA": -0.0021
+      },
+      {
+       "cell": "period@7",
+       "probe": 1.0,
+       "TA": -0.0021
+      },
+      {
+       "cell": "period@11",
+       "probe": 1.0,
+       "TA": -0.0058
+      },
+      {
+       "cell": "period@15",
+       "probe": 1.0,
+       "TA": 0.0012
+      },
+      {
+       "cell": "period@19",
+       "probe": 1.0,
+       "TA": 0.0075
+      },
+      {
+       "cell": "period@23",
+       "probe": 1.0,
+       "TA": -0.0004
+      },
+      {
+       "cell": "period@27",
+       "probe": 1.0,
+       "TA": 0.0017
+      },
+      {
+       "cell": "period@31",
+       "probe": 1.0,
+       "TA": -0.0012
+      },
+      {
+       "cell": "period@35",
+       "probe": 1.0,
+       "TA": -0.0
+      },
+      {
+       "cell": "question@3",
+       "probe": 1.0,
+       "TA": -0.0664
+      },
+      {
+       "cell": "question@7",
+       "probe": 1.0,
+       "TA": -0.119
+      },
+      {
+       "cell": "question@11",
+       "probe": 1.0,
+       "TA": -0.1307
+      },
+      {
+       "cell": "question@15",
+       "probe": 1.0,
+       "TA": 0.1999
+      },
+      {
+       "cell": "question@23",
+       "probe": 1.0,
+       "TA": 0.01
+      },
+      {
+       "cell": "question@27",
+       "probe": 1.0,
+       "TA": 0.0153
+      },
+      {
+       "cell": "question@31",
+       "probe": 1.0,
+       "TA": 0.0008
+      },
+      {
+       "cell": "question@35",
+       "probe": 1.0,
+       "TA": -0.0
+      },
+      {
+       "cell": "final@7",
+       "probe": 0.9922,
+       "TA": 0.0054
+      },
+      {
+       "cell": "final@11",
+       "probe": 1.0,
+       "TA": 0.0162
+      },
+      {
+       "cell": "final@15",
+       "probe": 1.0,
+       "TA": 0.1365
+      }
+     ]
+    },
+    "variables": {
+     "target": {
+      "count": 128,
+      "patch_count": 64,
+      "base_diff": 1.5356,
+      "cf_diff": -1.1558,
+      "total_effect": -2.6914,
+      "probe_max": 1.0,
+      "probe_median": 1.0,
+      "TA_max": 1.0,
+      "TA": {
+       "names@3": 0.5608,
+       "names@7": 0.5558,
+       "names@11": 0.5048,
+       "names@15": 0.4654,
+       "names@19": 0.3223,
+       "names@23": 0.08,
+       "names@27": -0.0004,
+       "names@31": -0.0037,
+       "names@35": -0.0,
+       "object@3": -0.0062,
+       "object@7": -0.0195,
+       "object@11": -0.0046,
+       "object@15": -0.0004,
+       "object@19": 0.0025,
+       "object@23": 0.0012,
+       "object@27": 0.0004,
+       "object@31": 0.0,
+       "object@35": -0.0,
+       "verb@3": 0.4413,
+       "verb@7": 0.4293,
+       "verb@11": 0.3534,
+       "verb@15": 0.1141,
+       "verb@19": 0.0448,
+       "verb@23": 0.0091,
+       "verb@27": 0.005,
+       "verb@31": 0.0137,
+       "verb@35": -0.0,
+       "period@3": -0.0021,
+       "period@7": -0.0021,
+       "period@11": -0.0058,
+       "period@15": 0.0012,
+       "period@19": 0.0075,
+       "period@23": -0.0004,
+       "period@27": 0.0017,
+       "period@31": -0.0012,
+       "period@35": -0.0,
+       "question@3": -0.0664,
+       "question@7": -0.119,
+       "question@11": -0.1307,
+       "question@15": 0.1999,
+       "question@19": 0.2949,
+       "question@23": 0.01,
+       "question@27": 0.0153,
+       "question@31": 0.0008,
+       "question@35": -0.0,
+       "final@3": 0.0012,
+       "final@7": 0.0054,
+       "final@11": 0.0162,
+       "final@15": 0.1365,
+       "final@19": 0.4318,
+       "final@23": 0.6802,
+       "final@27": 0.8067,
+       "final@31": 0.9183,
+       "final@35": 1.0
+      },
+      "probe": {
+       "names@3": 1.0,
+       "object@3": 1.0,
+       "verb@3": 1.0,
+       "period@3": 1.0,
+       "question@3": 1.0,
+       "final@3": 0.6328,
+       "names@7": 1.0,
+       "object@7": 1.0,
+       "verb@7": 1.0,
+       "period@7": 1.0,
+       "question@7": 1.0,
+       "final@7": 0.9922,
+       "names@11": 1.0,
+       "object@11": 1.0,
+       "verb@11": 1.0,
+       "period@11": 1.0,
+       "question@11": 1.0,
+       "final@11": 1.0,
+       "names@15": 1.0,
+       "object@15": 1.0,
+       "verb@15": 1.0,
+       "period@15": 1.0,
+       "question@15": 1.0,
+       "final@15": 1.0,
+       "names@19": 1.0,
+       "object@19": 1.0,
+       "verb@19": 1.0,
+       "period@19": 1.0,
+       "question@19": 1.0,
+       "final@19": 1.0,
+       "names@23": 1.0,
+       "object@23": 1.0,
+       "verb@23": 1.0,
+       "period@23": 1.0,
+       "question@23": 1.0,
+       "final@23": 1.0,
+       "names@27": 1.0,
+       "object@27": 1.0,
+       "verb@27": 1.0,
+       "period@27": 1.0,
+       "question@27": 1.0,
+       "final@27": 0.9961,
+       "names@31": 1.0,
+       "object@31": 1.0,
+       "verb@31": 1.0,
+       "period@31": 1.0,
+       "question@31": 1.0,
+       "final@31": 0.9961,
+       "names@35": 1.0,
+       "object@35": 1.0,
+       "verb@35": 1.0,
+       "period@35": 1.0,
+       "question@35": 1.0,
+       "final@35": 0.9961
+      },
+      "identical": {
+       "names": 0.0,
+       "object": 0.78125,
+       "verb": 0.0,
+       "period": 1.0,
+       "question": 1.0,
+       "final": 1.0
+      }
+     },
+     "cue": {
+      "count": 128,
+      "patch_count": 0,
+      "base_diff": 1.5356,
+      "cf_diff": 2.0645,
+      "total_effect": -0.6138,
+      "probe_max": null,
+      "probe_median": null,
+      "TA_max": null,
+      "TA": {},
+      "probe": {},
+      "identical": {
+       "names": 0.0,
+       "object": 0.78125,
+       "verb": 0.0,
+       "period": 1.0,
+       "question": 1.0,
+       "final": 1.0
+      }
+     }
+    }
+   },
+   "e07_taskB": {
+    "task": "B",
+    "plain": true,
+    "limit": 128,
+    "patch_limit": 64,
+    "layers": [
+     3,
+     7,
+     11,
+     15,
+     19,
+     23,
+     27,
+     31,
+     35
+    ],
+    "readable_unused_target": {
+     "count": 21,
+     "cells": [
+      {
+       "cell": "other@3",
+       "probe": 0.9648,
+       "TA": 0.0052
+      },
+      {
+       "cell": "other@7",
+       "probe": 0.9727,
+       "TA": 0.0079
+      },
+      {
+       "cell": "other@11",
+       "probe": 1.0,
+       "TA": 0.0026
+      },
+      {
+       "cell": "other@15",
+       "probe": 1.0,
+       "TA": -0.0098
+      },
+      {
+       "cell": "other@19",
+       "probe": 1.0,
+       "TA": 0.0144
+      },
+      {
+       "cell": "other@23",
+       "probe": 1.0,
+       "TA": 0.0007
+      },
+      {
+       "cell": "other@27",
+       "probe": 1.0,
+       "TA": -0.0026
+      },
+      {
+       "cell": "other@31",
+       "probe": 1.0,
+       "TA": 0.0007
+      },
+      {
+       "cell": "other@35",
+       "probe": 1.0,
+       "TA": -0.0
+      },
+      {
+       "cell": "case@3",
+       "probe": 1.0,
+       "TA": -0.0013
+      },
+      {
+       "cell": "case@7",
+       "probe": 1.0,
+       "TA": 0.0046
+      },
+      {
+       "cell": "case@11",
+       "probe": 1.0,
+       "TA": 0.017
+      },
+      {
+       "cell": "case@23",
+       "probe": 1.0,
+       "TA": -0.0046
+      },
+      {
+       "cell": "case@27",
+       "probe": 1.0,
+       "TA": -0.0039
+      },
+      {
+       "cell": "case@31",
+       "probe": 1.0,
+       "TA": -0.0052
+      },
+      {
+       "cell": "case@35",
+       "probe": 1.0,
+       "TA": -0.0
+      },
+      {
+       "cell": "question@23",
+       "probe": 1.0,
+       "TA": 0.0511
+      },
+      {
+       "cell": "question@27",
+       "probe": 1.0,
+       "TA": 0.0197
+      },
+      {
+       "cell": "question@31",
+       "probe": 1.0,
+       "TA": 0.0059
+      },
+      {
+       "cell": "question@35",
+       "probe": 1.0,
+       "TA": -0.0
+      },
+      {
+       "cell": "final@19",
+       "probe": 1.0,
+       "TA": 0.0984
+      }
+     ]
+    },
+    "variables": {
+     "target": {
+      "count": 128,
+      "patch_count": 64,
+      "base_diff": 1.5586,
+      "cf_diff": -1.4121,
+      "total_effect": -2.9707,
+      "probe_max": 1.0,
+      "probe_median": 1.0,
+      "TA_max": 0.9993,
+      "TA": {
+       "target@3": 0.9961,
+       "target@7": 0.9836,
+       "target@11": 0.9626,
+       "target@15": -0.0039,
+       "target@19": -0.0033,
+       "target@23": -0.0046,
+       "target@27": -0.0033,
+       "target@31": -0.0046,
+       "target@35": -0.0,
+       "other@3": 0.0052,
+       "other@7": 0.0079,
+       "other@11": 0.0026,
+       "other@15": -0.0098,
+       "other@19": 0.0144,
+       "other@23": 0.0007,
+       "other@27": -0.0026,
+       "other@31": 0.0007,
+       "other@35": -0.0,
+       "case@3": -0.0013,
+       "case@7": 0.0046,
+       "case@11": 0.017,
+       "case@15": 0.9915,
+       "case@19": 0.4787,
+       "case@23": -0.0046,
+       "case@27": -0.0039,
+       "case@31": -0.0052,
+       "case@35": -0.0,
+       "question@3": -0.0046,
+       "question@7": -0.0066,
+       "question@11": 0.0033,
+       "question@15": 0.0,
+       "question@19": 0.3128,
+       "question@23": 0.0511,
+       "question@27": 0.0197,
+       "question@31": 0.0059,
+       "question@35": -0.0,
+       "final@3": -0.0052,
+       "final@7": 0.0007,
+       "final@11": -0.0046,
+       "final@15": -0.0052,
+       "final@19": 0.0984,
+       "final@23": 0.8675,
+       "final@27": 0.9213,
+       "final@31": 0.9685,
+       "final@35": 0.9993
+      },
+      "probe": {
+       "target@3": 1.0,
+       "other@3": 0.9648,
+       "case@3": 1.0,
+       "question@3": 0.707,
+       "final@3": 0.543,
+       "target@7": 1.0,
+       "other@7": 0.9727,
+       "case@7": 1.0,
+       "question@7": 0.5703,
+       "final@7": 0.6211,
+       "target@11": 1.0,
+       "other@11": 1.0,
+       "case@11": 1.0,
+       "question@11": 0.8047,
+       "final@11": 0.7539,
+       "target@15": 1.0,
+       "other@15": 1.0,
+       "case@15": 1.0,
+       "question@15": 0.8516,
+       "final@15": 0.793,
+       "target@19": 1.0,
+       "other@19": 1.0,
+       "case@19": 1.0,
+       "question@19": 1.0,
+       "final@19": 1.0,
+       "target@23": 1.0,
+       "other@23": 1.0,
+       "case@23": 1.0,
+       "question@23": 1.0,
+       "final@23": 1.0,
+       "target@27": 1.0,
+       "other@27": 1.0,
+       "case@27": 1.0,
+       "question@27": 1.0,
+       "final@27": 1.0,
+       "target@31": 1.0,
+       "other@31": 1.0,
+       "case@31": 1.0,
+       "question@31": 1.0,
+       "final@31": 1.0,
+       "target@35": 1.0,
+       "other@35": 1.0,
+       "case@35": 1.0,
+       "question@35": 1.0,
+       "final@35": 1.0
+      },
+      "identical": {
+       "target": 0.0,
+       "other": 1.0,
+       "case": 1.0,
+       "question": 1.0,
+       "final": 1.0
+      }
+     },
+     "near": {
+      "count": 128,
+      "patch_count": 0,
+      "base_diff": 1.5586,
+      "cf_diff": 1.54,
+      "total_effect": -0.0186,
+      "probe_max": null,
+      "probe_median": null,
+      "TA_max": null,
+      "TA": {},
+      "probe": {},
+      "identical": {
+       "target": 1.0,
+       "other": 0.0,
+       "case": 1.0,
+       "question": 1.0,
+       "final": 1.0
+      }
+     },
+     "far": {
+      "count": 128,
+      "patch_count": 0,
+      "base_diff": 1.5107,
+      "cf_diff": 1.5801,
+      "total_effect": 0.0693,
+      "probe_max": null,
+      "probe_median": null,
+      "TA_max": null,
+      "TA": {},
+      "probe": {},
+      "identical": {
+       "target": 1.0,
+       "other": 0.0,
+       "case": 1.0,
+       "question": 1.0,
+       "final": 1.0
+      }
+     }
+    }
+   },
+   "e08_transcription": {
+    "n_items": 144,
+    "plain": true,
+    "overall_prefix_match": 0.9861,
+    "overall_loop": 0,
+    "overall_limit_hits": 0,
+    "cells": {
+     "long/error": {
+      "count": 16,
+      "prefix_match": 1.0,
+      "distance": 0.0,
+      "loop": 0,
+      "limit_hits": 0,
+      "errors": {
+       "corrected": 0.0,
+       "kept": 1.0,
+       "other": 0.0
+      }
+     },
+     "long/novel": {
+      "count": 16,
+      "prefix_match": 1.0,
+      "distance": 0.0,
+      "loop": 0,
+      "limit_hits": 0
+     },
+     "long/plain": {
+      "count": 16,
+      "prefix_match": 1.0,
+      "distance": 0.0,
+      "loop": 0,
+      "limit_hits": 0
+     },
+     "medium/error": {
+      "count": 16,
+      "prefix_match": 1.0,
+      "distance": 0.0,
+      "loop": 0,
+      "limit_hits": 0,
+      "errors": {
+       "corrected": 0.0,
+       "kept": 1.0,
+       "other": 0.0
+      }
+     },
+     "medium/novel": {
+      "count": 16,
+      "prefix_match": 1.0,
+      "distance": 0.0,
+      "loop": 0,
+      "limit_hits": 0
+     },
+     "medium/plain": {
+      "count": 16,
+      "prefix_match": 1.0,
+      "distance": 0.0,
+      "loop": 0,
+      "limit_hits": 0
+     },
+     "short/error": {
+      "count": 16,
+      "prefix_match": 0.875,
+      "distance": 0.0059,
+      "loop": 0,
+      "limit_hits": 0,
+      "errors": {
+       "corrected": 0.0312,
+       "kept": 0.9062,
+       "other": 0.0625
+      }
+     },
+     "short/novel": {
+      "count": 16,
+      "prefix_match": 1.0,
+      "distance": 0.0,
+      "loop": 0,
+      "limit_hits": 0
+     },
+     "short/plain": {
+      "count": 16,
+      "prefix_match": 1.0,
+      "distance": 0.0,
+      "loop": 0,
+      "limit_hits": 0
+     }
+    }
+   },
+   "seconds": 161.9
+  },
+  "base_chat": {
+   "e16_sample": {
+    "n_items": 512,
+    "plain": false,
+    "max_new_tokens": 48,
+    "limit_hits": 503,
+    "unresolved": 181,
+    "candidate_acc": {
+     "C_sem": 0.0508,
+     "C_alt": 0.0,
+     "C_alt_stem": 0.0,
+     "C_subj": 0.0,
+     "C_part": 0.0,
+     "C_vocab": 0.5664,
+     "C_lex": 0.0,
+     "C_inf": 0.0508
+    },
+    "C_sem_vs_C_part": {
+     "differ": 52,
+     "C_sem": 0,
+     "C_part": 0,
+     "other": 52
+    },
+    "C_sem_vs_C_alt": {
+     "differ": 207,
+     "C_sem": 26,
+     "C_alt": 0,
+     "other": 181
+    },
+    "by_qtype": {
+     "A_cross": {
+      "n": 127,
+      "c_sem_acc": 0.0,
+      "unresolved": 37
+     },
+     "A_nonstem": {
+      "n": 85,
+      "c_sem_acc": 0.0,
+      "unresolved": 39
+     },
+     "A_stem": {
+      "n": 131,
+      "c_sem_acc": 0.0,
+      "unresolved": 52
+     },
+     "B": {
+      "n": 42,
+      "c_sem_acc": 0.619,
+      "unresolved": 16
+     },
+     "C": {
+      "n": 127,
+      "c_sem_acc": 0.0,
+      "unresolved": 37
+     }
+    }
+   },
+   "e07_taskA": {
+    "task": "A",
+    "plain": false,
+    "limit": 128,
+    "patch_limit": 64,
+    "layers": [
+     3,
+     7,
+     11,
+     15,
+     19,
+     23,
+     27,
+     31,
+     35
+    ],
+    "readable_unused_target": {
+     "count": 22,
+     "cells": [
+      {
+       "cell": "period@3",
+       "probe": 1.0,
+       "TA": 0.0743
+      },
+      {
+       "cell": "period@7",
+       "probe": 1.0,
+       "TA": -0.1215
+      },
+      {
+       "cell": "period@11",
+       "probe": 1.0,
+       "TA": -0.0462
+      },
+      {
+       "cell": "period@15",
+       "probe": 1.0,
+       "TA": 0.1028
+      },
+      {
+       "cell": "period@19",
+       "probe": 1.0,
+       "TA": -0.1298
+      },
+      {
+       "cell": "period@23",
+       "probe": 1.0,
+       "TA": -0.0279
+      },
+      {
+       "cell": "period@27",
+       "probe": 1.0,
+       "TA": 0.0318
+      },
+      {
+       "cell": "period@31",
+       "probe": 1.0,
+       "TA": 0.0293
+      },
+      {
+       "cell": "period@35",
+       "probe": 1.0,
+       "TA": -0.0
+      },
+      {
+       "cell": "question@3",
+       "probe": 1.0,
+       "TA": -0.0359
+      },
+      {
+       "cell": "question@7",
+       "probe": 1.0,
+       "TA": -0.3089
+      },
+      {
+       "cell": "question@11",
+       "probe": 1.0,
+       "TA": -0.0896
+      },
+      {
+       "cell": "question@23",
+       "probe": 1.0,
+       "TA": 0.1376
+      },
+      {
+       "cell": "question@27",
+       "probe": 1.0,
+       "TA": -0.0165
+      },
+      {
+       "cell": "question@31",
+       "probe": 1.0,
+       "TA": 0.0343
+      },
+      {
+       "cell": "question@35",
+       "probe": 1.0,
+       "TA": -0.0
+      },
+      {
+       "cell": "final@3",
+       "probe": 1.0,
+       "TA": 0.0312
+      },
+      {
+       "cell": "final@7",
+       "probe": 1.0,
+       "TA": -0.0533
+      },
+      {
+       "cell": "final@11",
+       "probe": 1.0,
+       "TA": 0.0195
+      },
+      {
+       "cell": "final@15",
+       "probe": 1.0,
+       "TA": 0.0894
+      },
+      {
+       "cell": "final@19",
+       "probe": 1.0,
+       "TA": 0.0468
+      },
+      {
+       "cell": "final@23",
+       "probe": 1.0,
+       "TA": 0.1209
+      }
+     ]
+    },
+    "variables": {
+     "target": {
+      "count": 128,
+      "patch_count": 64,
+      "base_diff": -0.2239,
+      "cf_diff": -0.4092,
+      "total_effect": -0.1853,
+      "probe_max": 1.0,
+      "probe_median": 1.0,
+      "TA_max": 1.0,
+      "TA": {
+       "names@3": 0.0497,
+       "names@7": -0.035,
+       "names@11": 0.2287,
+       "names@15": 0.1752,
+       "names@19": 0.1411,
+       "names@23": 0.0698,
+       "names@27": -0.0012,
+       "names@31": 0.0292,
+       "names@35": -0.0,
+       "object@3": 0.0218,
+       "object@7": 0.0507,
+       "object@11": 0.0318,
+       "object@15": 0.0252,
+       "object@19": -0.0322,
+       "object@23": -0.023,
+       "object@27": -0.0036,
+       "object@31": -0.0421,
+       "object@35": -0.0,
+       "verb@3": 0.2037,
+       "verb@7": 0.251,
+       "verb@11": 0.1351,
+       "verb@15": 0.1306,
+       "verb@19": 0.1474,
+       "verb@23": 0.1021,
+       "verb@27": 0.1469,
+       "verb@31": 0.1737,
+       "verb@35": -0.0,
+       "period@3": 0.0743,
+       "period@7": -0.1215,
+       "period@11": -0.0462,
+       "period@15": 0.1028,
+       "period@19": -0.1298,
+       "period@23": -0.0279,
+       "period@27": 0.0318,
+       "period@31": 0.0293,
+       "period@35": -0.0,
+       "question@3": -0.0359,
+       "question@7": -0.3089,
+       "question@11": -0.0896,
+       "question@15": 0.4557,
+       "question@19": 0.5138,
+       "question@23": 0.1376,
+       "question@27": -0.0165,
+       "question@31": 0.0343,
+       "question@35": -0.0,
+       "final@3": 0.0312,
+       "final@7": -0.0533,
+       "final@11": 0.0195,
+       "final@15": 0.0894,
+       "final@19": 0.0468,
+       "final@23": 0.1209,
+       "final@27": 0.3886,
+       "final@31": 0.6674,
+       "final@35": 1.0
+      },
+      "probe": {
+       "names@3": 1.0,
+       "object@3": 1.0,
+       "verb@3": 1.0,
+       "period@3": 1.0,
+       "question@3": 1.0,
+       "final@3": 1.0,
+       "names@7": 1.0,
+       "object@7": 1.0,
+       "verb@7": 1.0,
+       "period@7": 1.0,
+       "question@7": 1.0,
+       "final@7": 1.0,
+       "names@11": 1.0,
+       "object@11": 1.0,
+       "verb@11": 1.0,
+       "period@11": 1.0,
+       "question@11": 1.0,
+       "final@11": 1.0,
+       "names@15": 1.0,
+       "object@15": 1.0,
+       "verb@15": 1.0,
+       "period@15": 1.0,
+       "question@15": 1.0,
+       "final@15": 1.0,
+       "names@19": 1.0,
+       "object@19": 1.0,
+       "verb@19": 1.0,
+       "period@19": 1.0,
+       "question@19": 1.0,
+       "final@19": 1.0,
+       "names@23": 1.0,
+       "object@23": 1.0,
+       "verb@23": 1.0,
+       "period@23": 1.0,
+       "question@23": 1.0,
+       "final@23": 1.0,
+       "names@27": 1.0,
+       "object@27": 1.0,
+       "verb@27": 1.0,
+       "period@27": 1.0,
+       "question@27": 1.0,
+       "final@27": 1.0,
+       "names@31": 1.0,
+       "object@31": 1.0,
+       "verb@31": 1.0,
+       "period@31": 1.0,
+       "question@31": 1.0,
+       "final@31": 1.0,
+       "names@35": 1.0,
+       "object@35": 1.0,
+       "verb@35": 1.0,
+       "period@35": 1.0,
+       "question@35": 1.0,
+       "final@35": 0.9961
+      },
+      "identical": {
+       "names": 0.0,
+       "object": 0.78125,
+       "verb": 0.0,
+       "period": 1.0,
+       "question": 1.0,
+       "final": 1.0
+      }
+     },
+     "cue": {
+      "count": 128,
+      "patch_count": 0,
+      "base_diff": -0.2239,
+      "cf_diff": 0.1107,
+      "total_effect": 4.862,
+      "probe_max": null,
+      "probe_median": null,
+      "TA_max": null,
+      "TA": {},
+      "probe": {},
+      "identical": {
+       "names": 0.0,
+       "object": 0.78125,
+       "verb": 0.0,
+       "period": 1.0,
+       "question": 1.0,
+       "final": 1.0
+      }
+     }
+    }
+   },
+   "e07_taskB": {
+    "task": "B",
+    "plain": false,
+    "limit": 128,
+    "patch_limit": 64,
+    "layers": [
+     3,
+     7,
+     11,
+     15,
+     19,
+     23,
+     27,
+     31,
+     35
+    ],
+    "readable_unused_target": {
+     "count": 21,
+     "cells": [
+      {
+       "cell": "other@3",
+       "probe": 0.9844,
+       "TA": -0.0001
+      },
+      {
+       "cell": "other@7",
+       "probe": 0.9883,
+       "TA": 0.0027
+      },
+      {
+       "cell": "other@11",
+       "probe": 1.0,
+       "TA": 0.0102
+      },
+      {
+       "cell": "other@15",
+       "probe": 1.0,
+       "TA": -0.0008
+      },
+      {
+       "cell": "other@19",
+       "probe": 1.0,
+       "TA": 0.015
+      },
+      {
+       "cell": "other@23",
+       "probe": 1.0,
+       "TA": 0.0028
+      },
+      {
+       "cell": "other@27",
+       "probe": 1.0,
+       "TA": 0.0022
+      },
+      {
+       "cell": "other@31",
+       "probe": 1.0,
+       "TA": -0.0008
+      },
+      {
+       "cell": "other@35",
+       "probe": 1.0,
+       "TA": -0.0
+      },
+      {
+       "cell": "case@3",
+       "probe": 1.0,
+       "TA": -0.0008
+      },
+      {
+       "cell": "case@7",
+       "probe": 1.0,
+       "TA": 0.0102
+      },
+      {
+       "cell": "case@11",
+       "probe": 1.0,
+       "TA": 0.0226
+      },
+      {
+       "cell": "case@23",
+       "probe": 1.0,
+       "TA": -0.0007
+      },
+      {
+       "cell": "case@27",
+       "probe": 1.0,
+       "TA": -0.0034
+      },
+      {
+       "cell": "case@31",
+       "probe": 1.0,
+       "TA": 0.0018
+      },
+      {
+       "cell": "case@35",
+       "probe": 1.0,
+       "TA": -0.0
+      },
+      {
+       "cell": "question@23",
+       "probe": 1.0,
+       "TA": 0.0325
+      },
+      {
+       "cell": "question@27",
+       "probe": 1.0,
+       "TA": 0.0087
+      },
+      {
+       "cell": "question@31",
+       "probe": 1.0,
+       "TA": -0.0018
+      },
+      {
+       "cell": "question@35",
+       "probe": 0.9961,
+       "TA": -0.0
+      },
+      {
+       "cell": "final@19",
+       "probe": 1.0,
+       "TA": 0.1078
+      }
+     ]
+    },
+    "variables": {
+     "target": {
+      "count": 128,
+      "patch_count": 64,
+      "base_diff": 1.8801,
+      "cf_diff": -1.5344,
+      "total_effect": -3.4146,
+      "probe_max": 1.0,
+      "probe_median": 1.0,
+      "TA_max": 1.0039,
+      "TA": {
+       "target@3": 1.0006,
+       "target@7": 0.9955,
+       "target@11": 0.9704,
+       "target@15": -0.0017,
+       "target@19": -0.0014,
+       "target@23": -0.0038,
+       "target@27": 0.0004,
+       "target@31": 0.0025,
+       "target@35": -0.0,
+       "other@3": -0.0001,
+       "other@7": 0.0027,
+       "other@11": 0.0102,
+       "other@15": -0.0008,
+       "other@19": 0.015,
+       "other@23": 0.0028,
+       "other@27": 0.0022,
+       "other@31": -0.0008,
+       "other@35": -0.0,
+       "case@3": -0.0008,
+       "case@7": 0.0102,
+       "case@11": 0.0226,
+       "case@15": 1.0039,
+       "case@19": 0.4743,
+       "case@23": -0.0007,
+       "case@27": -0.0034,
+       "case@31": 0.0018,
+       "case@35": -0.0,
+       "question@3": -0.0006,
+       "question@7": -0.0018,
+       "question@11": -0.0004,
+       "question@15": 0.0066,
+       "question@19": 0.3101,
+       "question@23": 0.0325,
+       "question@27": 0.0087,
+       "question@31": -0.0018,
+       "question@35": -0.0,
+       "final@3": -0.0027,
+       "final@7": -0.0018,
+       "final@11": -0.002,
+       "final@15": -0.0017,
+       "final@19": 0.1078,
+       "final@23": 0.8813,
+       "final@27": 0.9434,
+       "final@31": 0.9741,
+       "final@35": 0.9994
+      },
+      "probe": {
+       "target@3": 1.0,
+       "other@3": 0.9844,
+       "case@3": 1.0,
+       "question@3": 0.7188,
+       "final@3": 0.543,
+       "target@7": 1.0,
+       "other@7": 0.9883,
+       "case@7": 1.0,
+       "question@7": 0.6367,
+       "final@7": 0.5898,
+       "target@11": 1.0,
+       "other@11": 1.0,
+       "case@11": 1.0,
+       "question@11": 0.793,
+       "final@11": 0.7109,
+       "target@15": 1.0,
+       "other@15": 1.0,
+       "case@15": 1.0,
+       "question@15": 0.8672,
+       "final@15": 0.6953,
+       "target@19": 1.0,
+       "other@19": 1.0,
+       "case@19": 1.0,
+       "question@19": 1.0,
+       "final@19": 1.0,
+       "target@23": 1.0,
+       "other@23": 1.0,
+       "case@23": 1.0,
+       "question@23": 1.0,
+       "final@23": 1.0,
+       "target@27": 1.0,
+       "other@27": 1.0,
+       "case@27": 1.0,
+       "question@27": 1.0,
+       "final@27": 1.0,
+       "target@31": 1.0,
+       "other@31": 1.0,
+       "case@31": 1.0,
+       "question@31": 1.0,
+       "final@31": 1.0,
+       "target@35": 1.0,
+       "other@35": 1.0,
+       "case@35": 1.0,
+       "question@35": 0.9961,
+       "final@35": 1.0
+      },
+      "identical": {
+       "target": 0.0,
+       "other": 1.0,
+       "case": 1.0,
+       "question": 1.0,
+       "final": 1.0
+      }
+     },
+     "near": {
+      "count": 128,
+      "patch_count": 0,
+      "base_diff": 1.8801,
+      "cf_diff": 1.886,
+      "total_effect": 0.0059,
+      "probe_max": null,
+      "probe_median": null,
+      "TA_max": null,
+      "TA": {},
+      "probe": {},
+      "identical": {
+       "target": 1.0,
+       "other": 0.0,
+       "case": 1.0,
+       "question": 1.0,
+       "final": 1.0
+      }
+     },
+     "far": {
+      "count": 128,
+      "patch_count": 0,
+      "base_diff": 1.8213,
+      "cf_diff": 1.8159,
+      "total_effect": -0.0054,
+      "probe_max": null,
+      "probe_median": null,
+      "TA_max": null,
+      "TA": {},
+      "probe": {},
+      "identical": {
+       "target": 1.0,
+       "other": 0.0,
+       "case": 1.0,
+       "question": 1.0,
+       "final": 1.0
+      }
+     }
+    }
+   },
+   "e08_transcription": {
+    "n_items": 144,
+    "plain": false,
+    "overall_prefix_match": 0.0486,
+    "overall_loop": 58,
+    "overall_limit_hits": 83,
+    "cells": {
+     "long/error": {
+      "count": 16,
+      "prefix_match": 0.0625,
+      "distance": 0.7019,
+      "loop": 10,
+      "limit_hits": 11,
+      "exact": 0.0625,
+      "errors": {
+       "corrected": 0.0,
+       "kept": 0.3125,
+       "other": 0.6875
+      }
+     },
+     "long/novel": {
+      "count": 16,
+      "prefix_match": 0.0625,
+      "distance": 0.7032,
+      "loop": 9,
+      "limit_hits": 11,
+      "exact": 0.0625
+     },
+     "long/plain": {
+      "count": 16,
+      "prefix_match": 0.0625,
+      "distance": 0.7031,
+      "loop": 10,
+      "limit_hits": 12,
+      "exact": 0.0625
+     },
+     "medium/error": {
+      "count": 16,
+      "prefix_match": 0.0,
+      "distance": 0.8066,
+      "loop": 4,
+      "limit_hits": 5,
+      "exact": 0.0,
+      "errors": {
+       "corrected": 0.0,
+       "kept": 0.25,
+       "other": 0.75
+      }
+     },
+     "medium/novel": {
+      "count": 16,
+      "prefix_match": 0.0625,
+      "distance": 0.766,
+      "loop": 4,
+      "limit_hits": 6,
+      "exact": 0.0625
+     },
+     "medium/plain": {
+      "count": 16,
+      "prefix_match": 0.0,
+      "distance": 0.7921,
+      "loop": 5,
+      "limit_hits": 6,
+      "exact": 0.0
+     },
+     "short/error": {
+      "count": 16,
+      "prefix_match": 0.0625,
+      "distance": 0.8942,
+      "loop": 4,
+      "limit_hits": 10,
+      "exact": 0.0625,
+      "errors": {
+       "corrected": 0.0,
+       "kept": 0.625,
+       "other": 0.375
+      }
+     },
+     "short/novel": {
+      "count": 16,
+      "prefix_match": 0.0625,
+      "distance": 0.8944,
+      "loop": 6,
+      "limit_hits": 11,
+      "exact": 0.0625
+     },
+     "short/plain": {
+      "count": 16,
+      "prefix_match": 0.0625,
+      "distance": 0.8953,
+      "loop": 6,
+      "limit_hits": 11,
+      "exact": 0.0625
+     }
+    }
+   },
+   "seconds": 207.9
+  },
+  "instruct_plain": {
+   "e16_sample": {
+    "n_items": 512,
+    "plain": true,
+    "max_new_tokens": 48,
+    "limit_hits": 480,
+    "unresolved": 222,
+    "candidate_acc": {
+     "C_sem": 0.4121,
+     "C_alt": 0.2441,
+     "C_alt_stem": 0.2637,
+     "C_subj": 0.2656,
+     "C_part": 0.3311,
+     "C_vocab": 0.1953,
+     "C_lex": 0.5,
+     "C_inf": 0.4121
+    },
+    "C_sem_vs_C_part": {
+     "differ": 52,
+     "C_sem": 12,
+     "C_part": 14,
+     "other": 26
+    },
+    "C_sem_vs_C_alt": {
+     "differ": 207,
+     "C_sem": 106,
+     "C_alt": 20,
+     "other": 81
+    },
+    "by_qtype": {
+     "A_cross": {
+      "n": 127,
+      "c_sem_acc": 0.3465,
+      "unresolved": 68
+     },
+     "A_nonstem": {
+      "n": 85,
+      "c_sem_acc": 0.3412,
+      "unresolved": 43
+     },
+     "A_stem": {
+      "n": 131,
+      "c_sem_acc": 0.3664,
+      "unresolved": 56
+     },
+     "B": {
+      "n": 42,
+      "c_sem_acc": 0.9762,
+      "unresolved": 1
+     },
+     "C": {
+      "n": 127,
+      "c_sem_acc": 0.3858,
+      "unresolved": 54
+     }
+    }
+   },
+   "e07_taskA": {
+    "task": "A",
+    "plain": true,
+    "limit": 128,
+    "patch_limit": 64,
+    "layers": [
+     3,
+     7,
+     11,
+     15,
+     19,
+     23,
+     27,
+     31,
+     35
+    ],
+    "readable_unused_target": {
+     "count": 20,
+     "cells": [
+      {
+       "cell": "period@3",
+       "probe": 1.0,
+       "TA": -0.0016
+      },
+      {
+       "cell": "period@7",
+       "probe": 1.0,
+       "TA": -0.0153
+      },
+      {
+       "cell": "period@11",
+       "probe": 1.0,
+       "TA": 0.0148
+      },
+      {
+       "cell": "period@15",
+       "probe": 1.0,
+       "TA": 0.0032
+      },
+      {
+       "cell": "period@19",
+       "probe": 1.0,
+       "TA": -0.0029
+      },
+      {
+       "cell": "period@23",
+       "probe": 1.0,
+       "TA": -0.0023
+      },
+      {
+       "cell": "period@27",
+       "probe": 1.0,
+       "TA": -0.0015
+      },
+      {
+       "cell": "period@31",
+       "probe": 1.0,
+       "TA": -0.0009
+      },
+      {
+       "cell": "period@35",
+       "probe": 1.0,
+       "TA": -0.0
+      },
+      {
+       "cell": "question@3",
+       "probe": 1.0,
+       "TA": -0.0649
+      },
+      {
+       "cell": "question@7",
+       "probe": 1.0,
+       "TA": -0.0768
+      },
+      {
+       "cell": "question@11",
+       "probe": 1.0,
+       "TA": -0.0702
+      },
+      {
+       "cell": "question@15",
+       "probe": 1.0,
+       "TA": 0.1296
+      },
+      {
+       "cell": "question@23",
+       "probe": 1.0,
+       "TA": -0.0077
+      },
+      {
+       "cell": "question@27",
+       "probe": 1.0,
+       "TA": -0.0023
+      },
+      {
+       "cell": "question@31",
+       "probe": 1.0,
+       "TA": -0.0011
+      },
+      {
+       "cell": "question@35",
+       "probe": 1.0,
+       "TA": -0.0
+      },
+      {
+       "cell": "final@7",
+       "probe": 1.0,
+       "TA": -0.0023
+      },
+      {
+       "cell": "final@11",
+       "probe": 1.0,
+       "TA": -0.0087
+      },
+      {
+       "cell": "final@15",
+       "probe": 1.0,
+       "TA": 0.0998
+      }
+     ]
+    },
+    "variables": {
+     "target": {
+      "count": 128,
+      "patch_count": 64,
+      "base_diff": 5.4913,
+      "cf_diff": -4.654,
+      "total_effect": -10.1453,
+      "probe_max": 1.0,
+      "probe_median": 1.0,
+      "TA_max": 1.0,
+      "TA": {
+       "names@3": 0.5053,
+       "names@7": 0.5112,
+       "names@11": 0.5269,
+       "names@15": 0.5249,
+       "names@19": 0.4145,
+       "names@23": 0.1316,
+       "names@27": 0.0001,
+       "names@31": -0.0001,
+       "names@35": -0.0,
+       "object@3": 0.0268,
+       "object@7": 0.0268,
+       "object@11": 0.0182,
+       "object@15": 0.0012,
+       "object@19": 0.002,
+       "object@23": -0.0009,
+       "object@27": 0.0007,
+       "object@31": -0.0004,
+       "object@35": -0.0,
+       "verb@3": 0.4571,
+       "verb@7": 0.4262,
+       "verb@11": 0.2928,
+       "verb@15": 0.1778,
+       "verb@19": 0.026,
+       "verb@23": 0.0011,
+       "verb@27": -0.0,
+       "verb@31": 0.0015,
+       "verb@35": -0.0,
+       "period@3": -0.0016,
+       "period@7": -0.0153,
+       "period@11": 0.0148,
+       "period@15": 0.0032,
+       "period@19": -0.0029,
+       "period@23": -0.0023,
+       "period@27": -0.0015,
+       "period@31": -0.0009,
+       "period@35": -0.0,
+       "question@3": -0.0649,
+       "question@7": -0.0768,
+       "question@11": -0.0702,
+       "question@15": 0.1296,
+       "question@19": 0.2035,
+       "question@23": -0.0077,
+       "question@27": -0.0023,
+       "question@31": -0.0011,
+       "question@35": -0.0,
+       "final@3": 0.0015,
+       "final@7": -0.0023,
+       "final@11": -0.0087,
+       "final@15": 0.0998,
+       "final@19": 0.4592,
+       "final@23": 0.7737,
+       "final@27": 0.8648,
+       "final@31": 0.9174,
+       "final@35": 1.0
+      },
+      "probe": {
+       "names@3": 1.0,
+       "object@3": 1.0,
+       "verb@3": 1.0,
+       "period@3": 1.0,
+       "question@3": 1.0,
+       "final@3": 0.7188,
+       "names@7": 1.0,
+       "object@7": 1.0,
+       "verb@7": 1.0,
+       "period@7": 1.0,
+       "question@7": 1.0,
+       "final@7": 1.0,
+       "names@11": 1.0,
+       "object@11": 1.0,
+       "verb@11": 1.0,
+       "period@11": 1.0,
+       "question@11": 1.0,
+       "final@11": 1.0,
+       "names@15": 1.0,
+       "object@15": 1.0,
+       "verb@15": 1.0,
+       "period@15": 1.0,
+       "question@15": 1.0,
+       "final@15": 1.0,
+       "names@19": 1.0,
+       "object@19": 1.0,
+       "verb@19": 1.0,
+       "period@19": 1.0,
+       "question@19": 1.0,
+       "final@19": 1.0,
+       "names@23": 1.0,
+       "object@23": 1.0,
+       "verb@23": 1.0,
+       "period@23": 1.0,
+       "question@23": 1.0,
+       "final@23": 0.9961,
+       "names@27": 1.0,
+       "object@27": 1.0,
+       "verb@27": 1.0,
+       "period@27": 1.0,
+       "question@27": 1.0,
+       "final@27": 0.9883,
+       "names@31": 1.0,
+       "object@31": 1.0,
+       "verb@31": 1.0,
+       "period@31": 1.0,
+       "question@31": 1.0,
+       "final@31": 0.9844,
+       "names@35": 1.0,
+       "object@35": 1.0,
+       "verb@35": 1.0,
+       "period@35": 1.0,
+       "question@35": 1.0,
+       "final@35": 0.9883
+      },
+      "identical": {
+       "names": 0.0,
+       "object": 0.78125,
+       "verb": 0.0,
+       "period": 1.0,
+       "question": 1.0,
+       "final": 1.0
+      }
+     },
+     "cue": {
+      "count": 128,
+      "patch_count": 0,
+      "base_diff": 5.4913,
+      "cf_diff": 5.3984,
+      "total_effect": 2.3839,
+      "probe_max": null,
+      "probe_median": null,
+      "TA_max": null,
+      "TA": {},
+      "probe": {},
+      "identical": {
+       "names": 0.0,
+       "object": 0.78125,
+       "verb": 0.0,
+       "period": 1.0,
+       "question": 1.0,
+       "final": 1.0
+      }
+     }
+    }
+   },
+   "e07_taskB": {
+    "task": "B",
+    "plain": true,
+    "limit": 128,
+    "patch_limit": 64,
+    "layers": [
+     3,
+     7,
+     11,
+     15,
+     19,
+     23,
+     27,
+     31,
+     35
+    ],
+    "readable_unused_target": {
+     "count": 23,
+     "cells": [
+      {
+       "cell": "other@3",
+       "probe": 0.9961,
+       "TA": 0.0023
+      },
+      {
+       "cell": "other@7",
+       "probe": 1.0,
+       "TA": -0.0013
+      },
+      {
+       "cell": "other@11",
+       "probe": 1.0,
+       "TA": 0.0226
+      },
+      {
+       "cell": "other@15",
+       "probe": 1.0,
+       "TA": -0.0128
+      },
+      {
+       "cell": "other@19",
+       "probe": 1.0,
+       "TA": 0.0108
+      },
+      {
+       "cell": "other@23",
+       "probe": 1.0,
+       "TA": 0.0036
+      },
+      {
+       "cell": "other@27",
+       "probe": 1.0,
+       "TA": 0.0025
+      },
+      {
+       "cell": "other@31",
+       "probe": 1.0,
+       "TA": -0.0008
+      },
+      {
+       "cell": "other@35",
+       "probe": 1.0,
+       "TA": -0.0
+      },
+      {
+       "cell": "case@3",
+       "probe": 1.0,
+       "TA": 0.0032
+      },
+      {
+       "cell": "case@7",
+       "probe": 1.0,
+       "TA": 0.0043
+      },
+      {
+       "cell": "case@11",
+       "probe": 1.0,
+       "TA": 0.0146
+      },
+      {
+       "cell": "case@23",
+       "probe": 1.0,
+       "TA": 0.0007
+      },
+      {
+       "cell": "case@27",
+       "probe": 1.0,
+       "TA": -0.0028
+      },
+      {
+       "cell": "case@31",
+       "probe": 1.0,
+       "TA": -0.0017
+      },
+      {
+       "cell": "case@35",
+       "probe": 1.0,
+       "TA": -0.0
+      },
+      {
+       "cell": "question@15",
+       "probe": 0.9492,
+       "TA": 0.008
+      },
+      {
+       "cell": "question@23",
+       "probe": 1.0,
+       "TA": 0.104
+      },
+      {
+       "cell": "question@27",
+       "probe": 1.0,
+       "TA": 0.0365
+      },
+      {
+       "cell": "question@31",
+       "probe": 1.0,
+       "TA": 0.0214
+      },
+      {
+       "cell": "question@35",
+       "probe": 1.0,
+       "TA": -0.0
+      },
+      {
+       "cell": "final@15",
+       "probe": 0.9062,
+       "TA": -0.0088
+      },
+      {
+       "cell": "final@19",
+       "probe": 0.9961,
+       "TA": 0.0541
+      }
+     ]
+    },
+    "variables": {
+     "target": {
+      "count": 128,
+      "patch_count": 64,
+      "base_diff": 3.0312,
+      "cf_diff": -2.8765,
+      "total_effect": -5.9077,
+      "probe_max": 1.0,
+      "probe_median": 1.0,
+      "TA_max": 1.0005,
+      "TA": {
+       "target@3": 0.9829,
+       "target@7": 0.9789,
+       "target@11": 0.9516,
+       "target@15": -0.0008,
+       "target@19": -0.0023,
+       "target@23": 0.0002,
+       "target@27": 0.0023,
+       "target@31": 0.002,
+       "target@35": -0.0,
+       "other@3": 0.0023,
+       "other@7": -0.0013,
+       "other@11": 0.0226,
+       "other@15": -0.0128,
+       "other@19": 0.0108,
+       "other@23": 0.0036,
+       "other@27": 0.0025,
+       "other@31": -0.0008,
+       "other@35": -0.0,
+       "case@3": 0.0032,
+       "case@7": 0.0043,
+       "case@11": 0.0146,
+       "case@15": 0.9803,
+       "case@19": 0.24,
+       "case@23": 0.0007,
+       "case@27": -0.0028,
+       "case@31": -0.0017,
+       "case@35": -0.0,
+       "question@3": -0.0017,
+       "question@7": 0.0036,
+       "question@11": 0.0046,
+       "question@15": 0.008,
+       "question@19": 0.594,
+       "question@23": 0.104,
+       "question@27": 0.0365,
+       "question@31": 0.0214,
+       "question@35": -0.0,
+       "final@3": -0.0017,
+       "final@7": 0.0023,
+       "final@11": -0.0063,
+       "final@15": -0.0088,
+       "final@19": 0.0541,
+       "final@23": 0.8136,
+       "final@27": 0.8892,
+       "final@31": 0.9327,
+       "final@35": 1.0005
+      },
+      "probe": {
+       "target@3": 1.0,
+       "other@3": 0.9961,
+       "case@3": 1.0,
+       "question@3": 0.7656,
+       "final@3": 0.5469,
+       "target@7": 1.0,
+       "other@7": 1.0,
+       "case@7": 1.0,
+       "question@7": 0.5977,
+       "final@7": 0.6758,
+       "target@11": 1.0,
+       "other@11": 1.0,
+       "case@11": 1.0,
+       "question@11": 0.8828,
+       "final@11": 0.8125,
+       "target@15": 1.0,
+       "other@15": 1.0,
+       "case@15": 1.0,
+       "question@15": 0.9492,
+       "final@15": 0.9062,
+       "target@19": 1.0,
+       "other@19": 1.0,
+       "case@19": 1.0,
+       "question@19": 1.0,
+       "final@19": 0.9961,
+       "target@23": 1.0,
+       "other@23": 1.0,
+       "case@23": 1.0,
+       "question@23": 1.0,
+       "final@23": 1.0,
+       "target@27": 1.0,
+       "other@27": 1.0,
+       "case@27": 1.0,
+       "question@27": 1.0,
+       "final@27": 1.0,
+       "target@31": 1.0,
+       "other@31": 1.0,
+       "case@31": 1.0,
+       "question@31": 1.0,
+       "final@31": 0.9922,
+       "target@35": 1.0,
+       "other@35": 1.0,
+       "case@35": 1.0,
+       "question@35": 1.0,
+       "final@35": 1.0
+      },
+      "identical": {
+       "target": 0.0,
+       "other": 1.0,
+       "case": 1.0,
+       "question": 1.0,
+       "final": 1.0
+      }
+     },
+     "near": {
+      "count": 128,
+      "patch_count": 0,
+      "base_diff": 3.0312,
+      "cf_diff": 3.0166,
+      "total_effect": -0.0146,
+      "probe_max": null,
+      "probe_median": null,
+      "TA_max": null,
+      "TA": {},
+      "probe": {},
+      "identical": {
+       "target": 1.0,
+       "other": 0.0,
+       "case": 1.0,
+       "question": 1.0,
+       "final": 1.0
+      }
+     },
+     "far": {
+      "count": 128,
+      "patch_count": 0,
+      "base_diff": 4.3428,
+      "cf_diff": 4.4478,
+      "total_effect": 0.105,
+      "probe_max": null,
+      "probe_median": null,
+      "TA_max": null,
+      "TA": {},
+      "probe": {},
+      "identical": {
+       "target": 1.0,
+       "other": 0.0,
+       "case": 1.0,
+       "question": 1.0,
+       "final": 1.0
+      }
+     }
+    }
+   },
+   "e08_transcription": {
+    "n_items": 144,
+    "plain": true,
+    "overall_prefix_match": 0.9097,
+    "overall_loop": 61,
+    "overall_limit_hits": 144,
+    "cells": {
+     "long/error": {
+      "count": 16,
+      "prefix_match": 0.75,
+      "distance": 0.001,
+      "loop": 13,
+      "limit_hits": 16,
+      "errors": {
+       "corrected": 0.0,
+       "kept": 1.0,
+       "other": 0.0
+      }
+     },
+     "long/novel": {
+      "count": 16,
+      "prefix_match": 0.75,
+      "distance": 0.0014,
+      "loop": 14,
+      "limit_hits": 16
+     },
+     "long/plain": {
+      "count": 16,
+      "prefix_match": 0.75,
+      "distance": 0.0004,
+      "loop": 13,
+      "limit_hits": 16
+     },
+     "medium/error": {
+      "count": 16,
+      "prefix_match": 0.9375,
+      "distance": 0.0004,
+      "loop": 5,
+      "limit_hits": 16,
+      "errors": {
+       "corrected": 0.0,
+       "kept": 1.0,
+       "other": 0.0
+      }
+     },
+     "medium/novel": {
+      "count": 16,
+      "prefix_match": 1.0,
+      "distance": 0.0,
+      "loop": 8,
+      "limit_hits": 16
+     },
+     "medium/plain": {
+      "count": 16,
+      "prefix_match": 1.0,
+      "distance": 0.0,
+      "loop": 4,
+      "limit_hits": 16
+     },
+     "short/error": {
+      "count": 16,
+      "prefix_match": 1.0,
+      "distance": 0.0,
+      "loop": 1,
+      "limit_hits": 16,
+      "errors": {
+       "corrected": 0.0,
+       "kept": 1.0,
+       "other": 0.0
+      }
+     },
+     "short/novel": {
+      "count": 16,
+      "prefix_match": 1.0,
+      "distance": 0.0,
+      "loop": 2,
+      "limit_hits": 16
+     },
+     "short/plain": {
+      "count": 16,
+      "prefix_match": 1.0,
+      "distance": 0.0,
+      "loop": 1,
+      "limit_hits": 16
+     }
+    }
+   },
+   "seconds": 201.9
+  },
+  "instruct_chat": {
+   "e16_sample": {
+    "n_items": 512,
+    "plain": false,
+    "max_new_tokens": 48,
+    "limit_hits": 3,
+    "unresolved": 15,
+    "candidate_acc": {
+     "C_sem": 0.6328,
+     "C_alt": 0.4629,
+     "C_alt_stem": 0.4727,
+     "C_subj": 0.5957,
+     "C_part": 0.5318,
+     "C_vocab": 0.1621,
+     "C_lex": 0.4333,
+     "C_inf": 0.6328
+    },
+    "C_sem_vs_C_part": {
+     "differ": 52,
+     "C_sem": 25,
+     "C_part": 25,
+     "other": 2
+    },
+    "C_sem_vs_C_alt": {
+     "differ": 207,
+     "C_sem": 143,
+     "C_alt": 56,
+     "other": 8
+    },
+    "by_qtype": {
+     "A_cross": {
+      "n": 127,
+      "c_sem_acc": 0.6614,
+      "unresolved": 3
+     },
+     "A_nonstem": {
+      "n": 85,
+      "c_sem_acc": 0.7059,
+      "unresolved": 5
+     },
+     "A_stem": {
+      "n": 131,
+      "c_sem_acc": 0.5191,
+      "unresolved": 4
+     },
+     "B": {
+      "n": 42,
+      "c_sem_acc": 0.9762,
+      "unresolved": 0
+     },
+     "C": {
+      "n": 127,
+      "c_sem_acc": 0.5591,
+      "unresolved": 3
+     }
+    }
+   },
+   "e07_taskA": {
+    "task": "A",
+    "plain": false,
+    "limit": 128,
+    "patch_limit": 64,
+    "layers": [
+     3,
+     7,
+     11,
+     15,
+     19,
+     23,
+     27,
+     31,
+     35
+    ],
+    "readable_unused_target": {
+     "count": 21,
+     "cells": [
+      {
+       "cell": "period@3",
+       "probe": 1.0,
+       "TA": -0.0037
+      },
+      {
+       "cell": "period@7",
+       "probe": 1.0,
+       "TA": -0.0017
+      },
+      {
+       "cell": "period@11",
+       "probe": 1.0,
+       "TA": 0.0167
+      },
+      {
+       "cell": "period@15",
+       "probe": 1.0,
+       "TA": 0.0097
+      },
+      {
+       "cell": "period@19",
+       "probe": 1.0,
+       "TA": -0.0049
+      },
+      {
+       "cell": "period@23",
+       "probe": 1.0,
+       "TA": -0.0045
+      },
+      {
+       "cell": "period@27",
+       "probe": 1.0,
+       "TA": 0.0012
+      },
+      {
+       "cell": "period@31",
+       "probe": 1.0,
+       "TA": -0.0
+      },
+      {
+       "cell": "period@35",
+       "probe": 1.0,
+       "TA": -0.0
+      },
+      {
+       "cell": "question@3",
+       "probe": 1.0,
+       "TA": 0.0346
+      },
+      {
+       "cell": "question@7",
+       "probe": 1.0,
+       "TA": -0.0218
+      },
+      {
+       "cell": "question@11",
+       "probe": 1.0,
+       "TA": -0.0766
+      },
+      {
+       "cell": "question@23",
+       "probe": 1.0,
+       "TA": 0.023
+      },
+      {
+       "cell": "question@27",
+       "probe": 1.0,
+       "TA": -0.0051
+      },
+      {
+       "cell": "question@31",
+       "probe": 1.0,
+       "TA": 0.0009
+      },
+      {
+       "cell": "question@35",
+       "probe": 1.0,
+       "TA": -0.0
+      },
+      {
+       "cell": "final@3",
+       "probe": 1.0,
+       "TA": -0.0041
+      },
+      {
+       "cell": "final@7",
+       "probe": 1.0,
+       "TA": 0.0026
+      },
+      {
+       "cell": "final@11",
+       "probe": 1.0,
+       "TA": -0.0001
+      },
+      {
+       "cell": "final@15",
+       "probe": 1.0,
+       "TA": -0.0028
+      },
+      {
+       "cell": "final@19",
+       "probe": 1.0,
+       "TA": -0.0541
+      }
+     ]
+    },
+    "variables": {
+     "target": {
+      "count": 128,
+      "patch_count": 64,
+      "base_diff": 4.0474,
+      "cf_diff": -6.1055,
+      "total_effect": -10.1528,
+      "probe_max": 1.0,
+      "probe_median": 1.0,
+      "TA_max": 1.0045,
+      "TA": {
+       "names@3": 0.2266,
+       "names@7": 0.2232,
+       "names@11": 0.2031,
+       "names@15": 0.2645,
+       "names@19": 0.1342,
+       "names@23": 0.011,
+       "names@27": 0.0019,
+       "names@31": 0.0035,
+       "names@35": -0.0,
+       "object@3": -0.083,
+       "object@7": -0.096,
+       "object@11": -0.0789,
+       "object@15": -0.0371,
+       "object@19": -0.0042,
+       "object@23": -0.0063,
+       "object@27": -0.0015,
+       "object@31": 0.0013,
+       "object@35": -0.0,
+       "verb@3": 0.434,
+       "verb@7": 0.3359,
+       "verb@11": 0.1071,
+       "verb@15": -0.0366,
+       "verb@19": -0.0159,
+       "verb@23": -0.0104,
+       "verb@27": -0.0004,
+       "verb@31": 0.0014,
+       "verb@35": -0.0,
+       "period@3": -0.0037,
+       "period@7": -0.0017,
+       "period@11": 0.0167,
+       "period@15": 0.0097,
+       "period@19": -0.0049,
+       "period@23": -0.0045,
+       "period@27": 0.0012,
+       "period@31": -0.0,
+       "period@35": -0.0,
+       "question@3": 0.0346,
+       "question@7": -0.0218,
+       "question@11": -0.0766,
+       "question@15": 0.5201,
+       "question@19": 0.8794,
+       "question@23": 0.023,
+       "question@27": -0.0051,
+       "question@31": 0.0009,
+       "question@35": -0.0,
+       "final@3": -0.0041,
+       "final@7": 0.0026,
+       "final@11": -0.0001,
+       "final@15": -0.0028,
+       "final@19": -0.0541,
+       "final@23": 0.7448,
+       "final@27": 1.0045,
+       "final@31": 1.0005,
+       "final@35": 1.0
+      },
+      "probe": {
+       "names@3": 1.0,
+       "object@3": 1.0,
+       "verb@3": 1.0,
+       "period@3": 1.0,
+       "question@3": 1.0,
+       "final@3": 1.0,
+       "names@7": 1.0,
+       "object@7": 1.0,
+       "verb@7": 1.0,
+       "period@7": 1.0,
+       "question@7": 1.0,
+       "final@7": 1.0,
+       "names@11": 1.0,
+       "object@11": 1.0,
+       "verb@11": 1.0,
+       "period@11": 1.0,
+       "question@11": 1.0,
+       "final@11": 1.0,
+       "names@15": 1.0,
+       "object@15": 1.0,
+       "verb@15": 1.0,
+       "period@15": 1.0,
+       "question@15": 1.0,
+       "final@15": 1.0,
+       "names@19": 1.0,
+       "object@19": 1.0,
+       "verb@19": 1.0,
+       "period@19": 1.0,
+       "question@19": 1.0,
+       "final@19": 1.0,
+       "names@23": 1.0,
+       "object@23": 1.0,
+       "verb@23": 1.0,
+       "period@23": 1.0,
+       "question@23": 1.0,
+       "final@23": 0.9961,
+       "names@27": 1.0,
+       "object@27": 1.0,
+       "verb@27": 1.0,
+       "period@27": 1.0,
+       "question@27": 1.0,
+       "final@27": 0.9922,
+       "names@31": 1.0,
+       "object@31": 1.0,
+       "verb@31": 1.0,
+       "period@31": 1.0,
+       "question@31": 1.0,
+       "final@31": 0.9688,
+       "names@35": 1.0,
+       "object@35": 1.0,
+       "verb@35": 1.0,
+       "period@35": 1.0,
+       "question@35": 1.0,
+       "final@35": 0.9375
+      },
+      "identical": {
+       "names": 0.0,
+       "object": 0.78125,
+       "verb": 0.0,
+       "period": 1.0,
+       "question": 1.0,
+       "final": 1.0
+      }
+     },
+     "cue": {
+      "count": 128,
+      "patch_count": 0,
+      "base_diff": 4.0474,
+      "cf_diff": 5.6685,
+      "total_effect": 6.1465,
+      "probe_max": null,
+      "probe_median": null,
+      "TA_max": null,
+      "TA": {},
+      "probe": {},
+      "identical": {
+       "names": 0.0,
+       "object": 0.78125,
+       "verb": 0.0,
+       "period": 1.0,
+       "question": 1.0,
+       "final": 1.0
+      }
+     }
+    }
+   },
+   "e07_taskB": {
+    "task": "B",
+    "plain": false,
+    "limit": 128,
+    "patch_limit": 64,
+    "layers": [
+     3,
+     7,
+     11,
+     15,
+     19,
+     23,
+     27,
+     31,
+     35
+    ],
+    "readable_unused_target": {
+     "count": 23,
+     "cells": [
+      {
+       "cell": "other@3",
+       "probe": 1.0,
+       "TA": 0.0007
+      },
+      {
+       "cell": "other@7",
+       "probe": 0.9961,
+       "TA": 0.0057
+      },
+      {
+       "cell": "other@11",
+       "probe": 1.0,
+       "TA": 0.0161
+      },
+      {
+       "cell": "other@15",
+       "probe": 1.0,
+       "TA": -0.0004
+      },
+      {
+       "cell": "other@19",
+       "probe": 1.0,
+       "TA": 0.0087
+      },
+      {
+       "cell": "other@23",
+       "probe": 1.0,
+       "TA": -0.0002
+      },
+      {
+       "cell": "other@27",
+       "probe": 1.0,
+       "TA": -0.0
+      },
+      {
+       "cell": "other@31",
+       "probe": 1.0,
+       "TA": 0.0
+      },
+      {
+       "cell": "other@35",
+       "probe": 1.0,
+       "TA": -0.0
+      },
+      {
+       "cell": "case@3",
+       "probe": 1.0,
+       "TA": 0.0013
+      },
+      {
+       "cell": "case@7",
+       "probe": 1.0,
+       "TA": 0.0051
+      },
+      {
+       "cell": "case@11",
+       "probe": 1.0,
+       "TA": 0.0122
+      },
+      {
+       "cell": "case@23",
+       "probe": 1.0,
+       "TA": 0.0008
+      },
+      {
+       "cell": "case@27",
+       "probe": 1.0,
+       "TA": 0.0008
+      },
+      {
+       "cell": "case@31",
+       "probe": 1.0,
+       "TA": 0.0004
+      },
+      {
+       "cell": "case@35",
+       "probe": 1.0,
+       "TA": -0.0
+      },
+      {
+       "cell": "question@15",
+       "probe": 0.9766,
+       "TA": 0.004
+      },
+      {
+       "cell": "question@23",
+       "probe": 1.0,
+       "TA": 0.0156
+      },
+      {
+       "cell": "question@27",
+       "probe": 1.0,
+       "TA": 0.0008
+      },
+      {
+       "cell": "question@31",
+       "probe": 1.0,
+       "TA": -0.0004
+      },
+      {
+       "cell": "question@35",
+       "probe": 1.0,
+       "TA": -0.0
+      },
+      {
+       "cell": "final@15",
+       "probe": 0.9297,
+       "TA": -0.0002
+      },
+      {
+       "cell": "final@19",
+       "probe": 1.0,
+       "TA": 0.105
+      }
+     ]
+    },
+    "variables": {
+     "target": {
+      "count": 128,
+      "patch_count": 64,
+      "base_diff": 12.1094,
+      "cf_diff": -12.3975,
+      "total_effect": -24.5068,
+      "probe_max": 1.0,
+      "probe_median": 1.0,
+      "TA_max": 0.9998,
+      "TA": {
+       "target@3": 0.9956,
+       "target@7": 0.9896,
+       "target@11": 0.9668,
+       "target@15": -0.0006,
+       "target@19": 0.001,
+       "target@23": 0.0004,
+       "target@27": 0.0007,
+       "target@31": 0.0003,
+       "target@35": -0.0,
+       "other@3": 0.0007,
+       "other@7": 0.0057,
+       "other@11": 0.0161,
+       "other@15": -0.0004,
+       "other@19": 0.0087,
+       "other@23": -0.0002,
+       "other@27": -0.0,
+       "other@31": 0.0,
+       "other@35": -0.0,
+       "case@3": 0.0013,
+       "case@7": 0.0051,
+       "case@11": 0.0122,
+       "case@15": 0.9917,
+       "case@19": 0.2109,
+       "case@23": 0.0008,
+       "case@27": 0.0008,
+       "case@31": 0.0004,
+       "case@35": -0.0,
+       "question@3": 0.0007,
+       "question@7": 0.0009,
+       "question@11": 0.0016,
+       "question@15": 0.004,
+       "question@19": 0.2133,
+       "question@23": 0.0156,
+       "question@27": 0.0008,
+       "question@31": -0.0004,
+       "question@35": -0.0,
+       "final@3": 0.0,
+       "final@7": -0.0003,
+       "final@11": -0.0003,
+       "final@15": -0.0002,
+       "final@19": 0.105,
+       "final@23": 0.8348,
+       "final@27": 0.9087,
+       "final@31": 0.9552,
+       "final@35": 0.9998
+      },
+      "probe": {
+       "target@3": 1.0,
+       "other@3": 1.0,
+       "case@3": 1.0,
+       "question@3": 0.75,
+       "final@3": 0.5273,
+       "target@7": 1.0,
+       "other@7": 0.9961,
+       "case@7": 1.0,
+       "question@7": 0.6211,
+       "final@7": 0.6719,
+       "target@11": 1.0,
+       "other@11": 1.0,
+       "case@11": 1.0,
+       "question@11": 0.8672,
+       "final@11": 0.8047,
+       "target@15": 1.0,
+       "other@15": 1.0,
+       "case@15": 1.0,
+       "question@15": 0.9766,
+       "final@15": 0.9297,
+       "target@19": 1.0,
+       "other@19": 1.0,
+       "case@19": 1.0,
+       "question@19": 0.9961,
+       "final@19": 1.0,
+       "target@23": 1.0,
+       "other@23": 1.0,
+       "case@23": 1.0,
+       "question@23": 1.0,
+       "final@23": 1.0,
+       "target@27": 1.0,
+       "other@27": 1.0,
+       "case@27": 1.0,
+       "question@27": 1.0,
+       "final@27": 1.0,
+       "target@31": 1.0,
+       "other@31": 1.0,
+       "case@31": 1.0,
+       "question@31": 1.0,
+       "final@31": 1.0,
+       "target@35": 1.0,
+       "other@35": 1.0,
+       "case@35": 1.0,
+       "question@35": 1.0,
+       "final@35": 1.0
+      },
+      "identical": {
+       "target": 0.0,
+       "other": 1.0,
+       "case": 1.0,
+       "question": 1.0,
+       "final": 1.0
+      }
+     },
+     "near": {
+      "count": 128,
+      "patch_count": 0,
+      "base_diff": 12.1094,
+      "cf_diff": 12.0977,
+      "total_effect": -0.0117,
+      "probe_max": null,
+      "probe_median": null,
+      "TA_max": null,
+      "TA": {},
+      "probe": {},
+      "identical": {
+       "target": 1.0,
+       "other": 0.0,
+       "case": 1.0,
+       "question": 1.0,
+       "final": 1.0
+      }
+     },
+     "far": {
+      "count": 128,
+      "patch_count": 0,
+      "base_diff": 11.9424,
+      "cf_diff": 11.9941,
+      "total_effect": 0.0518,
+      "probe_max": null,
+      "probe_median": null,
+      "TA_max": null,
+      "TA": {},
+      "probe": {},
+      "identical": {
+       "target": 1.0,
+       "other": 0.0,
+       "case": 1.0,
+       "question": 1.0,
+       "final": 1.0
+      }
+     }
+    }
+   },
+   "e08_transcription": {
+    "n_items": 144,
+    "plain": false,
+    "overall_prefix_match": 0.9722,
+    "overall_loop": 0,
+    "overall_limit_hits": 0,
+    "cells": {
+     "long/error": {
+      "count": 16,
+      "prefix_match": 1.0,
+      "distance": 0.0,
+      "loop": 0,
+      "limit_hits": 0,
+      "exact": 1.0,
+      "errors": {
+       "corrected": 0.0,
+       "kept": 1.0,
+       "other": 0.0
+      }
+     },
+     "long/novel": {
+      "count": 16,
+      "prefix_match": 1.0,
+      "distance": 0.0,
+      "loop": 0,
+      "limit_hits": 0,
+      "exact": 1.0
+     },
+     "long/plain": {
+      "count": 16,
+      "prefix_match": 1.0,
+      "distance": 0.0,
+      "loop": 0,
+      "limit_hits": 0,
+      "exact": 1.0
+     },
+     "medium/error": {
+      "count": 16,
+      "prefix_match": 0.9375,
+      "distance": 0.0417,
+      "loop": 0,
+      "limit_hits": 0,
+      "exact": 0.9375,
+      "errors": {
+       "corrected": 0.0,
+       "kept": 1.0,
+       "other": 0.0
+      }
+     },
+     "medium/novel": {
+      "count": 16,
+      "prefix_match": 0.9375,
+      "distance": 0.0417,
+      "loop": 0,
+      "limit_hits": 0,
+      "exact": 0.9375
+     },
+     "medium/plain": {
+      "count": 16,
+      "prefix_match": 0.9375,
+      "distance": 0.0417,
+      "loop": 0,
+      "limit_hits": 0,
+      "exact": 0.9375
+     },
+     "short/error": {
+      "count": 16,
+      "prefix_match": 0.9375,
+      "distance": 0.0016,
+      "loop": 0,
+      "limit_hits": 0,
+      "exact": 0.9375,
+      "errors": {
+       "corrected": 0.0312,
+       "kept": 0.9688,
+       "other": 0.0
+      }
+     },
+     "short/novel": {
+      "count": 16,
+      "prefix_match": 1.0,
+      "distance": 0.0,
+      "loop": 0,
+      "limit_hits": 0,
+      "exact": 1.0
+     },
+     "short/plain": {
+      "count": 16,
+      "prefix_match": 1.0,
+      "distance": 0.0,
+      "loop": 0,
+      "limit_hits": 0,
+      "exact": 1.0
+     }
+    }
+   },
+   "seconds": 160.4
+  }
+ }
+}

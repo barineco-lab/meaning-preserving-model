@@ -1,0 +1,25 @@
+{
+ "source_peft_dir": "parts/qwen3-4b-anchor-fact",
+ "source_peft_sha256": "9d9f8927779b0ec8fbb50e4e520b994f937110faa78f1251244aeb07c9395ff3",
+ "mlx_dir": "build/mlx/qwen3-4b-anchor-fact",
+ "mlx_safetensors_sha256": "676d28b297ea4a6ca756ea4227b781951dbe6d6393f7493d11e981f590e77c02",
+ "roundtrip_max_abs_diff": 0.0,
+ "tensor_count": 140,
+ "layers_transformed": [
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17
+ ],
+ "rank": 16,
+ "lora_alpha": 32.0,
+ "scale": 2.0,
+ "gguf_conversion_command": "python3 llama.cpp/convert_lora_to_gguf.py --base <HF_BASE_MODEL_DIR> --outfile qwen3-4b-anchor-fact.gguf parts/qwen3-4b-anchor-fact",
+ "llama_cli_runtime_command": "llama-cli -m <BASE_MODEL_Q4_K_M_OR_Q8_0.gguf> --lora qwen3-4b-anchor-fact.gguf"
+}

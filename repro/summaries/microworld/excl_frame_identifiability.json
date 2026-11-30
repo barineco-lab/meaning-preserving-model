@@ -1,0 +1,977 @@
+{
+ "n_train_per_split": 4000,
+ "seed": 130,
+ "stages": {
+  "simple": {
+   "k2_on_complex_eval": {
+    "k_feats": 2,
+    "n_combinations": 153,
+    "n_consistent": 6,
+    "n_disagree_on_eval": 4,
+    "identified": false,
+    "max_eval_mismatch": 0.3421,
+    "min_eval_mismatch": 0.0,
+    "top_consistent": [
+     {
+      "features": [
+       "same_sub_all_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "same_sub_frame_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "same_sub_any_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 0.8307,
+      "eval_mismatch": 0.1693,
+      "eval_unseen": 0.0921
+     },
+     {
+      "features": [
+       "same_sub_all_other_neg",
+       "same_sub_any_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 0.8272,
+      "eval_mismatch": 0.1728,
+      "eval_unseen": 0.0921
+     },
+     {
+      "features": [
+       "same_sub_any_pos",
+       "same_sub_frame_other_neg"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 0.8272,
+      "eval_mismatch": 0.1728,
+      "eval_unseen": 0.0921
+     },
+     {
+      "features": [
+       "same_sub_any_neg",
+       "same_sub_any_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 0.6579,
+      "eval_mismatch": 0.3421,
+      "eval_unseen": 0.3685
+     }
+    ],
+    "top_disagreeing": [
+     {
+      "features": [
+       "same_sub_any_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 0.8307,
+      "eval_mismatch": 0.1693,
+      "eval_unseen": 0.0921
+     },
+     {
+      "features": [
+       "same_sub_all_other_neg",
+       "same_sub_any_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 0.8272,
+      "eval_mismatch": 0.1728,
+      "eval_unseen": 0.0921
+     },
+     {
+      "features": [
+       "same_sub_any_pos",
+       "same_sub_frame_other_neg"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 0.8272,
+      "eval_mismatch": 0.1728,
+      "eval_unseen": 0.0921
+     },
+     {
+      "features": [
+       "same_sub_any_neg",
+       "same_sub_any_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 0.6579,
+      "eval_mismatch": 0.3421,
+      "eval_unseen": 0.3685
+     }
+    ]
+   },
+   "k2_on_simple_eval": {
+    "k_feats": 2,
+    "n_combinations": 153,
+    "n_consistent": 6,
+    "n_disagree_on_eval": 0,
+    "identified": true,
+    "max_eval_mismatch": 0.0,
+    "min_eval_mismatch": 0.0,
+    "top_consistent": [
+     {
+      "features": [
+       "same_sub_all_other_neg",
+       "same_sub_any_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "same_sub_all_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "same_sub_any_neg",
+       "same_sub_any_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "same_sub_any_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "same_sub_any_pos",
+       "same_sub_frame_other_neg"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "same_sub_frame_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     }
+    ],
+    "top_disagreeing": []
+   },
+   "k3_on_complex_eval": {
+    "k_feats": 3,
+    "n_combinations": 816,
+    "n_consistent": 93,
+    "n_disagree_on_eval": 78,
+    "identified": false,
+    "max_eval_mismatch": 0.3645,
+    "min_eval_mismatch": 0.0,
+    "top_consistent": [
+     {
+      "features": [
+       "frame_size",
+       "same_sub_all_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "frame_size",
+       "same_sub_frame_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "last_fact_neg",
+       "same_sub_all_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "last_fact_neg",
+       "same_sub_frame_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "last_fact_same_sub",
+       "same_sub_all_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.067
+     },
+     {
+      "features": [
+       "last_fact_same_sub",
+       "same_sub_frame_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.067
+     },
+     {
+      "features": [
+       "marked",
+       "same_sub_all_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "marked",
+       "same_sub_frame_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "qprop_in_any_frame",
+       "same_sub_all_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "qprop_in_any_frame",
+       "same_sub_frame_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     }
+    ],
+    "top_disagreeing": [
+     {
+      "features": [
+       "any_sub_frame_other_neg",
+       "same_sub_all_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 0.9453,
+      "eval_mismatch": 0.0547,
+      "eval_unseen": 0.0547
+     },
+     {
+      "features": [
+       "any_sub_frame_other_neg",
+       "same_sub_frame_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 0.9453,
+      "eval_mismatch": 0.0547,
+      "eval_unseen": 0.0547
+     },
+     {
+      "features": [
+       "any_sub_frame_other_pos",
+       "same_sub_all_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 0.938,
+      "eval_mismatch": 0.062,
+      "eval_unseen": 0.062
+     },
+     {
+      "features": [
+       "any_sub_frame_other_pos",
+       "same_sub_frame_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 0.938,
+      "eval_mismatch": 0.062,
+      "eval_unseen": 0.062
+     },
+     {
+      "features": [
+       "same_sub_all_other_neg",
+       "same_sub_any_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 0.9079,
+      "eval_mismatch": 0.0921,
+      "eval_unseen": 0.1693
+     },
+     {
+      "features": [
+       "same_sub_all_other_neg",
+       "same_sub_any_pos",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 0.9079,
+      "eval_mismatch": 0.0921,
+      "eval_unseen": 0.1728
+     },
+     {
+      "features": [
+       "same_sub_any_neg",
+       "same_sub_frame_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 0.9079,
+      "eval_mismatch": 0.0921,
+      "eval_unseen": 0.1693
+     },
+     {
+      "features": [
+       "same_sub_any_pos",
+       "same_sub_frame_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 0.9079,
+      "eval_mismatch": 0.0921,
+      "eval_unseen": 0.1728
+     },
+     {
+      "features": [
+       "any_sub_any_neg",
+       "same_sub_all_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 0.8318,
+      "eval_mismatch": 0.1682,
+      "eval_unseen": 0.4402
+     },
+     {
+      "features": [
+       "any_sub_any_neg",
+       "same_sub_frame_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 0.8318,
+      "eval_mismatch": 0.1682,
+      "eval_unseen": 0.4402
+     }
+    ]
+   },
+   "k3_on_simple_eval": {
+    "k_feats": 3,
+    "n_combinations": 816,
+    "n_consistent": 93,
+    "n_disagree_on_eval": 0,
+    "identified": true,
+    "max_eval_mismatch": 0.0,
+    "min_eval_mismatch": 0.0,
+    "top_consistent": [
+     {
+      "features": [
+       "any_sub_any_neg",
+       "same_sub_all_other_neg",
+       "same_sub_any_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "any_sub_any_neg",
+       "same_sub_all_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "any_sub_any_neg",
+       "same_sub_any_neg",
+       "same_sub_any_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "any_sub_any_neg",
+       "same_sub_any_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "any_sub_any_neg",
+       "same_sub_any_pos",
+       "same_sub_frame_other_neg"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "any_sub_any_neg",
+       "same_sub_frame_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "any_sub_any_pos",
+       "same_sub_all_other_neg",
+       "same_sub_any_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "any_sub_any_pos",
+       "same_sub_all_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "any_sub_any_pos",
+       "same_sub_any_neg",
+       "same_sub_any_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "any_sub_any_pos",
+       "same_sub_any_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     }
+    ],
+    "top_disagreeing": []
+   }
+  },
+  "complex": {
+   "k2_on_complex_eval": {
+    "k_feats": 2,
+    "n_combinations": 153,
+    "n_consistent": 2,
+    "n_disagree_on_eval": 0,
+    "identified": true,
+    "max_eval_mismatch": 0.0,
+    "min_eval_mismatch": 0.0,
+    "top_consistent": [
+     {
+      "features": [
+       "same_sub_all_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "same_sub_frame_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     }
+    ],
+    "top_disagreeing": []
+   },
+   "k2_on_simple_eval": {
+    "k_feats": 2,
+    "n_combinations": 153,
+    "n_consistent": 2,
+    "n_disagree_on_eval": 0,
+    "identified": true,
+    "max_eval_mismatch": 0.0,
+    "min_eval_mismatch": 0.0,
+    "top_consistent": [
+     {
+      "features": [
+       "same_sub_all_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "same_sub_frame_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     }
+    ],
+    "top_disagreeing": []
+   },
+   "k3_on_complex_eval": {
+    "k_feats": 3,
+    "n_combinations": 816,
+    "n_consistent": 31,
+    "n_disagree_on_eval": 0,
+    "identified": true,
+    "max_eval_mismatch": 0.0,
+    "min_eval_mismatch": 0.0,
+    "top_consistent": [
+     {
+      "features": [
+       "any_sub_any_neg",
+       "same_sub_all_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "any_sub_any_neg",
+       "same_sub_frame_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "any_sub_any_pos",
+       "same_sub_all_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "any_sub_any_pos",
+       "same_sub_frame_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "any_sub_frame_other_neg",
+       "same_sub_all_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "any_sub_frame_other_neg",
+       "same_sub_frame_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "any_sub_frame_other_pos",
+       "same_sub_all_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "any_sub_frame_other_pos",
+       "same_sub_frame_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "frame_size",
+       "same_sub_all_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "frame_size",
+       "same_sub_frame_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     }
+    ],
+    "top_disagreeing": []
+   },
+   "k3_on_simple_eval": {
+    "k_feats": 3,
+    "n_combinations": 816,
+    "n_consistent": 31,
+    "n_disagree_on_eval": 4,
+    "identified": false,
+    "max_eval_mismatch": 0.2835,
+    "min_eval_mismatch": 0.0,
+    "top_consistent": [
+     {
+      "features": [
+       "any_sub_any_neg",
+       "same_sub_all_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "any_sub_any_neg",
+       "same_sub_frame_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "any_sub_any_pos",
+       "same_sub_all_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "any_sub_any_pos",
+       "same_sub_frame_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "any_sub_frame_other_neg",
+       "same_sub_all_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "any_sub_frame_other_neg",
+       "same_sub_frame_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "any_sub_frame_other_pos",
+       "same_sub_all_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "any_sub_frame_other_pos",
+       "same_sub_frame_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "frame_size",
+       "same_sub_all_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     },
+     {
+      "features": [
+       "frame_size",
+       "same_sub_frame_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 1.0,
+      "eval_mismatch": 0.0,
+      "eval_unseen": 0.0
+     }
+    ],
+    "top_disagreeing": [
+     {
+      "features": [
+       "n_facts",
+       "same_sub_all_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 0.9579,
+      "eval_mismatch": 0.0421,
+      "eval_unseen": 0.5171
+     },
+     {
+      "features": [
+       "n_facts",
+       "same_sub_frame_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 0.9579,
+      "eval_mismatch": 0.0421,
+      "eval_unseen": 0.5171
+     },
+     {
+      "features": [
+       "n_frames",
+       "same_sub_all_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 0.7165,
+      "eval_mismatch": 0.2835,
+      "eval_unseen": 0.5
+     },
+     {
+      "features": [
+       "n_frames",
+       "same_sub_frame_other_neg",
+       "same_sub_frame_other_pos"
+      ],
+      "fitA": 1.0,
+      "fitB": 1.0,
+      "eval_acc": 0.7165,
+      "eval_mismatch": 0.2835,
+      "eval_unseen": 0.5
+     }
+    ]
+   }
+  }
+ }
+}

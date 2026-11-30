@@ -1,0 +1,5270 @@
+{
+ "e03_role_space_saved_spread": {
+  "llm-jp-3-7.2b-role-space": {
+   "model": "llm-jp/llm-jp-3-7.2b-instruct3@cdd4c7f3296fdc7785423a864bd9a86ce4c15915",
+   "n_layers": 32,
+   "metrics": {
+    "ja_source_template_out": {
+     "best_layer": 7,
+     "best_acc": 0.8927,
+     "all_layer_median": 0.8554,
+     "gap_best_minus_med": 0.0374
+    },
+    "ja_source_verb_out": {
+     "best_layer": 11,
+     "best_acc": 0.9728,
+     "all_layer_median": 0.9143,
+     "gap_best_minus_med": 0.0585
+    },
+    "en_source_template_out": {
+     "best_layer": 14,
+     "best_acc": 0.6936,
+     "all_layer_median": 0.6252,
+     "gap_best_minus_med": 0.0684
+    },
+    "ja_subject_template_out": {
+     "best_layer": 8,
+     "best_acc": 1.0,
+     "all_layer_median": 0.9687,
+     "gap_best_minus_med": 0.0313
+    },
+    "ja_first_is_source_template_out": {
+     "best_layer": 20,
+     "best_acc": 0.6954,
+     "all_layer_median": 0.625,
+     "gap_best_minus_med": 0.0704
+    },
+    "en_first_is_source_template_out": {
+     "best_layer": 10,
+     "best_acc": 0.8906,
+     "all_layer_median": 0.6876,
+     "gap_best_minus_med": 0.203
+    },
+    "en_to_ja_first_is_source": {
+     "best_layer": 12,
+     "best_acc": 0.6914,
+     "all_layer_median": 0.5566,
+     "gap_best_minus_med": 0.1348
+    },
+    "ja_to_en_first_is_source": {
+     "best_layer": 13,
+     "best_acc": 0.7844,
+     "all_layer_median": 0.5844,
+     "gap_best_minus_med": 0.2
+    }
+   }
+  },
+  "qwen3-1.7b-role-space": {
+   "model": "Qwen/Qwen3-1.7B@70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+   "n_layers": 28,
+   "metrics": {
+    "ja_source_template_out": {
+     "best_layer": 6,
+     "best_acc": 0.9276,
+     "all_layer_median": 0.8026,
+     "gap_best_minus_med": 0.125
+    },
+    "ja_source_verb_out": {
+     "best_layer": 21,
+     "best_acc": 0.9707,
+     "all_layer_median": 0.922,
+     "gap_best_minus_med": 0.0487
+    },
+    "en_source_template_out": {
+     "best_layer": 23,
+     "best_acc": 0.822,
+     "all_layer_median": 0.7406,
+     "gap_best_minus_med": 0.0814
+    },
+    "ja_subject_template_out": {
+     "best_layer": 7,
+     "best_acc": 1.0,
+     "all_layer_median": 0.9687,
+     "gap_best_minus_med": 0.0313
+    },
+    "ja_first_is_source_template_out": {
+     "best_layer": 26,
+     "best_acc": 0.6992,
+     "all_layer_median": 0.5292,
+     "gap_best_minus_med": 0.17
+    },
+    "en_first_is_source_template_out": {
+     "best_layer": 9,
+     "best_acc": 0.8,
+     "all_layer_median": 0.7,
+     "gap_best_minus_med": 0.1
+    },
+    "en_to_ja_first_is_source": {
+     "best_layer": 21,
+     "best_acc": 0.623,
+     "all_layer_median": 0.5176,
+     "gap_best_minus_med": 0.1055
+    },
+    "ja_to_en_first_is_source": {
+     "best_layer": 16,
+     "best_acc": 0.9281,
+     "all_layer_median": 0.4719,
+     "gap_best_minus_med": 0.4562
+    }
+   }
+  },
+  "qwen3-14b-role-space": {
+   "model": "Qwen/Qwen3-14B@40c069824f4251a91eefaf281ebe4c544efd3e18",
+   "n_layers": 40,
+   "metrics": {
+    "ja_source_template_out": {
+     "best_layer": 12,
+     "best_acc": 0.9414,
+     "all_layer_median": 0.8183,
+     "gap_best_minus_med": 0.1231
+    },
+    "ja_source_verb_out": {
+     "best_layer": 12,
+     "best_acc": 0.957,
+     "all_layer_median": 0.8748,
+     "gap_best_minus_med": 0.0823
+    },
+    "en_source_template_out": {
+     "best_layer": 16,
+     "best_acc": 0.781,
+     "all_layer_median": 0.7094,
+     "gap_best_minus_med": 0.0716
+    },
+    "ja_subject_template_out": {
+     "best_layer": 11,
+     "best_acc": 1.0,
+     "all_layer_median": 0.9777,
+     "gap_best_minus_med": 0.0223
+    },
+    "ja_first_is_source_template_out": {
+     "best_layer": 7,
+     "best_acc": 0.623,
+     "all_layer_median": 0.4745,
+     "gap_best_minus_med": 0.1485
+    },
+    "en_first_is_source_template_out": {
+     "best_layer": 11,
+     "best_acc": 0.8156,
+     "all_layer_median": 0.6,
+     "gap_best_minus_med": 0.2156
+    },
+    "en_to_ja_first_is_source": {
+     "best_layer": 20,
+     "best_acc": 0.5781,
+     "all_layer_median": 0.502,
+     "gap_best_minus_med": 0.0762
+    },
+    "ja_to_en_first_is_source": {
+     "best_layer": 31,
+     "best_acc": 0.8406,
+     "all_layer_median": 0.4813,
+     "gap_best_minus_med": 0.3594
+    }
+   }
+  },
+  "qwen3-4b-role-space": {
+   "model": "Qwen/Qwen3-4B@1cfa9a7208912126459214e8b04321603b3df60c",
+   "n_layers": 36,
+   "metrics": {
+    "ja_source_template_out": {
+     "best_layer": 2,
+     "best_acc": 0.9278,
+     "all_layer_median": 0.8104,
+     "gap_best_minus_med": 0.1174
+    },
+    "ja_source_verb_out": {
+     "best_layer": 16,
+     "best_acc": 0.9197,
+     "all_layer_median": 0.8653,
+     "gap_best_minus_med": 0.0545
+    },
+    "en_source_template_out": {
+     "best_layer": 14,
+     "best_acc": 0.7218,
+     "all_layer_median": 0.6594,
+     "gap_best_minus_med": 0.0624
+    },
+    "ja_subject_template_out": {
+     "best_layer": 8,
+     "best_acc": 1.0,
+     "all_layer_median": 0.9487,
+     "gap_best_minus_med": 0.0513
+    },
+    "ja_first_is_source_template_out": {
+     "best_layer": 31,
+     "best_acc": 0.668,
+     "all_layer_median": 0.5761,
+     "gap_best_minus_med": 0.0919
+    },
+    "en_first_is_source_template_out": {
+     "best_layer": 8,
+     "best_acc": 0.925,
+     "all_layer_median": 0.6156,
+     "gap_best_minus_med": 0.3094
+    },
+    "en_to_ja_first_is_source": {
+     "best_layer": 17,
+     "best_acc": 0.7012,
+     "all_layer_median": 0.5488,
+     "gap_best_minus_med": 0.1523
+    },
+    "ja_to_en_first_is_source": {
+     "best_layer": 20,
+     "best_acc": 0.8719,
+     "all_layer_median": 0.6031,
+     "gap_best_minus_med": 0.2687
+    }
+   }
+  },
+  "qwen3-8b-role-space": {
+   "model": "Qwen/Qwen3-8B@b968826d9c46dd6066d109eabc6255188de91218",
+   "n_layers": 36,
+   "metrics": {
+    "ja_source_template_out": {
+     "best_layer": 2,
+     "best_acc": 0.959,
+     "all_layer_median": 0.8164,
+     "gap_best_minus_med": 0.1426
+    },
+    "ja_source_verb_out": {
+     "best_layer": 8,
+     "best_acc": 0.9647,
+     "all_layer_median": 0.9103,
+     "gap_best_minus_med": 0.0545
+    },
+    "en_source_template_out": {
+     "best_layer": 8,
+     "best_acc": 0.8092,
+     "all_layer_median": 0.728,
+     "gap_best_minus_med": 0.0812
+    },
+    "ja_subject_template_out": {
+     "best_layer": 8,
+     "best_acc": 1.0,
+     "all_layer_median": 0.9687,
+     "gap_best_minus_med": 0.0313
+    },
+    "ja_first_is_source_template_out": {
+     "best_layer": 29,
+     "best_acc": 0.6796,
+     "all_layer_median": 0.5175,
+     "gap_best_minus_med": 0.1621
+    },
+    "en_first_is_source_template_out": {
+     "best_layer": 8,
+     "best_acc": 0.9532,
+     "all_layer_median": 0.7282,
+     "gap_best_minus_med": 0.225
+    },
+    "en_to_ja_first_is_source": {
+     "best_layer": 22,
+     "best_acc": 0.6895,
+     "all_layer_median": 0.5488,
+     "gap_best_minus_med": 0.1406
+    },
+    "ja_to_en_first_is_source": {
+     "best_layer": 12,
+     "best_acc": 0.9,
+     "all_layer_median": 0.6219,
+     "gap_best_minus_med": 0.2781
+    }
+   }
+  },
+  "sarashina2.2-3b-role-space": {
+   "model": "sbintuitions/sarashina2.2-3b-instruct-v0.1@4f3626fb1b64b3e97c908e67f27b2d627ba2a999",
+   "n_layers": 32,
+   "metrics": {
+    "ja_source_template_out": {
+     "best_layer": 6,
+     "best_acc": 0.8886,
+     "all_layer_median": 0.7381,
+     "gap_best_minus_med": 0.1505
+    },
+    "ja_source_verb_out": {
+     "best_layer": 19,
+     "best_acc": 0.92,
+     "all_layer_median": 0.8147,
+     "gap_best_minus_med": 0.1053
+    },
+    "en_source_template_out": {
+     "best_layer": 10,
+     "best_acc": 0.7438,
+     "all_layer_median": 0.6906,
+     "gap_best_minus_med": 0.0532
+    },
+    "ja_subject_template_out": {
+     "best_layer": 5,
+     "best_acc": 0.9666,
+     "all_layer_median": 0.9307,
+     "gap_best_minus_med": 0.0359
+    },
+    "ja_first_is_source_template_out": {
+     "best_layer": 23,
+     "best_acc": 0.6895,
+     "all_layer_median": 0.5704,
+     "gap_best_minus_med": 0.1191
+    },
+    "en_first_is_source_template_out": {
+     "best_layer": 16,
+     "best_acc": 0.9626,
+     "all_layer_median": 0.7938,
+     "gap_best_minus_med": 0.1688
+    },
+    "en_to_ja_first_is_source": {
+     "best_layer": 24,
+     "best_acc": 0.6699,
+     "all_layer_median": 0.5312,
+     "gap_best_minus_med": 0.1387
+    },
+    "ja_to_en_first_is_source": {
+     "best_layer": 2,
+     "best_acc": 0.6969,
+     "all_layer_median": 0.4,
+     "gap_best_minus_med": 0.2969
+    }
+   }
+  },
+  "swallow-8b-role-space": {
+   "model": "tokyotech-llm/Llama-3.1-Swallow-8B-Instruct-v0.5@b1f8317099a97e790ec872c1225ca155979b4816",
+   "n_layers": 32,
+   "metrics": {
+    "ja_source_template_out": {
+     "best_layer": 4,
+     "best_acc": 0.9669,
+     "all_layer_median": 0.873,
+     "gap_best_minus_med": 0.0939
+    },
+    "ja_source_verb_out": {
+     "best_layer": 8,
+     "best_acc": 0.9455,
+     "all_layer_median": 0.8887,
+     "gap_best_minus_med": 0.0568
+    },
+    "en_source_template_out": {
+     "best_layer": 19,
+     "best_acc": 0.8438,
+     "all_layer_median": 0.7312,
+     "gap_best_minus_med": 0.1126
+    },
+    "ja_subject_template_out": {
+     "best_layer": 2,
+     "best_acc": 1.0,
+     "all_layer_median": 0.942,
+     "gap_best_minus_med": 0.058
+    },
+    "ja_first_is_source_template_out": {
+     "best_layer": 19,
+     "best_acc": 0.664,
+     "all_layer_median": 0.5879,
+     "gap_best_minus_med": 0.0761
+    },
+    "en_first_is_source_template_out": {
+     "best_layer": 4,
+     "best_acc": 0.9124,
+     "all_layer_median": 0.6564,
+     "gap_best_minus_med": 0.256
+    },
+    "en_to_ja_first_is_source": {
+     "best_layer": 17,
+     "best_acc": 0.625,
+     "all_layer_median": 0.5234,
+     "gap_best_minus_med": 0.1016
+    },
+    "ja_to_en_first_is_source": {
+     "best_layer": 17,
+     "best_acc": 0.5813,
+     "all_layer_median": 0.4,
+     "gap_best_minus_med": 0.1813
+    }
+   }
+  }
+ },
+ "e07_format_audit": {
+  "base-model-A.json": {
+   "model": "Qwen/Qwen3-4B-Base@906bfd4b4dc7f14ee4320094d8b41684abff8539",
+   "plain": true,
+   "adapters": [],
+   "task": "A",
+   "counts": {
+    "target": 128,
+    "cue": 128
+   }
+  },
+  "base-model-B.json": {
+   "model": "Qwen/Qwen3-4B-Base@906bfd4b4dc7f14ee4320094d8b41684abff8539",
+   "plain": true,
+   "adapters": [],
+   "task": "B",
+   "counts": {
+    "target": 128,
+    "near": 128,
+    "far": 128
+   }
+  },
+  "body.json": {
+   "model": "Qwen/Qwen3-4B@1cfa9a7208912126459214e8b04321603b3df60c",
+   "n_rows": 128,
+   "summary": {
+    "ja_immediate": {
+     "count": 65,
+     "cue_effect": 0.5942307728987474,
+     "base_diff": 5.02115383881789
+    },
+    "ja_after": {
+     "count": 65,
+     "cue_effect": 0.9326922820164607,
+     "base_diff": 3.5153846208865827
+    },
+    "en_immediate": {
+     "count": 63,
+     "cue_effect": 1.1716269841269842,
+     "base_diff": 19.402777792915465
+    },
+    "en_after": {
+     "count": 63,
+     "cue_effect": 1.884920566801041,
+     "base_diff": 16.72817461831229
+    },
+    "all_immediate": {
+     "count": 128,
+     "cue_effect": 0.8784179706126451,
+     "base_diff": 12.09960937872529
+    },
+    "all_after": {
+     "count": 128,
+     "cue_effect": 1.4013671409338713,
+     "base_diff": 10.018554697744548
+    }
+   }
+  },
+  "post-B.json": {
+   "model": "Qwen/Qwen3-4B@1cfa9a7208912126459214e8b04321603b3df60c",
+   "plain": false,
+   "adapters": [],
+   "task": "B",
+   "counts": {
+    "target": 128,
+    "near": 128,
+    "far": 128
+   }
+  },
+  "role-part-A.json": {
+   "model": "Qwen/Qwen3-4B@1cfa9a7208912126459214e8b04321603b3df60c",
+   "plain": false,
+   "adapters": [
+    "runs/role-v1/adapter"
+   ],
+   "task": "A",
+   "counts": {
+    "target": 128,
+    "cue": 128
+   }
+  }
+ },
+ "e08_format_audit": {
+  "base4": {
+   "model": "Qwen/Qwen3-4B-Base@906bfd4b4dc7f14ee4320094d8b41684abff8539",
+   "plain": true,
+   "n_rows": 288,
+   "n_diverged": 3,
+   "limit_hit_recorded": false
+  },
+  "q06": {
+   "model": "Qwen/Qwen3-0.6B@c1899de289a04d12100db370d81485cdf75e47ca",
+   "plain": false,
+   "n_rows": 288,
+   "n_diverged": 64,
+   "limit_hit_recorded": false
+  },
+  "q17": {
+   "model": "Qwen/Qwen3-1.7B@70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+   "plain": false,
+   "n_rows": 288,
+   "n_diverged": 29,
+   "limit_hit_recorded": false
+  },
+  "q4": {
+   "model": "Qwen/Qwen3-4B@1cfa9a7208912126459214e8b04321603b3df60c",
+   "plain": false,
+   "n_rows": 288,
+   "n_diverged": 6,
+   "limit_hit_recorded": false
+  },
+  "q8": {
+   "model": "Qwen/Qwen3-8B@b968826d9c46dd6066d109eabc6255188de91218",
+   "plain": false,
+   "n_rows": 288,
+   "n_diverged": 11,
+   "limit_hit_recorded": false
+  }
+ },
+ "e13_e14_e15_truncation_audit": {
+  "composable-parts-v1": {
+   "batch-a/base/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/base/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/base/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/base/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/base/replay.jsonl": {
+    "n_rows": 1536,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/base/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/base/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/both-s11/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/both-s11/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/both-s11/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/both-s11/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/both-s11/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/both-s11/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/both-s23/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/both-s23/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/both-s23/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/both-s23/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/both-s23/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/both-s23/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/both-s37/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/both-s37/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/both-s37/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/both-s37/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/both-s37/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/both-s37/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/language-s11/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/language-s11/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/language-s11/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/language-s11/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/language-s11/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/language-s11/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/language-s23/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/language-s23/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/language-s23/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/language-s23/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/language-s23/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/language-s23/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/language-s37/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/language-s37/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/language-s37/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/language-s37/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/language-s37/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/language-s37/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/role-s11/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/role-s11/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/role-s11/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/role-s11/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/role-s11/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/role-s11/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/role-s23/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/role-s23/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/role-s23/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/role-s23/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/role-s23/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/role-s23/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/role-s37/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/role-s37/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/role-s37/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/role-s37/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/role-s37/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/role-s37/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/train/language-s11/train-log.jsonl": {
+    "n_rows": 300,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/train/language-s23/train-log.jsonl": {
+    "n_rows": 300,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/train/language-s37/train-log.jsonl": {
+    "n_rows": 300,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/train/role-s11/train-log.jsonl": {
+    "n_rows": 160,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/train/role-s23/train-log.jsonl": {
+    "n_rows": 160,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/train/role-s37/train-log.jsonl": {
+    "n_rows": 160,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/base/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/base/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/base/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/base/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/base/replay.jsonl": {
+    "n_rows": 1536,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/base/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/base/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/base/sentence-replay.jsonl": {
+    "n_rows": 326,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/both-s11/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/both-s11/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/both-s11/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/both-s11/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/both-s11/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/both-s11/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/both-s23/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/both-s23/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/both-s23/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/both-s23/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/both-s23/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/both-s23/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/both-s37/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/both-s37/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/both-s37/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/both-s37/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/both-s37/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/both-s37/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/language-s11/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/language-s11/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/language-s11/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/language-s11/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/language-s11/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/language-s11/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/language-s23/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/language-s23/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/language-s23/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/language-s23/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/language-s23/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/language-s23/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/language-s37/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/language-s37/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/language-s37/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/language-s37/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/language-s37/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/language-s37/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/role-s11/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/role-s11/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/role-s11/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/role-s11/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/role-s11/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/role-s11/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/role-s23/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/role-s23/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/role-s23/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/role-s23/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/role-s23/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/role-s23/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/role-s37/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/role-s37/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/role-s37/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/role-s37/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/role-s37/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/role-s37/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/train/role-s11/train-log.jsonl": {
+    "n_rows": 160,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/train/role-s23/train-log.jsonl": {
+    "n_rows": 160,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-b/train/role-s37/train-log.jsonl": {
+    "n_rows": 160,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/base/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/base/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/base/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/base/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/base/replay.jsonl": {
+    "n_rows": 1536,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/base/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/base/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/base/sentence-pool.jsonl": {
+    "n_rows": 720,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/both-s11/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/both-s11/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/both-s11/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/both-s11/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/both-s11/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/both-s11/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/both-s23/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/both-s23/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/both-s23/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/both-s23/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/both-s23/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/both-s23/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/both-s37/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/both-s37/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/both-s37/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/both-s37/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/both-s37/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/both-s37/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/language-s11/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/language-s11/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/language-s11/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/language-s11/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/language-s11/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/language-s11/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/language-s23/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/language-s23/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/language-s23/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/language-s23/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/language-s23/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/language-s23/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/language-s37/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/language-s37/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/language-s37/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/language-s37/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/language-s37/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/language-s37/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/role-s11/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/role-s11/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/role-s11/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/role-s11/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/role-s11/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/role-s11/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/role-s23/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/role-s23/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/role-s23/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/role-s23/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/role-s23/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/role-s23/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/role-s37/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/role-s37/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/role-s37/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/role-s37/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/role-s37/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/role-s37/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/train/language-s11/train-log.jsonl": {
+    "n_rows": 300,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/train/language-s23/train-log.jsonl": {
+    "n_rows": 300,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/train/language-s37/train-log.jsonl": {
+    "n_rows": 300,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/train/role-s11/train-log.jsonl": {
+    "n_rows": 160,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/train/role-s23/train-log.jsonl": {
+    "n_rows": 160,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-c/train/role-s37/train-log.jsonl": {
+    "n_rows": 160,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "eval-inputs/name-replay.jsonl": {
+    "n_rows": 511,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "eval-inputs/pool-judgments/language-items-00.jsonl": {
+    "n_rows": 200,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "eval-inputs/pool-judgments/language-items-01.jsonl": {
+    "n_rows": 200,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "eval-inputs/pool-judgments/language-items-02.jsonl": {
+    "n_rows": 200,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "eval-inputs/pool-judgments/language-items-03.jsonl": {
+    "n_rows": 80,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "eval-inputs/sentence-pool-outputs.jsonl": {
+    "n_rows": 720,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "eval-inputs/sentence-replay.jsonl": {
+    "n_rows": 313,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   }
+  },
+  "rule-controls-v1": {
+   "batch-a/base/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/base/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/base/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/base/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/base/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/base/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/full-both-s11/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-both-s11/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-both-s11/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-both-s11/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-both-s11/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-both-s11/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-both-s23/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-both-s23/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-both-s23/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-both-s23/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-both-s23/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-both-s23/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-both-s37/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-both-s37/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-both-s37/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-both-s37/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-both-s37/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-both-s37/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-both-s41/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-both-s41/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-both-s41/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-both-s41/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-both-s41/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-both-s41/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-both-s53/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-both-s53/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-both-s53/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-both-s53/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-both-s53/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-both-s53/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-s11/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-s11/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-s11/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-s11/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-s11/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/full-s11/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/full-s23/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-s23/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-s23/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-s23/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-s23/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-s23/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-s37/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-s37/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-s37/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-s37/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-s37/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-s37/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-s41/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-s41/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-s41/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-s41/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-s41/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-s41/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-s53/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-s53/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-s53/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/full-s53/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/full-s53/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/full-s53/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-both-s11/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-both-s11/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-both-s11/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-both-s11/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-both-s11/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/instruction-balanced-both-s11/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/instruction-balanced-both-s23/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-both-s23/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-both-s23/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-both-s23/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-both-s23/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-both-s23/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-both-s37/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-both-s37/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-both-s37/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-both-s37/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-both-s37/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-both-s37/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-both-s41/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-both-s41/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-both-s41/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-both-s41/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-both-s41/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-both-s41/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-both-s53/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-both-s53/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-both-s53/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-both-s53/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-both-s53/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-both-s53/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-s11/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-s11/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-s11/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-s11/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-s11/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/instruction-balanced-s11/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/instruction-balanced-s23/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-s23/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-s23/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/instruction-balanced-s23/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/instruction-balanced-s23/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-s23/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-s37/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-s37/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-s37/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 2
+   },
+   "batch-a/instruction-balanced-s37/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 2
+   },
+   "batch-a/instruction-balanced-s37/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-s37/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-s41/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-s41/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-s41/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-s41/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-s41/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-s41/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-s53/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-s53/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-s53/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-s53/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-s53/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/instruction-balanced-s53/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/language/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 3
+   },
+   "batch-a/language/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 3
+   },
+   "batch-a/language/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/language/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/language/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/language/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-both-s11/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-both-s11/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-both-s11/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-both-s11/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-both-s11/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-both-s11/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-both-s23/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-both-s23/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-both-s23/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-both-s23/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-both-s23/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-both-s23/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-both-s37/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-both-s37/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-both-s37/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-both-s37/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-both-s37/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-both-s37/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-both-s41/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-both-s41/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-both-s41/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-both-s41/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-both-s41/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-both-s41/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-both-s53/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-both-s53/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-both-s53/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-both-s53/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-both-s53/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/no-balance-both-s53/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/no-balance-s11/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-s11/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-s11/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/no-balance-s11/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/no-balance-s11/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-s11/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-s23/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-s23/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-s23/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-s23/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-s23/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/no-balance-s23/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/no-balance-s37/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-s37/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-s37/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-s37/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-s37/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-s37/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-s41/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-s41/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-s41/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 3
+   },
+   "batch-a/no-balance-s41/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 3
+   },
+   "batch-a/no-balance-s41/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-s41/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-s53/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-s53/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-balance-s53/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/no-balance-s53/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/no-balance-s53/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/no-balance-s53/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/no-replay-both-s11/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-both-s11/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-both-s11/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-both-s11/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-both-s11/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-both-s11/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-both-s23/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-both-s23/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-both-s23/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-both-s23/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-both-s23/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-both-s23/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-both-s37/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-both-s37/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-both-s37/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-both-s37/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-both-s37/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/no-replay-both-s37/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/no-replay-both-s41/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-both-s41/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-both-s41/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-both-s41/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-both-s41/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-both-s41/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-both-s53/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-both-s53/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-both-s53/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-both-s53/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-both-s53/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-both-s53/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-s11/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-s11/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-s11/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-s11/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-s11/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-s11/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-s23/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-s23/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-s23/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-s23/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-s23/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-s23/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-s37/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-s37/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-s37/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/no-replay-s37/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/no-replay-s37/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-s37/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-s41/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-s41/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-s41/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-s41/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-s41/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-s41/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-s53/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-s53/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-s53/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/no-replay-s53/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/no-replay-s53/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-replay-s53/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-both-s11/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-both-s11/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-both-s11/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-both-s11/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-both-s11/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/no-under-both-s11/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/no-under-both-s23/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-both-s23/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-both-s23/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-both-s23/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-both-s23/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-both-s23/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-both-s37/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-both-s37/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-both-s37/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/no-under-both-s37/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/no-under-both-s37/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-both-s37/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-both-s41/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-both-s41/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-both-s41/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-both-s41/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-both-s41/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-both-s41/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-both-s53/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-both-s53/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-both-s53/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-both-s53/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-both-s53/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-both-s53/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-s11/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-s11/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-s11/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 3
+   },
+   "batch-a/no-under-s11/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 3
+   },
+   "batch-a/no-under-s11/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-s11/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-s23/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-s23/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-s23/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-s23/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-s23/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-s23/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-s37/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-s37/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-s37/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/no-under-s37/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/no-under-s37/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-s37/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-s41/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-s41/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-s41/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/no-under-s41/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/no-under-s41/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-s41/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-s53/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-s53/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-s53/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-s53/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-s53/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/no-under-s53/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-both-s11/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-both-s11/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-both-s11/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-both-s11/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-both-s11/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-both-s11/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-both-s23/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-both-s23/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-both-s23/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-both-s23/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-both-s23/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-both-s23/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-both-s37/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-both-s37/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-both-s37/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-both-s37/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-both-s37/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-both-s37/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-both-s41/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-both-s41/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-both-s41/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-both-s41/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-both-s41/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-both-s41/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-both-s53/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-both-s53/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-both-s53/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/roles-only-both-s53/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-a/roles-only-both-s53/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-both-s53/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-s11/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-s11/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-s11/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-s11/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-s11/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-s11/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-s23/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-s23/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-s23/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-s23/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-s23/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-s23/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-s37/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-s37/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-s37/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-s37/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-s37/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-s37/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-s41/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-s41/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-s41/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-s41/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-s41/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-s41/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-s53/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-s53/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-s53/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/roles-only-s53/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-a/train/full-s11/train-log.jsonl": {
+    "n_rows": 160,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/train/full-s23/train-log.jsonl": {
+    "n_rows": 160,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/train/full-s37/train-log.jsonl": {
+    "n_rows": 160,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/train/full-s41/train-log.jsonl": {
+    "n_rows": 160,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/train/full-s53/train-log.jsonl": {
+    "n_rows": 160,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/train/instruction-balanced-s11/train-log.jsonl": {
+    "n_rows": 160,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/train/instruction-balanced-s23/train-log.jsonl": {
+    "n_rows": 160,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/train/instruction-balanced-s37/train-log.jsonl": {
+    "n_rows": 160,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/train/instruction-balanced-s41/train-log.jsonl": {
+    "n_rows": 160,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/train/instruction-balanced-s53/train-log.jsonl": {
+    "n_rows": 160,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/train/language/train-log.jsonl": {
+    "n_rows": 300,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/train/no-balance-s11/train-log.jsonl": {
+    "n_rows": 125,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/train/no-balance-s23/train-log.jsonl": {
+    "n_rows": 125,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/train/no-balance-s37/train-log.jsonl": {
+    "n_rows": 125,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/train/no-balance-s41/train-log.jsonl": {
+    "n_rows": 125,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/train/no-balance-s53/train-log.jsonl": {
+    "n_rows": 125,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/train/no-replay-s11/train-log.jsonl": {
+    "n_rows": 126,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/train/no-replay-s23/train-log.jsonl": {
+    "n_rows": 126,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/train/no-replay-s37/train-log.jsonl": {
+    "n_rows": 126,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/train/no-replay-s41/train-log.jsonl": {
+    "n_rows": 126,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/train/no-replay-s53/train-log.jsonl": {
+    "n_rows": 126,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/train/no-under-s11/train-log.jsonl": {
+    "n_rows": 139,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/train/no-under-s23/train-log.jsonl": {
+    "n_rows": 139,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/train/no-under-s37/train-log.jsonl": {
+    "n_rows": 139,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/train/no-under-s41/train-log.jsonl": {
+    "n_rows": 139,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/train/no-under-s53/train-log.jsonl": {
+    "n_rows": 139,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/train/roles-only-s11/train-log.jsonl": {
+    "n_rows": 105,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/train/roles-only-s23/train-log.jsonl": {
+    "n_rows": 105,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/train/roles-only-s37/train-log.jsonl": {
+    "n_rows": 105,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/train/roles-only-s41/train-log.jsonl": {
+    "n_rows": 105,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   },
+   "batch-a/train/roles-only-s53/train-log.jsonl": {
+    "n_rows": 105,
+    "limit_hit_recorded": false,
+    "limit_hits": null
+   }
+  },
+  "replay-residual-v1": {
+   "candidates/candidates-object.jsonl": {
+    "n_rows": 2094,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "candidates/candidates-person.jsonl": {
+    "n_rows": 2094,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-d/a-prime-both-s11/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-both-s11/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-both-s11/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-both-s11/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-both-s11/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-both-s11/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-both-s23/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-both-s23/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-both-s23/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-both-s23/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-both-s23/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-both-s23/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-both-s37/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-both-s37/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-both-s37/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-both-s37/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-both-s37/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-both-s37/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-both-s41/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-both-s41/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-both-s41/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-both-s41/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-both-s41/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-both-s41/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-both-s53/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-both-s53/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-both-s53/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-both-s53/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-both-s53/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-both-s53/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-s11/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-s11/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-s11/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-s11/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-s11/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-s11/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-s23/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-s23/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-s23/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-s23/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-s23/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-s23/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-s37/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-s37/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-s37/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-s37/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-s37/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-s37/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-s41/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-s41/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-s41/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-s41/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-s41/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-s41/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-s53/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-s53/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-s53/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 2
+   },
+   "batch-d/a-prime-s53/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 2
+   },
+   "batch-d/a-prime-s53/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/a-prime-s53/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-both-s11/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-both-s11/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-both-s11/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-both-s11/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-both-s11/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-both-s11/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-both-s23/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-both-s23/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-both-s23/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-both-s23/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-both-s23/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-both-s23/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-both-s37/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-both-s37/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-both-s37/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-both-s37/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-both-s37/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-both-s37/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-both-s41/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-both-s41/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-both-s41/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-both-s41/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-both-s41/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-both-s41/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-both-s53/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-both-s53/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-both-s53/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-both-s53/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-both-s53/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-both-s53/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-s11/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-s11/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-s11/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-d/b-s11/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-d/b-s11/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-d/b-s11/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-d/b-s23/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-s23/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-s23/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-s23/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-s23/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-s23/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-s37/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-s37/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-s37/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-s37/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-s37/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-s37/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-s41/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-s41/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-s41/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 2
+   },
+   "batch-d/b-s41/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 2
+   },
+   "batch-d/b-s41/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-d/b-s41/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-d/b-s53/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-s53/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-s53/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-d/b-s53/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-d/b-s53/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b-s53/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-both-s11/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-both-s11/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-both-s11/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-both-s11/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-both-s11/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-both-s11/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-both-s23/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-both-s23/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-both-s23/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-both-s23/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-both-s23/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-both-s23/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-both-s37/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-both-s37/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-both-s37/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-both-s37/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-both-s37/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-both-s37/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-both-s41/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-both-s41/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-both-s41/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-both-s41/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-both-s41/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-both-s41/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-both-s53/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-both-s53/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-both-s53/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-both-s53/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-both-s53/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-d/b32-both-s53/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-d/b32-s11/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-s11/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-s11/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-s11/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-s11/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-s11/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-s23/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-s23/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-s23/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-d/b32-s23/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-d/b32-s23/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-s23/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-s37/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-s37/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-s37/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-d/b32-s37/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-d/b32-s37/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-s37/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-s41/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-s41/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-s41/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-s41/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-s41/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-s41/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-s53/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-s53/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-s53/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-s53/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/b32-s53/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-d/b32-s53/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-d/c-both-s11/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-both-s11/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-both-s11/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-both-s11/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-both-s11/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-both-s11/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-both-s23/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-both-s23/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-both-s23/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-both-s23/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-both-s23/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-both-s23/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-both-s37/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-both-s37/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-both-s37/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-both-s37/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-both-s37/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-both-s37/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-both-s41/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-both-s41/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-both-s41/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-both-s41/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-both-s41/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-both-s41/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-both-s53/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-both-s53/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-both-s53/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-both-s53/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-both-s53/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-both-s53/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-s11/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-s11/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-s11/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-d/c-s11/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-d/c-s11/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-d/c-s11/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-d/c-s23/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-s23/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-s23/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-s23/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-s23/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-s23/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-s37/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-s37/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-s37/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 2
+   },
+   "batch-d/c-s37/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 2
+   },
+   "batch-d/c-s37/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-s37/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-s41/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-s41/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-s41/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-s41/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-s41/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-s41/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-s53/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-s53/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-s53/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 2
+   },
+   "batch-d/c-s53/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 2
+   },
+   "batch-d/c-s53/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/c-s53/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-both-s11/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-both-s11/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-both-s11/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-both-s11/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-both-s11/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-both-s11/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-both-s23/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-both-s23/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-both-s23/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-d/d-both-s23/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-d/d-both-s23/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-both-s23/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-both-s37/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-both-s37/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-both-s37/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-both-s37/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-both-s37/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-both-s37/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-both-s41/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-both-s41/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-both-s41/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-both-s41/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-both-s41/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-both-s41/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-both-s53/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-both-s53/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-both-s53/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-both-s53/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-both-s53/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-both-s53/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-s11/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-s11/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-s11/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-s11/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-s11/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-s11/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-s23/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-s23/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-s23/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-s23/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-s23/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-s23/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-s37/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-s37/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-s37/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-d/d-s37/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-d/d-s37/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-s37/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-s41/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-s41/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-s41/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-s41/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-s41/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-s41/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-s53/confound-judged.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-s53/confound.jsonl": {
+    "n_rows": 512,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-s53/language-judged.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-d/d-s53/language.jsonl": {
+    "n_rows": 606,
+    "limit_hit_recorded": true,
+    "limit_hits": 1
+   },
+   "batch-d/d-s53/roles-judged.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   },
+   "batch-d/d-s53/roles.jsonl": {
+    "n_rows": 3328,
+    "limit_hit_recorded": true,
+    "limit_hits": 0
+   }
+  }
+ },
+ "e16_truncation_and_decision_audit": {
+  "base": {
+   "n_generated": 3584,
+   "limit_hits": 18,
+   "limit_hit_rate": 0.00502,
+   "summary_limit_hits": 18,
+   "typeA_trained_remaining": [
+    "C_sem",
+    "C_alt",
+    "C_alt_stem",
+    "C_subj",
+    "C_part",
+    "C_lex",
+    "C_inf"
+   ],
+   "typeA_untrained_remaining": [
+    "C_sem",
+    "C_alt",
+    "C_alt_stem",
+    "C_subj",
+    "C_part",
+    "C_lex",
+    "C_inf"
+   ],
+   "no_match_all": 5
+  },
+  "full-s11": {
+   "n_generated": 3584,
+   "limit_hits": 0,
+   "limit_hit_rate": 0.0,
+   "summary_limit_hits": 0,
+   "typeA_trained_remaining": [
+    "C_part",
+    "C_lex"
+   ],
+   "typeA_untrained_remaining": [
+    "C_sem",
+    "C_alt",
+    "C_subj",
+    "C_part",
+    "C_lex",
+    "C_inf"
+   ],
+   "no_match_all": 0
+  },
+  "full-s23": {
+   "n_generated": 3584,
+   "limit_hits": 0,
+   "limit_hit_rate": 0.0,
+   "summary_limit_hits": 0,
+   "typeA_trained_remaining": [
+    "C_part",
+    "C_lex"
+   ],
+   "typeA_untrained_remaining": [
+    "C_sem",
+    "C_subj",
+    "C_part",
+    "C_lex",
+    "C_inf"
+   ],
+   "no_match_all": 0
+  },
+  "full-s37": {
+   "n_generated": 3584,
+   "limit_hits": 0,
+   "limit_hit_rate": 0.0,
+   "summary_limit_hits": 0,
+   "typeA_trained_remaining": [
+    "C_part",
+    "C_lex"
+   ],
+   "typeA_untrained_remaining": [
+    "C_sem",
+    "C_alt",
+    "C_subj",
+    "C_part",
+    "C_lex",
+    "C_inf"
+   ],
+   "no_match_all": 0
+  },
+  "full-s41": {
+   "n_generated": 3584,
+   "limit_hits": 0,
+   "limit_hit_rate": 0.0,
+   "summary_limit_hits": 0,
+   "typeA_trained_remaining": [
+    "C_alt",
+    "C_subj",
+    "C_part",
+    "C_lex"
+   ],
+   "typeA_untrained_remaining": [
+    "C_sem",
+    "C_subj",
+    "C_part",
+    "C_lex",
+    "C_inf"
+   ],
+   "no_match_all": 0
+  },
+  "full-s53": {
+   "n_generated": 3584,
+   "limit_hits": 0,
+   "limit_hit_rate": 0.0,
+   "summary_limit_hits": 0,
+   "typeA_trained_remaining": [
+    "C_part",
+    "C_lex"
+   ],
+   "typeA_untrained_remaining": [
+    "C_sem",
+    "C_alt",
+    "C_subj",
+    "C_part",
+    "C_lex",
+    "C_inf"
+   ],
+   "no_match_all": 0
+  },
+  "roles-only-s11": {
+   "n_generated": 3584,
+   "limit_hits": 0,
+   "limit_hit_rate": 0.0,
+   "summary_limit_hits": 0,
+   "typeA_trained_remaining": [
+    "C_part",
+    "C_lex"
+   ],
+   "typeA_untrained_remaining": [
+    "C_sem",
+    "C_subj",
+    "C_part",
+    "C_lex",
+    "C_inf"
+   ],
+   "no_match_all": 0
+  },
+  "roles-only-s23": {
+   "n_generated": 3584,
+   "limit_hits": 0,
+   "limit_hit_rate": 0.0,
+   "summary_limit_hits": 0,
+   "typeA_trained_remaining": [
+    "C_part",
+    "C_lex"
+   ],
+   "typeA_untrained_remaining": [
+    "C_sem",
+    "C_subj",
+    "C_part",
+    "C_lex",
+    "C_inf"
+   ],
+   "no_match_all": 0
+  },
+  "roles-only-s37": {
+   "n_generated": 3584,
+   "limit_hits": 0,
+   "limit_hit_rate": 0.0,
+   "summary_limit_hits": 0,
+   "typeA_trained_remaining": [
+    "C_part",
+    "C_lex"
+   ],
+   "typeA_untrained_remaining": [
+    "C_sem",
+    "C_part",
+    "C_lex",
+    "C_inf"
+   ],
+   "no_match_all": 0
+  },
+  "roles-only-s41": {
+   "n_generated": 3584,
+   "limit_hits": 0,
+   "limit_hit_rate": 0.0,
+   "summary_limit_hits": 0,
+   "typeA_trained_remaining": [
+    "C_part",
+    "C_lex"
+   ],
+   "typeA_untrained_remaining": [
+    "C_sem",
+    "C_subj",
+    "C_part",
+    "C_lex",
+    "C_inf"
+   ],
+   "no_match_all": 0
+  },
+  "roles-only-s53": {
+   "n_generated": 3584,
+   "limit_hits": 0,
+   "limit_hit_rate": 0.0,
+   "summary_limit_hits": 0,
+   "typeA_trained_remaining": [
+    "C_part",
+    "C_lex"
+   ],
+   "typeA_untrained_remaining": [
+    "C_sem",
+    "C_subj",
+    "C_part",
+    "C_lex",
+    "C_inf"
+   ],
+   "no_match_all": 0
+  }
+ }
+}

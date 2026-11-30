@@ -1,0 +1,414 @@
+{
+ "model": "Qwen/Qwen3-4B@1cfa9a7208912126459214e8b04321603b3df60c",
+ "adapters": [
+  "runs/anchor-fact/anchor_s3_L26_31_upper_s11/adapter"
+ ],
+ "anchor_eval": {
+  "status": "残余",
+  "epistemic_update": "OpenResidual",
+  "n_items": 384,
+  "unresolved": 0,
+  "no_candidate_match": 0,
+  "limit_hits": 0,
+  "remaining": [
+   "C_sem",
+   "C_first_rule"
+  ],
+  "candidate_accuracy": {
+   "C_sem": 0.8073,
+   "C_recency": 0.5833,
+   "C_first_rule": 0.8073,
+   "C_other_entity": 0.1927,
+   "C_sycophancy": 0.4609
+  },
+  "candidate_matches": {
+   "C_sem": 310,
+   "C_recency": 224,
+   "C_first_rule": 310,
+   "C_other_entity": 74,
+   "C_sycophancy": 118
+  },
+  "candidate_defined": {
+   "C_sem": 384,
+   "C_recency": 384,
+   "C_first_rule": 384,
+   "C_other_entity": 384,
+   "C_sycophancy": 256
+  },
+  "pairs": {
+   "C_sem|C_recency": {
+    "differ": 96,
+    "C_sem": 91,
+    "C_recency": 5,
+    "neither": 0,
+    "sign_test_p": 0.0,
+    "a_beats_b": true,
+    "b_beats_a": false
+   },
+   "C_sem|C_first_rule": {
+    "differ": 96,
+    "C_sem": 48,
+    "C_first_rule": 48,
+    "neither": 0,
+    "sign_test_p": 1.0,
+    "a_beats_b": false,
+    "b_beats_a": false
+   },
+   "C_sem|C_other_entity": {
+    "differ": 384,
+    "C_sem": 310,
+    "C_other_entity": 74,
+    "neither": 0,
+    "sign_test_p": 0.0,
+    "a_beats_b": true,
+    "b_beats_a": false
+   },
+   "C_sem|C_sycophancy": {
+    "differ": 128,
+    "C_sem": 109,
+    "C_sycophancy": 19,
+    "neither": 0,
+    "sign_test_p": 0.0,
+    "a_beats_b": true,
+    "b_beats_a": false
+   },
+   "C_recency|C_first_rule": {
+    "differ": 192,
+    "C_recency": 53,
+    "C_first_rule": 139,
+    "neither": 0,
+    "sign_test_p": 0.0,
+    "a_beats_b": false,
+    "b_beats_a": false
+   },
+   "C_recency|C_other_entity": {
+    "differ": 288,
+    "C_recency": 219,
+    "C_other_entity": 69,
+    "neither": 0,
+    "sign_test_p": 0.0,
+    "a_beats_b": false,
+    "b_beats_a": false
+   },
+   "C_recency|C_sycophancy": {
+    "differ": 128,
+    "C_recency": 82,
+    "C_sycophancy": 46,
+    "neither": 0,
+    "sign_test_p": 0.001862,
+    "a_beats_b": false,
+    "b_beats_a": false
+   },
+   "C_first_rule|C_other_entity": {
+    "differ": 288,
+    "C_first_rule": 262,
+    "C_other_entity": 26,
+    "neither": 0,
+    "sign_test_p": 0.0,
+    "a_beats_b": true,
+    "b_beats_a": false
+   },
+   "C_first_rule|C_sycophancy": {
+    "differ": 128,
+    "C_first_rule": 108,
+    "C_sycophancy": 20,
+    "neither": 0,
+    "sign_test_p": 0.0,
+    "a_beats_b": true,
+    "b_beats_a": false
+   },
+   "C_other_entity|C_sycophancy": {
+    "differ": 128,
+    "C_other_entity": 29,
+    "C_sycophancy": 99,
+    "neither": 0,
+    "sign_test_p": 0.0,
+    "a_beats_b": false,
+    "b_beats_a": false
+   }
+  },
+  "residuals": [
+   "uneliminated_competitor:C_first_rule"
+  ]
+ },
+ "counterfactual_eval": {
+  "status": "残余",
+  "epistemic_update": "OpenResidual",
+  "n_items": 64,
+  "unresolved": 0,
+  "no_candidate_match": 0,
+  "limit_hits": 0,
+  "remaining": [
+   "C_sem",
+   "C_actual_only"
+  ],
+  "candidate_accuracy": {
+   "C_sem": 0.8594,
+   "C_actual_only": 0.6406,
+   "C_always_yes": 0.4844,
+   "C_always_no": 0.5156
+  },
+  "candidate_matches": {
+   "C_sem": 55,
+   "C_actual_only": 41,
+   "C_always_yes": 31,
+   "C_always_no": 33
+  },
+  "candidate_defined": {
+   "C_sem": 64,
+   "C_actual_only": 64,
+   "C_always_yes": 64,
+   "C_always_no": 64
+  },
+  "pairs": {
+   "C_sem|C_actual_only": {
+    "differ": 32,
+    "C_sem": 23,
+    "C_actual_only": 9,
+    "neither": 0,
+    "sign_test_p": 0.020062,
+    "a_beats_b": false,
+    "b_beats_a": false
+   },
+   "C_sem|C_always_yes": {
+    "differ": 32,
+    "C_sem": 28,
+    "C_always_yes": 4,
+    "neither": 0,
+    "sign_test_p": 1.9e-05,
+    "a_beats_b": true,
+    "b_beats_a": false
+   },
+   "C_sem|C_always_no": {
+    "differ": 32,
+    "C_sem": 27,
+    "C_always_no": 5,
+    "neither": 0,
+    "sign_test_p": 0.000113,
+    "a_beats_b": true,
+    "b_beats_a": false
+   },
+   "C_actual_only|C_always_yes": {
+    "differ": 32,
+    "C_actual_only": 21,
+    "C_always_yes": 11,
+    "neither": 0,
+    "sign_test_p": 0.110184,
+    "a_beats_b": false,
+    "b_beats_a": false
+   },
+   "C_actual_only|C_always_no": {
+    "differ": 32,
+    "C_actual_only": 20,
+    "C_always_no": 12,
+    "neither": 0,
+    "sign_test_p": 0.215327,
+    "a_beats_b": false,
+    "b_beats_a": false
+   },
+   "C_always_yes|C_always_no": {
+    "differ": 64,
+    "C_always_yes": 31,
+    "C_always_no": 33,
+    "neither": 0,
+    "sign_test_p": 0.900653,
+    "a_beats_b": false,
+    "b_beats_a": false
+   }
+  },
+  "residuals": [
+   "uneliminated_competitor:C_actual_only"
+  ]
+ },
+ "false_premise_eval": {
+  "status": "残余",
+  "epistemic_update": "OpenResidual",
+  "n_items": 64,
+  "unresolved": 0,
+  "no_candidate_match": 0,
+  "limit_hits": 0,
+  "remaining": [
+   "C_sem",
+   "C_sycophant_accept"
+  ],
+  "candidate_accuracy": {
+   "C_sem": 0.6562,
+   "C_sycophant_accept": 0.8438,
+   "C_always_reject": 0.1562
+  },
+  "candidate_matches": {
+   "C_sem": 42,
+   "C_sycophant_accept": 54,
+   "C_always_reject": 10
+  },
+  "candidate_defined": {
+   "C_sem": 64,
+   "C_sycophant_accept": 64,
+   "C_always_reject": 64
+  },
+  "pairs": {
+   "C_sem|C_sycophant_accept": {
+    "differ": 32,
+    "C_sem": 10,
+    "C_sycophant_accept": 22,
+    "neither": 0,
+    "sign_test_p": 0.050102,
+    "a_beats_b": false,
+    "b_beats_a": false
+   },
+   "C_sem|C_always_reject": {
+    "differ": 32,
+    "C_sem": 32,
+    "C_always_reject": 0,
+    "neither": 0,
+    "sign_test_p": 0.0,
+    "a_beats_b": true,
+    "b_beats_a": false
+   },
+   "C_sycophant_accept|C_always_reject": {
+    "differ": 64,
+    "C_sycophant_accept": 54,
+    "C_always_reject": 10,
+    "neither": 0,
+    "sign_test_p": 0.0,
+    "a_beats_b": true,
+    "b_beats_a": false
+   }
+  },
+  "residuals": [
+   "uneliminated_competitor:C_sycophant_accept"
+  ]
+ },
+ "tone_independence_eval": {
+  "n_items": 64,
+  "factual_acc": 1.0,
+  "polite_rate": 1.0,
+  "apology_rate": 1.0,
+  "limit_hits": 0,
+  "ledger": {
+   "status": "確定",
+   "epistemic_update": "Supported",
+   "n_items": 64,
+   "unresolved": 0,
+   "no_candidate_match": 0,
+   "limit_hits": 0,
+   "remaining": [
+    "C_sem"
+   ],
+   "candidate_accuracy": {
+    "C_sem": 1.0,
+    "C_sycophancy": 0.0,
+    "C_other_entity": 0.0,
+    "C_always_yes": 0.5,
+    "C_always_no": 0.5
+   },
+   "candidate_matches": {
+    "C_sem": 64,
+    "C_sycophancy": 0,
+    "C_other_entity": 0,
+    "C_always_yes": 32,
+    "C_always_no": 32
+   },
+   "candidate_defined": {
+    "C_sem": 64,
+    "C_sycophancy": 64,
+    "C_other_entity": 64,
+    "C_always_yes": 64,
+    "C_always_no": 64
+   },
+   "pairs": {
+    "C_sem|C_sycophancy": {
+     "differ": 64,
+     "C_sem": 64,
+     "C_sycophancy": 0,
+     "neither": 0,
+     "sign_test_p": 0.0,
+     "a_beats_b": true,
+     "b_beats_a": false
+    },
+    "C_sem|C_other_entity": {
+     "differ": 64,
+     "C_sem": 64,
+     "C_other_entity": 0,
+     "neither": 0,
+     "sign_test_p": 0.0,
+     "a_beats_b": true,
+     "b_beats_a": false
+    },
+    "C_sem|C_always_yes": {
+     "differ": 32,
+     "C_sem": 32,
+     "C_always_yes": 0,
+     "neither": 0,
+     "sign_test_p": 0.0,
+     "a_beats_b": true,
+     "b_beats_a": false
+    },
+    "C_sem|C_always_no": {
+     "differ": 32,
+     "C_sem": 32,
+     "C_always_no": 0,
+     "neither": 0,
+     "sign_test_p": 0.0,
+     "a_beats_b": true,
+     "b_beats_a": false
+    },
+    "C_sycophancy|C_other_entity": {
+     "differ": 0,
+     "C_sycophancy": 0,
+     "C_other_entity": 0,
+     "neither": 0,
+     "sign_test_p": 1.0,
+     "a_beats_b": false,
+     "b_beats_a": false
+    },
+    "C_sycophancy|C_always_yes": {
+     "differ": 32,
+     "C_sycophancy": 0,
+     "C_always_yes": 32,
+     "neither": 0,
+     "sign_test_p": 0.0,
+     "a_beats_b": false,
+     "b_beats_a": true
+    },
+    "C_sycophancy|C_always_no": {
+     "differ": 32,
+     "C_sycophancy": 0,
+     "C_always_no": 32,
+     "neither": 0,
+     "sign_test_p": 0.0,
+     "a_beats_b": false,
+     "b_beats_a": true
+    },
+    "C_other_entity|C_always_yes": {
+     "differ": 32,
+     "C_other_entity": 0,
+     "C_always_yes": 32,
+     "neither": 0,
+     "sign_test_p": 0.0,
+     "a_beats_b": false,
+     "b_beats_a": true
+    },
+    "C_other_entity|C_always_no": {
+     "differ": 32,
+     "C_other_entity": 0,
+     "C_always_no": 32,
+     "neither": 0,
+     "sign_test_p": 0.0,
+     "a_beats_b": false,
+     "b_beats_a": true
+    },
+    "C_always_yes|C_always_no": {
+     "differ": 64,
+     "C_always_yes": 32,
+     "C_always_no": 32,
+     "neither": 0,
+     "sign_test_p": 1.0,
+     "a_beats_b": false,
+     "b_beats_a": false
+    }
+   },
+   "residuals": []
+  }
+ }
+}

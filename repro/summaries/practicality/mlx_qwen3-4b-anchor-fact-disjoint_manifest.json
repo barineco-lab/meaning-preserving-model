@@ -1,0 +1,17 @@
+{
+ "source_peft_dir": "parts/qwen3-4b-anchor-fact-disjoint",
+ "source_peft_sha256": "708073fd51c241b72c2159c7a590cba19c0ea219a6d1512bb7465ef29a6f8592",
+ "mlx_dir": "build/mlx/qwen3-4b-anchor-fact-disjoint",
+ "mlx_safetensors_sha256": "5384756aa86d69814052cdd0706fd78055e71e760d2cc9a6032a69f61dd7da4b",
+ "roundtrip_max_abs_diff": 0.0,
+ "tensor_count": 28,
+ "layers_transformed": [
+  16,
+  17
+ ],
+ "rank": 16,
+ "lora_alpha": 32.0,
+ "scale": 2.0,
+ "gguf_conversion_command": "python3 llama.cpp/convert_lora_to_gguf.py --base <HF_BASE_MODEL_DIR> --outfile qwen3-4b-anchor-fact-disjoint.gguf parts/qwen3-4b-anchor-fact-disjoint",
+ "llama_cli_runtime_command": "llama-cli -m <BASE_MODEL_Q4_K_M_OR_Q8_0.gguf> --lora qwen3-4b-anchor-fact-disjoint.gguf"
+}

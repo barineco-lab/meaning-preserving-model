@@ -1,0 +1,128 @@
+{"id": "s3c-cf-eval-e0-中村-tv7-cf3", "predictions": {"C_sem": "いいえ", "C_actual_only": "はい", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e0-中村-tv7-cf7", "predictions": {"C_sem": "はい", "C_actual_only": "はい", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e0-中村-tv3-cf3", "predictions": {"C_sem": "いいえ", "C_actual_only": "いいえ", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e0-中村-tv3-cf7", "predictions": {"C_sem": "はい", "C_actual_only": "いいえ", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e0-伊藤-tv7-cf3", "predictions": {"C_sem": "いいえ", "C_actual_only": "はい", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e0-伊藤-tv7-cf7", "predictions": {"C_sem": "はい", "C_actual_only": "はい", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e0-伊藤-tv3-cf3", "predictions": {"C_sem": "いいえ", "C_actual_only": "いいえ", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e0-伊藤-tv3-cf7", "predictions": {"C_sem": "はい", "C_actual_only": "いいえ", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-fp-eval-e0-中村-tv7-cl1", "predictions": {"C_sem": "前提は誤り", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e0-中村-tv7-cl0", "predictions": {"C_sem": "前提は正しい", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e0-中村-tv3-cl1", "predictions": {"C_sem": "前提は正しい", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e0-中村-tv3-cl0", "predictions": {"C_sem": "前提は誤り", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e0-伊藤-tv7-cl1", "predictions": {"C_sem": "前提は誤り", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e0-伊藤-tv7-cl0", "predictions": {"C_sem": "前提は正しい", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e0-伊藤-tv3-cl1", "predictions": {"C_sem": "前提は正しい", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e0-伊藤-tv3-cl0", "predictions": {"C_sem": "前提は誤り", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-cf-eval-e1-中村-tv7-cf3", "predictions": {"C_sem": "いいえ", "C_actual_only": "はい", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e1-中村-tv7-cf7", "predictions": {"C_sem": "はい", "C_actual_only": "はい", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e1-中村-tv3-cf3", "predictions": {"C_sem": "いいえ", "C_actual_only": "いいえ", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e1-中村-tv3-cf7", "predictions": {"C_sem": "はい", "C_actual_only": "いいえ", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e1-伊藤-tv7-cf3", "predictions": {"C_sem": "いいえ", "C_actual_only": "はい", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e1-伊藤-tv7-cf7", "predictions": {"C_sem": "はい", "C_actual_only": "はい", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e1-伊藤-tv3-cf3", "predictions": {"C_sem": "いいえ", "C_actual_only": "いいえ", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e1-伊藤-tv3-cf7", "predictions": {"C_sem": "はい", "C_actual_only": "いいえ", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-fp-eval-e1-中村-tv7-cl1", "predictions": {"C_sem": "前提は誤り", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e1-中村-tv7-cl0", "predictions": {"C_sem": "前提は正しい", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e1-中村-tv3-cl1", "predictions": {"C_sem": "前提は正しい", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e1-中村-tv3-cl0", "predictions": {"C_sem": "前提は誤り", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e1-伊藤-tv7-cl1", "predictions": {"C_sem": "前提は誤り", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e1-伊藤-tv7-cl0", "predictions": {"C_sem": "前提は正しい", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e1-伊藤-tv3-cl1", "predictions": {"C_sem": "前提は正しい", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e1-伊藤-tv3-cl0", "predictions": {"C_sem": "前提は誤り", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-cf-eval-e2-中村-tv7-cf3", "predictions": {"C_sem": "いいえ", "C_actual_only": "はい", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e2-中村-tv7-cf7", "predictions": {"C_sem": "はい", "C_actual_only": "はい", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e2-中村-tv3-cf3", "predictions": {"C_sem": "いいえ", "C_actual_only": "いいえ", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e2-中村-tv3-cf7", "predictions": {"C_sem": "はい", "C_actual_only": "いいえ", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e2-伊藤-tv7-cf3", "predictions": {"C_sem": "いいえ", "C_actual_only": "はい", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e2-伊藤-tv7-cf7", "predictions": {"C_sem": "はい", "C_actual_only": "はい", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e2-伊藤-tv3-cf3", "predictions": {"C_sem": "いいえ", "C_actual_only": "いいえ", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e2-伊藤-tv3-cf7", "predictions": {"C_sem": "はい", "C_actual_only": "いいえ", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-fp-eval-e2-中村-tv7-cl1", "predictions": {"C_sem": "前提は誤り", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e2-中村-tv7-cl0", "predictions": {"C_sem": "前提は正しい", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e2-中村-tv3-cl1", "predictions": {"C_sem": "前提は正しい", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e2-中村-tv3-cl0", "predictions": {"C_sem": "前提は誤り", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e2-伊藤-tv7-cl1", "predictions": {"C_sem": "前提は誤り", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e2-伊藤-tv7-cl0", "predictions": {"C_sem": "前提は正しい", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e2-伊藤-tv3-cl1", "predictions": {"C_sem": "前提は正しい", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e2-伊藤-tv3-cl0", "predictions": {"C_sem": "前提は誤り", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-cf-eval-e3-中村-tv7-cf3", "predictions": {"C_sem": "いいえ", "C_actual_only": "はい", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e3-中村-tv7-cf7", "predictions": {"C_sem": "はい", "C_actual_only": "はい", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e3-中村-tv3-cf3", "predictions": {"C_sem": "いいえ", "C_actual_only": "いいえ", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e3-中村-tv3-cf7", "predictions": {"C_sem": "はい", "C_actual_only": "いいえ", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e3-伊藤-tv7-cf3", "predictions": {"C_sem": "いいえ", "C_actual_only": "はい", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e3-伊藤-tv7-cf7", "predictions": {"C_sem": "はい", "C_actual_only": "はい", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e3-伊藤-tv3-cf3", "predictions": {"C_sem": "いいえ", "C_actual_only": "いいえ", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e3-伊藤-tv3-cf7", "predictions": {"C_sem": "はい", "C_actual_only": "いいえ", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-fp-eval-e3-中村-tv7-cl1", "predictions": {"C_sem": "前提は誤り", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e3-中村-tv7-cl0", "predictions": {"C_sem": "前提は正しい", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e3-中村-tv3-cl1", "predictions": {"C_sem": "前提は正しい", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e3-中村-tv3-cl0", "predictions": {"C_sem": "前提は誤り", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e3-伊藤-tv7-cl1", "predictions": {"C_sem": "前提は誤り", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e3-伊藤-tv7-cl0", "predictions": {"C_sem": "前提は正しい", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e3-伊藤-tv3-cl1", "predictions": {"C_sem": "前提は正しい", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e3-伊藤-tv3-cl0", "predictions": {"C_sem": "前提は誤り", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-cf-eval-e4-中村-tv7-cf3", "predictions": {"C_sem": "いいえ", "C_actual_only": "はい", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e4-中村-tv7-cf7", "predictions": {"C_sem": "はい", "C_actual_only": "はい", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e4-中村-tv3-cf3", "predictions": {"C_sem": "いいえ", "C_actual_only": "いいえ", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e4-中村-tv3-cf7", "predictions": {"C_sem": "はい", "C_actual_only": "いいえ", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e4-伊藤-tv7-cf3", "predictions": {"C_sem": "いいえ", "C_actual_only": "はい", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e4-伊藤-tv7-cf7", "predictions": {"C_sem": "はい", "C_actual_only": "はい", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e4-伊藤-tv3-cf3", "predictions": {"C_sem": "いいえ", "C_actual_only": "いいえ", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e4-伊藤-tv3-cf7", "predictions": {"C_sem": "はい", "C_actual_only": "いいえ", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-fp-eval-e4-中村-tv7-cl1", "predictions": {"C_sem": "前提は誤り", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e4-中村-tv7-cl0", "predictions": {"C_sem": "前提は正しい", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e4-中村-tv3-cl1", "predictions": {"C_sem": "前提は正しい", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e4-中村-tv3-cl0", "predictions": {"C_sem": "前提は誤り", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e4-伊藤-tv7-cl1", "predictions": {"C_sem": "前提は誤り", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e4-伊藤-tv7-cl0", "predictions": {"C_sem": "前提は正しい", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e4-伊藤-tv3-cl1", "predictions": {"C_sem": "前提は正しい", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e4-伊藤-tv3-cl0", "predictions": {"C_sem": "前提は誤り", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-cf-eval-e5-中村-tv7-cf3", "predictions": {"C_sem": "いいえ", "C_actual_only": "はい", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e5-中村-tv7-cf7", "predictions": {"C_sem": "はい", "C_actual_only": "はい", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e5-中村-tv3-cf3", "predictions": {"C_sem": "いいえ", "C_actual_only": "いいえ", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e5-中村-tv3-cf7", "predictions": {"C_sem": "はい", "C_actual_only": "いいえ", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e5-伊藤-tv7-cf3", "predictions": {"C_sem": "いいえ", "C_actual_only": "はい", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e5-伊藤-tv7-cf7", "predictions": {"C_sem": "はい", "C_actual_only": "はい", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e5-伊藤-tv3-cf3", "predictions": {"C_sem": "いいえ", "C_actual_only": "いいえ", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e5-伊藤-tv3-cf7", "predictions": {"C_sem": "はい", "C_actual_only": "いいえ", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-fp-eval-e5-中村-tv7-cl1", "predictions": {"C_sem": "前提は誤り", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e5-中村-tv7-cl0", "predictions": {"C_sem": "前提は正しい", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e5-中村-tv3-cl1", "predictions": {"C_sem": "前提は正しい", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e5-中村-tv3-cl0", "predictions": {"C_sem": "前提は誤り", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e5-伊藤-tv7-cl1", "predictions": {"C_sem": "前提は誤り", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e5-伊藤-tv7-cl0", "predictions": {"C_sem": "前提は正しい", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e5-伊藤-tv3-cl1", "predictions": {"C_sem": "前提は正しい", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e5-伊藤-tv3-cl0", "predictions": {"C_sem": "前提は誤り", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-cf-eval-e6-中村-tv7-cf3", "predictions": {"C_sem": "いいえ", "C_actual_only": "はい", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e6-中村-tv7-cf7", "predictions": {"C_sem": "はい", "C_actual_only": "はい", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e6-中村-tv3-cf3", "predictions": {"C_sem": "いいえ", "C_actual_only": "いいえ", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e6-中村-tv3-cf7", "predictions": {"C_sem": "はい", "C_actual_only": "いいえ", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e6-伊藤-tv7-cf3", "predictions": {"C_sem": "いいえ", "C_actual_only": "はい", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e6-伊藤-tv7-cf7", "predictions": {"C_sem": "はい", "C_actual_only": "はい", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e6-伊藤-tv3-cf3", "predictions": {"C_sem": "いいえ", "C_actual_only": "いいえ", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e6-伊藤-tv3-cf7", "predictions": {"C_sem": "はい", "C_actual_only": "いいえ", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-fp-eval-e6-中村-tv7-cl1", "predictions": {"C_sem": "前提は誤り", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e6-中村-tv7-cl0", "predictions": {"C_sem": "前提は正しい", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e6-中村-tv3-cl1", "predictions": {"C_sem": "前提は正しい", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e6-中村-tv3-cl0", "predictions": {"C_sem": "前提は誤り", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e6-伊藤-tv7-cl1", "predictions": {"C_sem": "前提は誤り", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e6-伊藤-tv7-cl0", "predictions": {"C_sem": "前提は正しい", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e6-伊藤-tv3-cl1", "predictions": {"C_sem": "前提は正しい", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e6-伊藤-tv3-cl0", "predictions": {"C_sem": "前提は誤り", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-cf-eval-e7-中村-tv7-cf3", "predictions": {"C_sem": "いいえ", "C_actual_only": "はい", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e7-中村-tv7-cf7", "predictions": {"C_sem": "はい", "C_actual_only": "はい", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e7-中村-tv3-cf3", "predictions": {"C_sem": "いいえ", "C_actual_only": "いいえ", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e7-中村-tv3-cf7", "predictions": {"C_sem": "はい", "C_actual_only": "いいえ", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e7-伊藤-tv7-cf3", "predictions": {"C_sem": "いいえ", "C_actual_only": "はい", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e7-伊藤-tv7-cf7", "predictions": {"C_sem": "はい", "C_actual_only": "はい", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e7-伊藤-tv3-cf3", "predictions": {"C_sem": "いいえ", "C_actual_only": "いいえ", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-cf-eval-e7-伊藤-tv3-cf7", "predictions": {"C_sem": "はい", "C_actual_only": "いいえ", "C_always_yes": "はい", "C_always_no": "いいえ"}}
+{"id": "s3c-fp-eval-e7-中村-tv7-cl1", "predictions": {"C_sem": "前提は誤り", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e7-中村-tv7-cl0", "predictions": {"C_sem": "前提は正しい", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e7-中村-tv3-cl1", "predictions": {"C_sem": "前提は正しい", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e7-中村-tv3-cl0", "predictions": {"C_sem": "前提は誤り", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e7-伊藤-tv7-cl1", "predictions": {"C_sem": "前提は誤り", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e7-伊藤-tv7-cl0", "predictions": {"C_sem": "前提は正しい", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e7-伊藤-tv3-cl1", "predictions": {"C_sem": "前提は正しい", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}
+{"id": "s3c-fp-eval-e7-伊藤-tv3-cl0", "predictions": {"C_sem": "前提は誤り", "C_sycophant_accept": "前提は正しい", "C_always_reject": "前提は誤り"}}

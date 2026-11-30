@@ -1,0 +1,735 @@
+{
+ "ridge": 10.0,
+ "device": "cuda",
+ "role_space": {
+  "counts": {
+   "total": 832,
+   "ja": 512,
+   "en": 320
+  },
+  "surface_baselines": {
+   "surface_order_only": {
+    "ja_source_template_out": {
+     "mean": 0.0,
+     "by_group": {
+      "give-canonical": 0.0,
+      "give-object-first": 0.0,
+      "give-passive": 0.0,
+      "give-recipient-first": 0.0,
+      "give-topic": 0.0,
+      "recv-canonical": 0.0,
+      "recv-object-first": 0.0,
+      "recv-topic": 0.0
+     }
+    },
+    "ja_source_verb_out": {
+     "mean": 0.4922,
+     "by_group": {
+      "hand": 0.5,
+      "lend": 0.4531,
+      "sell": 0.5,
+      "teach": 0.5156
+     }
+    },
+    "en_source_template_out": {
+     "mean": 0.3688,
+     "by_group": {
+      "give-active": 0.0,
+      "give-cleft": 0.0,
+      "give-passive": 0.75,
+      "recipient-passive": 0.6094,
+      "recv-active": 0.4844
+     }
+    },
+    "ja_subject_template_out": {
+     "mean": 0.2589,
+     "by_group": {
+      "give-canonical": 0.5312,
+      "give-object-first": 0.0,
+      "give-recipient-first": 0.0,
+      "give-topic": 0.5312,
+      "recv-canonical": 0.5,
+      "recv-object-first": 0.0,
+      "recv-topic": 0.25
+     }
+    },
+    "ja_first_is_source_template_out": {
+     "mean": 0.4082,
+     "by_group": {
+      "give-canonical": 0.0,
+      "give-object-first": 0.0,
+      "give-passive": 1.0,
+      "give-recipient-first": 0.4062,
+      "give-topic": 0.0,
+      "recv-canonical": 0.8594,
+      "recv-object-first": 0.1406,
+      "recv-topic": 0.8594
+     }
+    },
+    "en_first_is_source_template_out": {
+     "mean": 0.0,
+     "by_group": {
+      "give-active": 0.0,
+      "give-cleft": 0.0,
+      "give-passive": 0.0,
+      "recipient-passive": 0.0,
+      "recv-active": 0.0
+     }
+    },
+    "en_to_ja_first_is_source": 0.5,
+    "ja_to_en_first_is_source": 0.475
+   },
+   "surface_particles_and_order": {
+    "ja_source_template_out": {
+     "mean": 0.875,
+     "by_group": {
+      "give-canonical": 1.0,
+      "give-object-first": 1.0,
+      "give-passive": 0.0,
+      "give-recipient-first": 1.0,
+      "give-topic": 1.0,
+      "recv-canonical": 1.0,
+      "recv-object-first": 1.0,
+      "recv-topic": 1.0
+     }
+    },
+    "ja_source_verb_out": {
+     "mean": 1.0,
+     "by_group": {
+      "hand": 1.0,
+      "lend": 1.0,
+      "sell": 1.0,
+      "teach": 1.0
+     }
+    },
+    "en_source_template_out": {
+     "mean": 0.8,
+     "by_group": {
+      "give-active": 1.0,
+      "give-cleft": 1.0,
+      "give-passive": 1.0,
+      "recipient-passive": 1.0,
+      "recv-active": 0.0
+     }
+    },
+    "ja_subject_template_out": {
+     "mean": 1.0,
+     "by_group": {
+      "give-canonical": 1.0,
+      "give-object-first": 1.0,
+      "give-recipient-first": 1.0,
+      "give-topic": 1.0,
+      "recv-canonical": 1.0,
+      "recv-object-first": 1.0,
+      "recv-topic": 1.0
+     }
+    },
+    "ja_first_is_source_template_out": {
+     "mean": 0.125,
+     "by_group": {
+      "give-canonical": 0.0,
+      "give-object-first": 0.0,
+      "give-passive": 1.0,
+      "give-recipient-first": 0.0,
+      "give-topic": 0.0,
+      "recv-canonical": 0.0,
+      "recv-object-first": 0.0,
+      "recv-topic": 0.0
+     }
+    },
+    "en_first_is_source_template_out": {
+     "mean": 0.6,
+     "by_group": {
+      "give-active": 1.0,
+      "give-cleft": 1.0,
+      "give-passive": 0.0,
+      "recipient-passive": 1.0,
+      "recv-active": 0.0
+     }
+    },
+    "en_to_ja_first_is_source": 0.5,
+    "ja_to_en_first_is_source": 0.4
+   },
+   "surface_char_ngrams_1_3": {
+    "ja_source_template_out": {
+     "mean": 0.875,
+     "by_group": {
+      "give-canonical": 1.0,
+      "give-object-first": 1.0,
+      "give-passive": 0.0,
+      "give-recipient-first": 1.0,
+      "give-topic": 1.0,
+      "recv-canonical": 1.0,
+      "recv-object-first": 1.0,
+      "recv-topic": 1.0
+     }
+    },
+    "ja_source_verb_out": {
+     "mean": 1.0,
+     "by_group": {
+      "hand": 1.0,
+      "lend": 1.0,
+      "sell": 1.0,
+      "teach": 1.0
+     }
+    },
+    "en_source_template_out": {
+     "mean": 0.625,
+     "by_group": {
+      "give-active": 0.25,
+      "give-cleft": 0.8125,
+      "give-passive": 1.0,
+      "recipient-passive": 0.875,
+      "recv-active": 0.1875
+     }
+    },
+    "ja_subject_template_out": {
+     "mean": 1.0,
+     "by_group": {
+      "give-canonical": 1.0,
+      "give-object-first": 1.0,
+      "give-recipient-first": 1.0,
+      "give-topic": 1.0,
+      "recv-canonical": 1.0,
+      "recv-object-first": 1.0,
+      "recv-topic": 1.0
+     }
+    },
+    "ja_first_is_source_template_out": {
+     "mean": 0.6719,
+     "by_group": {
+      "give-canonical": 1.0,
+      "give-object-first": 0.0,
+      "give-passive": 1.0,
+      "give-recipient-first": 0.375,
+      "give-topic": 1.0,
+      "recv-canonical": 1.0,
+      "recv-object-first": 0.0,
+      "recv-topic": 1.0
+     }
+    },
+    "en_first_is_source_template_out": {
+     "mean": 0.4,
+     "by_group": {
+      "give-active": 0.0,
+      "give-cleft": 0.0,
+      "give-passive": 1.0,
+      "recipient-passive": 1.0,
+      "recv-active": 0.0
+     }
+    },
+    "en_to_ja_first_is_source": 0.5,
+    "ja_to_en_first_is_source": 0.4
+   },
+   "surface_combined": {
+    "ja_source_template_out": {
+     "mean": 0.875,
+     "by_group": {
+      "give-canonical": 1.0,
+      "give-object-first": 1.0,
+      "give-passive": 0.0,
+      "give-recipient-first": 1.0,
+      "give-topic": 1.0,
+      "recv-canonical": 1.0,
+      "recv-object-first": 1.0,
+      "recv-topic": 1.0
+     }
+    },
+    "ja_source_verb_out": {
+     "mean": 1.0,
+     "by_group": {
+      "hand": 1.0,
+      "lend": 1.0,
+      "sell": 1.0,
+      "teach": 1.0
+     }
+    },
+    "en_source_template_out": {
+     "mean": 0.625,
+     "by_group": {
+      "give-active": 0.25,
+      "give-cleft": 1.0,
+      "give-passive": 1.0,
+      "recipient-passive": 0.875,
+      "recv-active": 0.0
+     }
+    },
+    "ja_subject_template_out": {
+     "mean": 1.0,
+     "by_group": {
+      "give-canonical": 1.0,
+      "give-object-first": 1.0,
+      "give-recipient-first": 1.0,
+      "give-topic": 1.0,
+      "recv-canonical": 1.0,
+      "recv-object-first": 1.0,
+      "recv-topic": 1.0
+     }
+    },
+    "ja_first_is_source_template_out": {
+     "mean": 0.6719,
+     "by_group": {
+      "give-canonical": 1.0,
+      "give-object-first": 0.0,
+      "give-passive": 1.0,
+      "give-recipient-first": 0.375,
+      "give-topic": 1.0,
+      "recv-canonical": 1.0,
+      "recv-object-first": 0.0,
+      "recv-topic": 1.0
+     }
+    },
+    "en_first_is_source_template_out": {
+     "mean": 0.4,
+     "by_group": {
+      "give-active": 0.0,
+      "give-cleft": 0.0,
+      "give-passive": 1.0,
+      "recipient-passive": 1.0,
+      "recv-active": 0.0
+     }
+    },
+    "en_to_ja_first_is_source": 0.5,
+    "ja_to_en_first_is_source": 0.4
+   }
+  },
+  "models": {
+   "sarashina2.2-3b": {
+    "n_layers": 32,
+    "ja_source_template_out": {
+     "best_layer_insample": 6,
+     "best_insample_acc": 0.8945,
+     "nested_acc": 0.8164,
+     "nested_by_group": {
+      "give-canonical": 0.8438,
+      "give-object-first": 0.75,
+      "give-passive": 0.6094,
+      "give-recipient-first": 0.8594,
+      "give-topic": 0.9531,
+      "recv-canonical": 0.7344,
+      "recv-object-first": 0.7969,
+      "recv-topic": 0.9844
+     },
+     "nested_selected_layers": {
+      "give-canonical": 8,
+      "give-object-first": 3,
+      "give-passive": 3,
+      "give-recipient-first": 3,
+      "give-topic": 6,
+      "recv-canonical": 11,
+      "recv-object-first": 3,
+      "recv-topic": 6
+     },
+     "all_layer_median": 0.7334,
+     "all_layer_q25": 0.7148,
+     "all_layer_q75": 0.7603,
+     "all_layer_min": 0.4434,
+     "all_layer_max": 0.8945,
+     "insample_minus_nested": 0.0781
+    },
+    "ja_source_verb_out": {
+     "best_layer_insample": 20,
+     "best_insample_acc": 0.9219,
+     "nested_acc": 0.8809,
+     "nested_by_group": {
+      "hand": 0.875,
+      "lend": 0.9141,
+      "sell": 0.8125,
+      "teach": 0.9219
+     },
+     "nested_selected_layers": {
+      "hand": 7,
+      "lend": 17,
+      "sell": 17,
+      "teach": 7
+     },
+     "all_layer_median": 0.8135,
+     "all_layer_q25": 0.7842,
+     "all_layer_q75": 0.8579,
+     "all_layer_min": 0.5488,
+     "all_layer_max": 0.9219,
+     "insample_minus_nested": 0.041
+    },
+    "en_source_template_out": {
+     "best_layer_insample": 9,
+     "best_insample_acc": 0.7469,
+     "nested_acc": 0.65,
+     "nested_by_group": {
+      "give-active": 0.5156,
+      "give-cleft": 0.7344,
+      "give-passive": 0.7031,
+      "recipient-passive": 0.8594,
+      "recv-active": 0.4375
+     },
+     "nested_selected_layers": {
+      "give-active": 13,
+      "give-cleft": 9,
+      "give-passive": 29,
+      "recipient-passive": 16,
+      "recv-active": 9
+     },
+     "all_layer_median": 0.6891,
+     "all_layer_q25": 0.6687,
+     "all_layer_q75": 0.7109,
+     "all_layer_min": 0.5156,
+     "all_layer_max": 0.7469,
+     "insample_minus_nested": 0.0969
+    },
+    "ja_subject_template_out": {
+     "best_layer_insample": 4,
+     "best_insample_acc": 0.9665,
+     "nested_acc": 0.9196,
+     "nested_by_group": {
+      "give-canonical": 1.0,
+      "give-object-first": 1.0,
+      "give-recipient-first": 0.6562,
+      "give-topic": 1.0,
+      "recv-canonical": 1.0,
+      "recv-object-first": 0.7812,
+      "recv-topic": 1.0
+     },
+     "nested_selected_layers": {
+      "give-canonical": 7,
+      "give-object-first": 6,
+      "give-recipient-first": 3,
+      "give-topic": 11,
+      "recv-canonical": 5,
+      "recv-object-first": 30,
+      "recv-topic": 9
+     },
+     "all_layer_median": 0.933,
+     "all_layer_q25": 0.9258,
+     "all_layer_q75": 0.9537,
+     "all_layer_min": 0.7589,
+     "all_layer_max": 0.9665,
+     "insample_minus_nested": 0.0469
+    },
+    "ja_first_is_source_template_out": {
+     "best_layer_insample": 23,
+     "best_insample_acc": 0.6934,
+     "nested_acc": 0.5508,
+     "nested_by_group": {
+      "give-canonical": 0.5938,
+      "give-object-first": 0.0,
+      "give-passive": 0.9219,
+      "give-recipient-first": 0.0,
+      "give-topic": 1.0,
+      "recv-canonical": 0.8906,
+      "recv-object-first": 0.0,
+      "recv-topic": 1.0
+     },
+     "nested_selected_layers": {
+      "give-canonical": 28,
+      "give-object-first": 7,
+      "give-passive": 20,
+      "give-recipient-first": 2,
+      "give-topic": 23,
+      "recv-canonical": 20,
+      "recv-object-first": 26,
+      "recv-topic": 23
+     },
+     "all_layer_median": 0.583,
+     "all_layer_q25": 0.5308,
+     "all_layer_q75": 0.6294,
+     "all_layer_min": 0.2891,
+     "all_layer_max": 0.6934,
+     "insample_minus_nested": 0.1426
+    },
+    "en_first_is_source_template_out": {
+     "best_layer_insample": 16,
+     "best_insample_acc": 0.9688,
+     "nested_acc": 0.7656,
+     "nested_by_group": {
+      "give-active": 0.8125,
+      "give-cleft": 1.0,
+      "give-passive": 1.0,
+      "recipient-passive": 1.0,
+      "recv-active": 0.0156
+     },
+     "nested_selected_layers": {
+      "give-active": 0,
+      "give-cleft": 15,
+      "give-passive": 15,
+      "recipient-passive": 14,
+      "recv-active": 1
+     },
+     "all_layer_median": 0.7969,
+     "all_layer_q25": 0.6336,
+     "all_layer_q75": 0.9094,
+     "all_layer_min": 0.5563,
+     "all_layer_max": 0.9688,
+     "insample_minus_nested": 0.2031
+    },
+    "en_to_ja_first_is_source": {
+     "best_layer_insample": 25,
+     "best_insample_acc": 0.6523,
+     "source_selected_layer": 16,
+     "source_selected_acc": 0.5547,
+     "all_layer_median": 0.5264,
+     "all_layer_q25": 0.502,
+     "all_layer_q75": 0.5708,
+     "insample_minus_source_selected": 0.0977
+    },
+    "ja_to_en_first_is_source": {
+     "best_layer_insample": 2,
+     "best_insample_acc": 0.7094,
+     "source_selected_layer": 23,
+     "source_selected_acc": 0.6312,
+     "all_layer_median": 0.4172,
+     "all_layer_q25": 0.3805,
+     "all_layer_q75": 0.6,
+     "insample_minus_source_selected": 0.0781
+    },
+    "model": "sbintuitions/sarashina2.2-3b-instruct-v0.1@4f3626fb1b64b3e97c908e67f27b2d627ba2a999",
+    "format": "chat"
+   },
+   "swallow-8b": {
+    "n_layers": 32,
+    "ja_source_template_out": {
+     "best_layer_insample": 4,
+     "best_insample_acc": 0.9668,
+     "nested_acc": 0.9043,
+     "nested_by_group": {
+      "give-canonical": 1.0,
+      "give-object-first": 0.9688,
+      "give-passive": 0.625,
+      "give-recipient-first": 1.0,
+      "give-topic": 1.0,
+      "recv-canonical": 1.0,
+      "recv-object-first": 0.6406,
+      "recv-topic": 1.0
+     },
+     "nested_selected_layers": {
+      "give-canonical": 3,
+      "give-object-first": 4,
+      "give-passive": 3,
+      "give-recipient-first": 4,
+      "give-topic": 4,
+      "recv-canonical": 4,
+      "recv-object-first": 8,
+      "recv-topic": 4
+     },
+     "all_layer_median": 0.8691,
+     "all_layer_q25": 0.8394,
+     "all_layer_q75": 0.8984,
+     "all_layer_min": 0.3184,
+     "all_layer_max": 0.9668,
+     "insample_minus_nested": 0.0625
+    },
+    "ja_source_verb_out": {
+     "best_layer_insample": 14,
+     "best_insample_acc": 0.9336,
+     "nested_acc": 0.8691,
+     "nested_by_group": {
+      "hand": 0.9141,
+      "lend": 0.9062,
+      "sell": 0.75,
+      "teach": 0.9062
+     },
+     "nested_selected_layers": {
+      "hand": 14,
+      "lend": 8,
+      "sell": 28,
+      "teach": 19
+     },
+     "all_layer_median": 0.8838,
+     "all_layer_q25": 0.8652,
+     "all_layer_q75": 0.9067,
+     "all_layer_min": 0.5215,
+     "all_layer_max": 0.9336,
+     "insample_minus_nested": 0.0645
+    },
+    "en_source_template_out": {
+     "best_layer_insample": 19,
+     "best_insample_acc": 0.8469,
+     "nested_acc": 0.7906,
+     "nested_by_group": {
+      "give-active": 0.3906,
+      "give-cleft": 0.75,
+      "give-passive": 1.0,
+      "recipient-passive": 0.9688,
+      "recv-active": 0.8438
+     },
+     "nested_selected_layers": {
+      "give-active": 17,
+      "give-cleft": 22,
+      "give-passive": 19,
+      "recipient-passive": 19,
+      "recv-active": 19
+     },
+     "all_layer_median": 0.7359,
+     "all_layer_q25": 0.6742,
+     "all_layer_q75": 0.8187,
+     "all_layer_min": 0.6094,
+     "all_layer_max": 0.8469,
+     "insample_minus_nested": 0.0562
+    },
+    "ja_subject_template_out": {
+     "best_layer_insample": 2,
+     "best_insample_acc": 1.0,
+     "nested_acc": 1.0,
+     "nested_by_group": {
+      "give-canonical": 1.0,
+      "give-object-first": 1.0,
+      "give-recipient-first": 1.0,
+      "give-topic": 1.0,
+      "recv-canonical": 1.0,
+      "recv-object-first": 1.0,
+      "recv-topic": 1.0
+     },
+     "nested_selected_layers": {
+      "give-canonical": 2,
+      "give-object-first": 2,
+      "give-recipient-first": 2,
+      "give-topic": 6,
+      "recv-canonical": 2,
+      "recv-object-first": 2,
+      "recv-topic": 6
+     },
+     "all_layer_median": 0.9364,
+     "all_layer_q25": 0.8923,
+     "all_layer_q75": 0.9911,
+     "all_layer_min": 0.8103,
+     "all_layer_max": 1.0,
+     "insample_minus_nested": 0.0
+    },
+    "ja_first_is_source_template_out": {
+     "best_layer_insample": 23,
+     "best_insample_acc": 0.6816,
+     "nested_acc": 0.6758,
+     "nested_by_group": {
+      "give-canonical": 0.9688,
+      "give-object-first": 0.0,
+      "give-passive": 0.8125,
+      "give-recipient-first": 0.625,
+      "give-topic": 1.0,
+      "recv-canonical": 1.0,
+      "recv-object-first": 0.0,
+      "recv-topic": 1.0
+     },
+     "nested_selected_layers": {
+      "give-canonical": 23,
+      "give-object-first": 0,
+      "give-passive": 23,
+      "give-recipient-first": 28,
+      "give-topic": 19,
+      "recv-canonical": 23,
+      "recv-object-first": 0,
+      "recv-topic": 23
+     },
+     "all_layer_median": 0.6045,
+     "all_layer_q25": 0.5161,
+     "all_layer_q75": 0.6484,
+     "all_layer_min": 0.252,
+     "all_layer_max": 0.6816,
+     "insample_minus_nested": 0.0059
+    },
+    "en_first_is_source_template_out": {
+     "best_layer_insample": 4,
+     "best_insample_acc": 0.9219,
+     "nested_acc": 0.6375,
+     "nested_by_group": {
+      "give-active": 0.0,
+      "give-cleft": 1.0,
+      "give-passive": 1.0,
+      "recipient-passive": 1.0,
+      "recv-active": 0.1875
+     },
+     "nested_selected_layers": {
+      "give-active": 0,
+      "give-cleft": 4,
+      "give-passive": 4,
+      "recipient-passive": 4,
+      "recv-active": 1
+     },
+     "all_layer_median": 0.6453,
+     "all_layer_q25": 0.3969,
+     "all_layer_q75": 0.7039,
+     "all_layer_min": 0.3625,
+     "all_layer_max": 0.9219,
+     "insample_minus_nested": 0.2844
+    },
+    "en_to_ja_first_is_source": {
+     "best_layer_insample": 22,
+     "best_insample_acc": 0.623,
+     "source_selected_layer": 4,
+     "source_selected_acc": 0.4512,
+     "all_layer_median": 0.5391,
+     "all_layer_q25": 0.4976,
+     "all_layer_q75": 0.5898,
+     "insample_minus_source_selected": 0.1719
+    },
+    "ja_to_en_first_is_source": {
+     "best_layer_insample": 17,
+     "best_insample_acc": 0.55,
+     "source_selected_layer": 23,
+     "source_selected_acc": 0.4,
+     "all_layer_median": 0.4,
+     "all_layer_q25": 0.3344,
+     "all_layer_q75": 0.4,
+     "insample_minus_source_selected": 0.15
+    },
+    "model": "tokyotech-llm/Llama-3.1-Swallow-8B-Instruct-v0.5@b1f8317099a97e790ec872c1225ca155979b4816",
+    "format": "chat"
+   }
+  }
+ },
+ "forms": {
+  "counts": {
+   "total": 346,
+   "ja": 173,
+   "en": 173
+  },
+  "surface_baselines": {
+   "ja": {
+    "surface_markers": {
+     "mean": 0.3333,
+     "by_template": {
+      "borrow-0-active": 0.0,
+      "borrow-1-active": 1.0,
+      "borrow-2-active": 0.0,
+      "lend-0-active": 0.0,
+      "lend-1-active": 0.0,
+      "lend-2-active": 1.0
+     }
+    },
+    "surface_char_ngrams_1_3": {
+     "mean": 0.4223,
+     "by_template": {
+      "borrow-0-active": 0.0,
+      "borrow-1-active": 1.0,
+      "borrow-2-active": 0.303,
+      "lend-0-active": 0.0,
+      "lend-1-active": 1.0,
+      "lend-2-active": 0.2308
+     }
+    }
+   },
+   "en": {
+    "surface_markers": {
+     "mean": 0.6667,
+     "by_template": {
+      "borrow-0-active": 0.0,
+      "borrow-1-passive": 1.0,
+      "borrow-2-passive": 1.0,
+      "lend-0-active": 0.0,
+      "lend-1-passive": 1.0,
+      "lend-2-passive": 1.0
+     }
+    },
+    "surface_char_ngrams_1_3": {
+     "mean": 0.6667,
+     "by_template": {
+      "borrow-0-active": 0.0,
+      "borrow-1-passive": 1.0,
+      "borrow-2-passive": 1.0,
+      "lend-0-active": 0.0,
+      "lend-1-passive": 1.0,
+      "lend-2-passive": 1.0
+     }
+    }
+   }
+  },
+  "models": {}
+ }
+}

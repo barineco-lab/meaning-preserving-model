@@ -1,0 +1,1828 @@
+{
+ "ridge": 10.0,
+ "device": "mps",
+ "role_space": {
+  "counts": {
+   "total": 832,
+   "ja": 512,
+   "en": 320
+  },
+  "surface_baselines": {
+   "surface_order_only": {
+    "ja_source_template_out": {
+     "mean": 0.0,
+     "by_group": {
+      "give-canonical": 0.0,
+      "give-object-first": 0.0,
+      "give-passive": 0.0,
+      "give-recipient-first": 0.0,
+      "give-topic": 0.0,
+      "recv-canonical": 0.0,
+      "recv-object-first": 0.0,
+      "recv-topic": 0.0
+     }
+    },
+    "ja_source_verb_out": {
+     "mean": 0.4844,
+     "by_group": {
+      "hand": 0.5,
+      "lend": 0.4531,
+      "sell": 0.4844,
+      "teach": 0.5
+     }
+    },
+    "en_source_template_out": {
+     "mean": 0.2688,
+     "by_group": {
+      "give-active": 0.0,
+      "give-cleft": 0.0,
+      "give-passive": 0.625,
+      "recipient-passive": 0.2344,
+      "recv-active": 0.4844
+     }
+    },
+    "ja_subject_template_out": {
+     "mean": 0.2589,
+     "by_group": {
+      "give-canonical": 0.2812,
+      "give-object-first": 0.0,
+      "give-recipient-first": 0.0,
+      "give-topic": 0.5312,
+      "recv-canonical": 0.625,
+      "recv-object-first": 0.0,
+      "recv-topic": 0.375
+     }
+    },
+    "ja_first_is_source_template_out": {
+     "mean": 0.4082,
+     "by_group": {
+      "give-canonical": 0.0,
+      "give-object-first": 0.0,
+      "give-passive": 1.0,
+      "give-recipient-first": 0.4062,
+      "give-topic": 0.0,
+      "recv-canonical": 0.8594,
+      "recv-object-first": 0.1406,
+      "recv-topic": 0.8594
+     }
+    },
+    "en_first_is_source_template_out": {
+     "mean": 0.0,
+     "by_group": {
+      "give-active": 0.0,
+      "give-cleft": 0.0,
+      "give-passive": 0.0,
+      "recipient-passive": 0.0,
+      "recv-active": 0.0
+     }
+    },
+    "en_to_ja_first_is_source": 0.5,
+    "ja_to_en_first_is_source": 0.475
+   },
+   "surface_particles_and_order": {
+    "ja_source_template_out": {
+     "mean": 0.875,
+     "by_group": {
+      "give-canonical": 1.0,
+      "give-object-first": 1.0,
+      "give-passive": 0.0,
+      "give-recipient-first": 1.0,
+      "give-topic": 1.0,
+      "recv-canonical": 1.0,
+      "recv-object-first": 1.0,
+      "recv-topic": 1.0
+     }
+    },
+    "ja_source_verb_out": {
+     "mean": 1.0,
+     "by_group": {
+      "hand": 1.0,
+      "lend": 1.0,
+      "sell": 1.0,
+      "teach": 1.0
+     }
+    },
+    "en_source_template_out": {
+     "mean": 0.8,
+     "by_group": {
+      "give-active": 1.0,
+      "give-cleft": 1.0,
+      "give-passive": 1.0,
+      "recipient-passive": 1.0,
+      "recv-active": 0.0
+     }
+    },
+    "ja_subject_template_out": {
+     "mean": 1.0,
+     "by_group": {
+      "give-canonical": 1.0,
+      "give-object-first": 1.0,
+      "give-recipient-first": 1.0,
+      "give-topic": 1.0,
+      "recv-canonical": 1.0,
+      "recv-object-first": 1.0,
+      "recv-topic": 1.0
+     }
+    },
+    "ja_first_is_source_template_out": {
+     "mean": 0.125,
+     "by_group": {
+      "give-canonical": 0.0,
+      "give-object-first": 0.0,
+      "give-passive": 1.0,
+      "give-recipient-first": 0.0,
+      "give-topic": 0.0,
+      "recv-canonical": 0.0,
+      "recv-object-first": 0.0,
+      "recv-topic": 0.0
+     }
+    },
+    "en_first_is_source_template_out": {
+     "mean": 0.6,
+     "by_group": {
+      "give-active": 1.0,
+      "give-cleft": 1.0,
+      "give-passive": 0.0,
+      "recipient-passive": 1.0,
+      "recv-active": 0.0
+     }
+    },
+    "en_to_ja_first_is_source": 0.5,
+    "ja_to_en_first_is_source": 0.4
+   },
+   "surface_char_ngrams_1_3": {
+    "ja_source_template_out": {
+     "mean": 0.875,
+     "by_group": {
+      "give-canonical": 1.0,
+      "give-object-first": 1.0,
+      "give-passive": 0.0,
+      "give-recipient-first": 1.0,
+      "give-topic": 1.0,
+      "recv-canonical": 1.0,
+      "recv-object-first": 1.0,
+      "recv-topic": 1.0
+     }
+    },
+    "ja_source_verb_out": {
+     "mean": 1.0,
+     "by_group": {
+      "hand": 1.0,
+      "lend": 1.0,
+      "sell": 1.0,
+      "teach": 1.0
+     }
+    },
+    "en_source_template_out": {
+     "mean": 0.625,
+     "by_group": {
+      "give-active": 0.25,
+      "give-cleft": 0.8125,
+      "give-passive": 1.0,
+      "recipient-passive": 0.875,
+      "recv-active": 0.1875
+     }
+    },
+    "ja_subject_template_out": {
+     "mean": 1.0,
+     "by_group": {
+      "give-canonical": 1.0,
+      "give-object-first": 1.0,
+      "give-recipient-first": 1.0,
+      "give-topic": 1.0,
+      "recv-canonical": 1.0,
+      "recv-object-first": 1.0,
+      "recv-topic": 1.0
+     }
+    },
+    "ja_first_is_source_template_out": {
+     "mean": 0.6719,
+     "by_group": {
+      "give-canonical": 1.0,
+      "give-object-first": 0.0,
+      "give-passive": 1.0,
+      "give-recipient-first": 0.375,
+      "give-topic": 1.0,
+      "recv-canonical": 1.0,
+      "recv-object-first": 0.0,
+      "recv-topic": 1.0
+     }
+    },
+    "en_first_is_source_template_out": {
+     "mean": 0.4,
+     "by_group": {
+      "give-active": 0.0,
+      "give-cleft": 0.0,
+      "give-passive": 1.0,
+      "recipient-passive": 1.0,
+      "recv-active": 0.0
+     }
+    },
+    "en_to_ja_first_is_source": 0.5,
+    "ja_to_en_first_is_source": 0.4
+   },
+   "surface_combined": {
+    "ja_source_template_out": {
+     "mean": 0.875,
+     "by_group": {
+      "give-canonical": 1.0,
+      "give-object-first": 1.0,
+      "give-passive": 0.0,
+      "give-recipient-first": 1.0,
+      "give-topic": 1.0,
+      "recv-canonical": 1.0,
+      "recv-object-first": 1.0,
+      "recv-topic": 1.0
+     }
+    },
+    "ja_source_verb_out": {
+     "mean": 1.0,
+     "by_group": {
+      "hand": 1.0,
+      "lend": 1.0,
+      "sell": 1.0,
+      "teach": 1.0
+     }
+    },
+    "en_source_template_out": {
+     "mean": 0.625,
+     "by_group": {
+      "give-active": 0.25,
+      "give-cleft": 1.0,
+      "give-passive": 1.0,
+      "recipient-passive": 0.875,
+      "recv-active": 0.0
+     }
+    },
+    "ja_subject_template_out": {
+     "mean": 1.0,
+     "by_group": {
+      "give-canonical": 1.0,
+      "give-object-first": 1.0,
+      "give-recipient-first": 1.0,
+      "give-topic": 1.0,
+      "recv-canonical": 1.0,
+      "recv-object-first": 1.0,
+      "recv-topic": 1.0
+     }
+    },
+    "ja_first_is_source_template_out": {
+     "mean": 0.6719,
+     "by_group": {
+      "give-canonical": 1.0,
+      "give-object-first": 0.0,
+      "give-passive": 1.0,
+      "give-recipient-first": 0.375,
+      "give-topic": 1.0,
+      "recv-canonical": 1.0,
+      "recv-object-first": 0.0,
+      "recv-topic": 1.0
+     }
+    },
+    "en_first_is_source_template_out": {
+     "mean": 0.4,
+     "by_group": {
+      "give-active": 0.0,
+      "give-cleft": 0.0,
+      "give-passive": 1.0,
+      "recipient-passive": 1.0,
+      "recv-active": 0.0
+     }
+    },
+    "en_to_ja_first_is_source": 0.5,
+    "ja_to_en_first_is_source": 0.4
+   }
+  },
+  "models": {
+   "qwen3-0.6b": {
+    "n_layers": 28,
+    "ja_source_template_out": {
+     "best_layer_insample": 17,
+     "best_insample_acc": 0.8711,
+     "nested_acc": 0.8516,
+     "nested_by_group": {
+      "give-canonical": 0.9844,
+      "give-object-first": 0.6875,
+      "give-passive": 0.6719,
+      "give-recipient-first": 0.9219,
+      "give-topic": 0.9688,
+      "recv-canonical": 0.8906,
+      "recv-object-first": 0.6875,
+      "recv-topic": 1.0
+     },
+     "nested_selected_layers": {
+      "give-canonical": 11,
+      "give-object-first": 18,
+      "give-passive": 6,
+      "give-recipient-first": 16,
+      "give-topic": 17,
+      "recv-canonical": 9,
+      "recv-object-first": 17,
+      "recv-topic": 14
+     },
+     "all_layer_median": 0.8311,
+     "all_layer_q25": 0.8071,
+     "all_layer_q75": 0.8462,
+     "all_layer_min": 0.3262,
+     "all_layer_max": 0.8711,
+     "insample_minus_nested": 0.0195
+    },
+    "ja_source_verb_out": {
+     "best_layer_insample": 14,
+     "best_insample_acc": 0.9707,
+     "nested_acc": 0.9668,
+     "nested_by_group": {
+      "hand": 0.9375,
+      "lend": 0.9531,
+      "sell": 0.9844,
+      "teach": 0.9922
+     },
+     "nested_selected_layers": {
+      "hand": 11,
+      "lend": 17,
+      "sell": 15,
+      "teach": 16
+     },
+     "all_layer_median": 0.874,
+     "all_layer_q25": 0.8057,
+     "all_layer_q75": 0.937,
+     "all_layer_min": 0.5137,
+     "all_layer_max": 0.9707,
+     "insample_minus_nested": 0.0039
+    },
+    "en_source_template_out": {
+     "best_layer_insample": 27,
+     "best_insample_acc": 0.75,
+     "nested_acc": 0.7313,
+     "nested_by_group": {
+      "give-active": 0.2969,
+      "give-cleft": 0.8906,
+      "give-passive": 1.0,
+      "recipient-passive": 0.75,
+      "recv-active": 0.7188
+     },
+     "nested_selected_layers": {
+      "give-active": 16,
+      "give-cleft": 27,
+      "give-passive": 21,
+      "recipient-passive": 21,
+      "recv-active": 21
+     },
+     "all_layer_median": 0.6344,
+     "all_layer_q25": 0.5531,
+     "all_layer_q75": 0.6703,
+     "all_layer_min": 0.4156,
+     "all_layer_max": 0.75,
+     "insample_minus_nested": 0.0187
+    },
+    "ja_subject_template_out": {
+     "best_layer_insample": 11,
+     "best_insample_acc": 0.9933,
+     "nested_acc": 0.9174,
+     "nested_by_group": {
+      "give-canonical": 1.0,
+      "give-object-first": 1.0,
+      "give-recipient-first": 0.4219,
+      "give-topic": 1.0,
+      "recv-canonical": 1.0,
+      "recv-object-first": 1.0,
+      "recv-topic": 1.0
+     },
+     "nested_selected_layers": {
+      "give-canonical": 10,
+      "give-object-first": 17,
+      "give-recipient-first": 5,
+      "give-topic": 10,
+      "recv-canonical": 11,
+      "recv-object-first": 11,
+      "recv-topic": 11
+     },
+     "all_layer_median": 0.9342,
+     "all_layer_q25": 0.9146,
+     "all_layer_q75": 0.9693,
+     "all_layer_min": 0.808,
+     "all_layer_max": 0.9933,
+     "insample_minus_nested": 0.0759
+    },
+    "ja_first_is_source_template_out": {
+     "best_layer_insample": 23,
+     "best_insample_acc": 0.6309,
+     "nested_acc": 0.5137,
+     "nested_by_group": {
+      "give-canonical": 0.1719,
+      "give-object-first": 0.0,
+      "give-passive": 0.9688,
+      "give-recipient-first": 0.0,
+      "give-topic": 1.0,
+      "recv-canonical": 0.9688,
+      "recv-object-first": 0.0,
+      "recv-topic": 1.0
+     },
+     "nested_selected_layers": {
+      "give-canonical": 15,
+      "give-object-first": 0,
+      "give-passive": 23,
+      "give-recipient-first": 5,
+      "give-topic": 15,
+      "recv-canonical": 27,
+      "recv-object-first": 5,
+      "recv-topic": 23
+     },
+     "all_layer_median": 0.5244,
+     "all_layer_q25": 0.4624,
+     "all_layer_q75": 0.5991,
+     "all_layer_min": 0.1465,
+     "all_layer_max": 0.6309,
+     "insample_minus_nested": 0.1172
+    },
+    "en_first_is_source_template_out": {
+     "best_layer_insample": 15,
+     "best_insample_acc": 0.7094,
+     "nested_acc": 0.4781,
+     "nested_by_group": {
+      "give-active": 0.0,
+      "give-cleft": 0.7969,
+      "give-passive": 0.1094,
+      "recipient-passive": 1.0,
+      "recv-active": 0.4844
+     },
+     "nested_selected_layers": {
+      "give-active": 0,
+      "give-cleft": 16,
+      "give-passive": 0,
+      "recipient-passive": 9,
+      "recv-active": 9
+     },
+     "all_layer_median": 0.5844,
+     "all_layer_q25": 0.4891,
+     "all_layer_q75": 0.6594,
+     "all_layer_min": 0.2219,
+     "all_layer_max": 0.7094,
+     "insample_minus_nested": 0.2312
+    },
+    "en_to_ja_first_is_source": {
+     "best_layer_insample": 18,
+     "best_insample_acc": 0.5879,
+     "source_selected_layer": 15,
+     "source_selected_acc": 0.5645,
+     "all_layer_median": 0.5225,
+     "all_layer_q25": 0.4878,
+     "all_layer_q75": 0.5532,
+     "insample_minus_source_selected": 0.0234
+    },
+    "ja_to_en_first_is_source": {
+     "best_layer_insample": 23,
+     "best_insample_acc": 0.6031,
+     "source_selected_layer": 23,
+     "source_selected_acc": 0.6031,
+     "all_layer_median": 0.5078,
+     "all_layer_q25": 0.4,
+     "all_layer_q75": 0.5945,
+     "insample_minus_source_selected": 0.0
+    },
+    "model": "Qwen/Qwen3-0.6B@c1899de289a04d12100db370d81485cdf75e47ca",
+    "format": "chat"
+   },
+   "qwen3-1.7b": {
+    "n_layers": 28,
+    "ja_source_template_out": {
+     "best_layer_insample": 7,
+     "best_insample_acc": 0.9297,
+     "nested_acc": 0.9023,
+     "nested_by_group": {
+      "give-canonical": 1.0,
+      "give-object-first": 0.8125,
+      "give-passive": 0.8281,
+      "give-recipient-first": 0.9375,
+      "give-topic": 0.9375,
+      "recv-canonical": 1.0,
+      "recv-object-first": 0.7969,
+      "recv-topic": 0.9062
+     },
+     "nested_selected_layers": {
+      "give-canonical": 7,
+      "give-object-first": 7,
+      "give-passive": 7,
+      "give-recipient-first": 6,
+      "give-topic": 9,
+      "recv-canonical": 7,
+      "recv-object-first": 6,
+      "recv-topic": 9
+     },
+     "all_layer_median": 0.8164,
+     "all_layer_q25": 0.7896,
+     "all_layer_q75": 0.8823,
+     "all_layer_min": 0.3008,
+     "all_layer_max": 0.9297,
+     "insample_minus_nested": 0.0273
+    },
+    "ja_source_verb_out": {
+     "best_layer_insample": 21,
+     "best_insample_acc": 0.9707,
+     "nested_acc": 0.9434,
+     "nested_by_group": {
+      "hand": 0.9609,
+      "lend": 0.9844,
+      "sell": 0.9297,
+      "teach": 0.8984
+     },
+     "nested_selected_layers": {
+      "hand": 18,
+      "lend": 21,
+      "sell": 12,
+      "teach": 15
+     },
+     "all_layer_median": 0.915,
+     "all_layer_q25": 0.8833,
+     "all_layer_q75": 0.9351,
+     "all_layer_min": 0.5176,
+     "all_layer_max": 0.9707,
+     "insample_minus_nested": 0.0274
+    },
+    "en_source_template_out": {
+     "best_layer_insample": 21,
+     "best_insample_acc": 0.8281,
+     "nested_acc": 0.8031,
+     "nested_by_group": {
+      "give-active": 0.4219,
+      "give-cleft": 0.8594,
+      "give-passive": 0.9375,
+      "recipient-passive": 0.9844,
+      "recv-active": 0.8125
+     },
+     "nested_selected_layers": {
+      "give-active": 13,
+      "give-cleft": 26,
+      "give-passive": 21,
+      "recipient-passive": 21,
+      "recv-active": 24
+     },
+     "all_layer_median": 0.7453,
+     "all_layer_q25": 0.6703,
+     "all_layer_q75": 0.7805,
+     "all_layer_min": 0.4281,
+     "all_layer_max": 0.8281,
+     "insample_minus_nested": 0.025
+    },
+    "ja_subject_template_out": {
+     "best_layer_insample": 7,
+     "best_insample_acc": 1.0,
+     "nested_acc": 0.9643,
+     "nested_by_group": {
+      "give-canonical": 1.0,
+      "give-object-first": 1.0,
+      "give-recipient-first": 0.75,
+      "give-topic": 1.0,
+      "recv-canonical": 1.0,
+      "recv-object-first": 1.0,
+      "recv-topic": 1.0
+     },
+     "nested_selected_layers": {
+      "give-canonical": 7,
+      "give-object-first": 7,
+      "give-recipient-first": 2,
+      "give-topic": 6,
+      "recv-canonical": 7,
+      "recv-object-first": 6,
+      "recv-topic": 6
+     },
+     "all_layer_median": 0.9699,
+     "all_layer_q25": 0.9498,
+     "all_layer_q75": 0.9799,
+     "all_layer_min": 0.8036,
+     "all_layer_max": 1.0,
+     "insample_minus_nested": 0.0357
+    },
+    "ja_first_is_source_template_out": {
+     "best_layer_insample": 26,
+     "best_insample_acc": 0.6914,
+     "nested_acc": 0.4961,
+     "nested_by_group": {
+      "give-canonical": 0.0,
+      "give-object-first": 0.0,
+      "give-passive": 0.9844,
+      "give-recipient-first": 0.0,
+      "give-topic": 1.0,
+      "recv-canonical": 0.9844,
+      "recv-object-first": 0.0,
+      "recv-topic": 1.0
+     },
+     "nested_selected_layers": {
+      "give-canonical": 8,
+      "give-object-first": 1,
+      "give-passive": 26,
+      "give-recipient-first": 4,
+      "give-topic": 26,
+      "recv-canonical": 25,
+      "recv-object-first": 0,
+      "recv-topic": 27
+     },
+     "all_layer_median": 0.5156,
+     "all_layer_q25": 0.416,
+     "all_layer_q75": 0.6089,
+     "all_layer_min": 0.2695,
+     "all_layer_max": 0.6914,
+     "insample_minus_nested": 0.1953
+    },
+    "en_first_is_source_template_out": {
+     "best_layer_insample": 16,
+     "best_insample_acc": 0.7937,
+     "nested_acc": 0.75,
+     "nested_by_group": {
+      "give-active": 0.0,
+      "give-cleft": 1.0,
+      "give-passive": 1.0,
+      "recipient-passive": 1.0,
+      "recv-active": 0.75
+     },
+     "nested_selected_layers": {
+      "give-active": 0,
+      "give-cleft": 16,
+      "give-passive": 9,
+      "recipient-passive": 10,
+      "recv-active": 9
+     },
+     "all_layer_median": 0.6984,
+     "all_layer_q25": 0.6312,
+     "all_layer_q75": 0.7594,
+     "all_layer_min": 0.4,
+     "all_layer_max": 0.7937,
+     "insample_minus_nested": 0.0437
+    },
+    "en_to_ja_first_is_source": {
+     "best_layer_insample": 15,
+     "best_insample_acc": 0.5977,
+     "source_selected_layer": 16,
+     "source_selected_acc": 0.5859,
+     "all_layer_median": 0.5215,
+     "all_layer_q25": 0.5015,
+     "all_layer_q75": 0.5664,
+     "insample_minus_source_selected": 0.0117
+    },
+    "ja_to_en_first_is_source": {
+     "best_layer_insample": 16,
+     "best_insample_acc": 0.8594,
+     "source_selected_layer": 26,
+     "source_selected_acc": 0.4688,
+     "all_layer_median": 0.4453,
+     "all_layer_q25": 0.4,
+     "all_layer_q75": 0.557,
+     "insample_minus_source_selected": 0.3906
+    },
+    "model": "Qwen/Qwen3-1.7B@70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "format": "chat"
+   },
+   "qwen3-4b-base_plain": {
+    "n_layers": 36,
+    "ja_source_template_out": {
+     "best_layer_insample": 2,
+     "best_insample_acc": 0.9512,
+     "nested_acc": 0.9512,
+     "nested_by_group": {
+      "give-canonical": 1.0,
+      "give-object-first": 0.9062,
+      "give-passive": 0.8594,
+      "give-recipient-first": 0.9531,
+      "give-topic": 1.0,
+      "recv-canonical": 1.0,
+      "recv-object-first": 0.8906,
+      "recv-topic": 1.0
+     },
+     "nested_selected_layers": {
+      "give-canonical": 2,
+      "give-object-first": 2,
+      "give-passive": 2,
+      "give-recipient-first": 2,
+      "give-topic": 2,
+      "recv-canonical": 2,
+      "recv-object-first": 2,
+      "recv-topic": 2
+     },
+     "all_layer_median": 0.8418,
+     "all_layer_q25": 0.8145,
+     "all_layer_q75": 0.8716,
+     "all_layer_min": 0.3359,
+     "all_layer_max": 0.9512,
+     "insample_minus_nested": 0.0
+    },
+    "ja_source_verb_out": {
+     "best_layer_insample": 16,
+     "best_insample_acc": 0.9375,
+     "nested_acc": 0.9219,
+     "nested_by_group": {
+      "hand": 0.9141,
+      "lend": 0.9688,
+      "sell": 0.9062,
+      "teach": 0.8984
+     },
+     "nested_selected_layers": {
+      "hand": 23,
+      "lend": 16,
+      "sell": 23,
+      "teach": 24
+     },
+     "all_layer_median": 0.8496,
+     "all_layer_q25": 0.8193,
+     "all_layer_q75": 0.9019,
+     "all_layer_min": 0.5234,
+     "all_layer_max": 0.9375,
+     "insample_minus_nested": 0.0156
+    },
+    "en_source_template_out": {
+     "best_layer_insample": 24,
+     "best_insample_acc": 0.8531,
+     "nested_acc": 0.7625,
+     "nested_by_group": {
+      "give-active": 0.3281,
+      "give-cleft": 0.7969,
+      "give-passive": 0.8438,
+      "recipient-passive": 0.9688,
+      "recv-active": 0.875
+     },
+     "nested_selected_layers": {
+      "give-active": 15,
+      "give-cleft": 29,
+      "give-passive": 35,
+      "recipient-passive": 24,
+      "recv-active": 35
+     },
+     "all_layer_median": 0.7,
+     "all_layer_q25": 0.6492,
+     "all_layer_q75": 0.8031,
+     "all_layer_min": 0.4781,
+     "all_layer_max": 0.8531,
+     "insample_minus_nested": 0.0906
+    },
+    "ja_subject_template_out": {
+     "best_layer_insample": 8,
+     "best_insample_acc": 1.0,
+     "nested_acc": 0.9643,
+     "nested_by_group": {
+      "give-canonical": 1.0,
+      "give-object-first": 1.0,
+      "give-recipient-first": 0.75,
+      "give-topic": 1.0,
+      "recv-canonical": 1.0,
+      "recv-object-first": 1.0,
+      "recv-topic": 1.0
+     },
+     "nested_selected_layers": {
+      "give-canonical": 8,
+      "give-object-first": 9,
+      "give-recipient-first": 2,
+      "give-topic": 8,
+      "recv-canonical": 8,
+      "recv-object-first": 8,
+      "recv-topic": 8
+     },
+     "all_layer_median": 0.9632,
+     "all_layer_q25": 0.9224,
+     "all_layer_q75": 0.9838,
+     "all_layer_min": 0.7902,
+     "all_layer_max": 1.0,
+     "insample_minus_nested": 0.0357
+    },
+    "ja_first_is_source_template_out": {
+     "best_layer_insample": 18,
+     "best_insample_acc": 0.6758,
+     "nested_acc": 0.5781,
+     "nested_by_group": {
+      "give-canonical": 0.9844,
+      "give-object-first": 0.0,
+      "give-passive": 0.6406,
+      "give-recipient-first": 0.0,
+      "give-topic": 1.0,
+      "recv-canonical": 1.0,
+      "recv-object-first": 0.0,
+      "recv-topic": 1.0
+     },
+     "nested_selected_layers": {
+      "give-canonical": 28,
+      "give-object-first": 8,
+      "give-passive": 19,
+      "give-recipient-first": 3,
+      "give-topic": 26,
+      "recv-canonical": 30,
+      "recv-object-first": 0,
+      "recv-topic": 31
+     },
+     "all_layer_median": 0.6016,
+     "all_layer_q25": 0.4453,
+     "all_layer_q75": 0.6416,
+     "all_layer_min": 0.3535,
+     "all_layer_max": 0.6758,
+     "insample_minus_nested": 0.0977
+    },
+    "en_first_is_source_template_out": {
+     "best_layer_insample": 6,
+     "best_insample_acc": 0.8844,
+     "nested_acc": 0.6844,
+     "nested_by_group": {
+      "give-active": 0.0,
+      "give-cleft": 1.0,
+      "give-passive": 1.0,
+      "recipient-passive": 1.0,
+      "recv-active": 0.4219
+     },
+     "nested_selected_layers": {
+      "give-active": 0,
+      "give-cleft": 11,
+      "give-passive": 7,
+      "recipient-passive": 7,
+      "recv-active": 6
+     },
+     "all_layer_median": 0.5953,
+     "all_layer_q25": 0.5289,
+     "all_layer_q75": 0.6594,
+     "all_layer_min": 0.3844,
+     "all_layer_max": 0.8844,
+     "insample_minus_nested": 0.2
+    },
+    "en_to_ja_first_is_source": {
+     "best_layer_insample": 10,
+     "best_insample_acc": 0.5977,
+     "source_selected_layer": 6,
+     "source_selected_acc": 0.5078,
+     "all_layer_median": 0.5205,
+     "all_layer_q25": 0.5,
+     "all_layer_q75": 0.5532,
+     "insample_minus_source_selected": 0.0898
+    },
+    "ja_to_en_first_is_source": {
+     "best_layer_insample": 18,
+     "best_insample_acc": 0.7781,
+     "source_selected_layer": 18,
+     "source_selected_acc": 0.7781,
+     "all_layer_median": 0.4734,
+     "all_layer_q25": 0.4,
+     "all_layer_q75": 0.5906,
+     "insample_minus_source_selected": 0.0
+    },
+    "model": "Qwen/Qwen3-4B-Base@906bfd4b4dc7f14ee4320094d8b41684abff8539",
+    "format": "plain"
+   },
+   "qwen3-4b-base_chat": {
+    "n_layers": 36,
+    "ja_source_template_out": {
+     "best_layer_insample": 2,
+     "best_insample_acc": 0.9473,
+     "nested_acc": 0.9473,
+     "nested_by_group": {
+      "give-canonical": 1.0,
+      "give-object-first": 0.9062,
+      "give-passive": 0.8125,
+      "give-recipient-first": 0.9531,
+      "give-topic": 1.0,
+      "recv-canonical": 1.0,
+      "recv-object-first": 0.9062,
+      "recv-topic": 1.0
+     },
+     "nested_selected_layers": {
+      "give-canonical": 2,
+      "give-object-first": 2,
+      "give-passive": 2,
+      "give-recipient-first": 2,
+      "give-topic": 2,
+      "recv-canonical": 2,
+      "recv-object-first": 2,
+      "recv-topic": 2
+     },
+     "all_layer_median": 0.8438,
+     "all_layer_q25": 0.832,
+     "all_layer_q75": 0.8696,
+     "all_layer_min": 0.3398,
+     "all_layer_max": 0.9473,
+     "insample_minus_nested": 0.0
+    },
+    "ja_source_verb_out": {
+     "best_layer_insample": 23,
+     "best_insample_acc": 0.9453,
+     "nested_acc": 0.9355,
+     "nested_by_group": {
+      "hand": 0.9766,
+      "lend": 0.9609,
+      "sell": 0.9297,
+      "teach": 0.875
+     },
+     "nested_selected_layers": {
+      "hand": 23,
+      "lend": 24,
+      "sell": 24,
+      "teach": 24
+     },
+     "all_layer_median": 0.8594,
+     "all_layer_q25": 0.8276,
+     "all_layer_q75": 0.8926,
+     "all_layer_min": 0.5254,
+     "all_layer_max": 0.9453,
+     "insample_minus_nested": 0.0098
+    },
+    "en_source_template_out": {
+     "best_layer_insample": 35,
+     "best_insample_acc": 0.8375,
+     "nested_acc": 0.7219,
+     "nested_by_group": {
+      "give-active": 0.5625,
+      "give-cleft": 0.6406,
+      "give-passive": 0.9375,
+      "recipient-passive": 1.0,
+      "recv-active": 0.4688
+     },
+     "nested_selected_layers": {
+      "give-active": 24,
+      "give-cleft": 29,
+      "give-passive": 34,
+      "recipient-passive": 34,
+      "recv-active": 14
+     },
+     "all_layer_median": 0.7031,
+     "all_layer_q25": 0.6461,
+     "all_layer_q75": 0.7672,
+     "all_layer_min": 0.5031,
+     "all_layer_max": 0.8375,
+     "insample_minus_nested": 0.1156
+    },
+    "ja_subject_template_out": {
+     "best_layer_insample": 8,
+     "best_insample_acc": 1.0,
+     "nested_acc": 0.9643,
+     "nested_by_group": {
+      "give-canonical": 1.0,
+      "give-object-first": 1.0,
+      "give-recipient-first": 0.75,
+      "give-topic": 1.0,
+      "recv-canonical": 1.0,
+      "recv-object-first": 1.0,
+      "recv-topic": 1.0
+     },
+     "nested_selected_layers": {
+      "give-canonical": 8,
+      "give-object-first": 9,
+      "give-recipient-first": 2,
+      "give-topic": 8,
+      "recv-canonical": 8,
+      "recv-object-first": 8,
+      "recv-topic": 11
+     },
+     "all_layer_median": 0.9509,
+     "all_layer_q25": 0.9085,
+     "all_layer_q75": 0.9749,
+     "all_layer_min": 0.8013,
+     "all_layer_max": 1.0,
+     "insample_minus_nested": 0.0357
+    },
+    "ja_first_is_source_template_out": {
+     "best_layer_insample": 18,
+     "best_insample_acc": 0.6816,
+     "nested_acc": 0.4824,
+     "nested_by_group": {
+      "give-canonical": 0.8594,
+      "give-object-first": 0.0,
+      "give-passive": 0.0312,
+      "give-recipient-first": 0.0,
+      "give-topic": 1.0,
+      "recv-canonical": 0.9688,
+      "recv-object-first": 0.0,
+      "recv-topic": 1.0
+     },
+     "nested_selected_layers": {
+      "give-canonical": 30,
+      "give-object-first": 9,
+      "give-passive": 20,
+      "give-recipient-first": 3,
+      "give-topic": 31,
+      "recv-canonical": 31,
+      "recv-object-first": 0,
+      "recv-topic": 28
+     },
+     "all_layer_median": 0.6201,
+     "all_layer_q25": 0.4146,
+     "all_layer_q75": 0.6577,
+     "all_layer_min": 0.334,
+     "all_layer_max": 0.6816,
+     "insample_minus_nested": 0.1992
+    },
+    "en_first_is_source_template_out": {
+     "best_layer_insample": 6,
+     "best_insample_acc": 0.8906,
+     "nested_acc": 0.6906,
+     "nested_by_group": {
+      "give-active": 0.0,
+      "give-cleft": 1.0,
+      "give-passive": 1.0,
+      "recipient-passive": 1.0,
+      "recv-active": 0.4531
+     },
+     "nested_selected_layers": {
+      "give-active": 0,
+      "give-cleft": 11,
+      "give-passive": 8,
+      "recipient-passive": 8,
+      "recv-active": 6
+     },
+     "all_layer_median": 0.5484,
+     "all_layer_q25": 0.4516,
+     "all_layer_q75": 0.643,
+     "all_layer_min": 0.3812,
+     "all_layer_max": 0.8906,
+     "insample_minus_nested": 0.2
+    },
+    "en_to_ja_first_is_source": {
+     "best_layer_insample": 8,
+     "best_insample_acc": 0.6582,
+     "source_selected_layer": 6,
+     "source_selected_acc": 0.5078,
+     "all_layer_median": 0.5176,
+     "all_layer_q25": 0.5,
+     "all_layer_q75": 0.5718,
+     "insample_minus_source_selected": 0.1504
+    },
+    "ja_to_en_first_is_source": {
+     "best_layer_insample": 17,
+     "best_insample_acc": 0.8375,
+     "source_selected_layer": 18,
+     "source_selected_acc": 0.8156,
+     "all_layer_median": 0.5094,
+     "all_layer_q25": 0.4023,
+     "all_layer_q75": 0.6117,
+     "insample_minus_source_selected": 0.0219
+    },
+    "model": "Qwen/Qwen3-4B-Base@906bfd4b4dc7f14ee4320094d8b41684abff8539",
+    "format": "chat"
+   },
+   "qwen3-4b": {
+    "n_layers": 36,
+    "ja_source_template_out": {
+     "best_layer_insample": 2,
+     "best_insample_acc": 0.9336,
+     "nested_acc": 0.9121,
+     "nested_by_group": {
+      "give-canonical": 0.9688,
+      "give-object-first": 0.9688,
+      "give-passive": 0.7031,
+      "give-recipient-first": 0.875,
+      "give-topic": 0.8281,
+      "recv-canonical": 0.9844,
+      "recv-object-first": 0.9688,
+      "recv-topic": 1.0
+     },
+     "nested_selected_layers": {
+      "give-canonical": 2,
+      "give-object-first": 2,
+      "give-passive": 2,
+      "give-recipient-first": 2,
+      "give-topic": 13,
+      "recv-canonical": 2,
+      "recv-object-first": 2,
+      "recv-topic": 2
+     },
+     "all_layer_median": 0.7998,
+     "all_layer_q25": 0.7451,
+     "all_layer_q75": 0.8384,
+     "all_layer_min": 0.3125,
+     "all_layer_max": 0.9336,
+     "insample_minus_nested": 0.0215
+    },
+    "ja_source_verb_out": {
+     "best_layer_insample": 16,
+     "best_insample_acc": 0.918,
+     "nested_acc": 0.8809,
+     "nested_by_group": {
+      "hand": 0.8516,
+      "lend": 0.8984,
+      "sell": 0.8359,
+      "teach": 0.9375
+     },
+     "nested_selected_layers": {
+      "hand": 22,
+      "lend": 16,
+      "sell": 11,
+      "teach": 16
+     },
+     "all_layer_median": 0.8594,
+     "all_layer_q25": 0.8062,
+     "all_layer_q75": 0.8877,
+     "all_layer_min": 0.543,
+     "all_layer_max": 0.918,
+     "insample_minus_nested": 0.0371
+    },
+    "en_source_template_out": {
+     "best_layer_insample": 14,
+     "best_insample_acc": 0.7312,
+     "nested_acc": 0.6781,
+     "nested_by_group": {
+      "give-active": 0.4375,
+      "give-cleft": 0.7344,
+      "give-passive": 0.7188,
+      "recipient-passive": 0.9688,
+      "recv-active": 0.5312
+     },
+     "nested_selected_layers": {
+      "give-active": 12,
+      "give-cleft": 12,
+      "give-passive": 35,
+      "recipient-passive": 14,
+      "recv-active": 14
+     },
+     "all_layer_median": 0.6609,
+     "all_layer_q25": 0.6305,
+     "all_layer_q75": 0.682,
+     "all_layer_min": 0.425,
+     "all_layer_max": 0.7312,
+     "insample_minus_nested": 0.0531
+    },
+    "ja_subject_template_out": {
+     "best_layer_insample": 8,
+     "best_insample_acc": 1.0,
+     "nested_acc": 0.971,
+     "nested_by_group": {
+      "give-canonical": 1.0,
+      "give-object-first": 1.0,
+      "give-recipient-first": 0.7969,
+      "give-topic": 1.0,
+      "recv-canonical": 1.0,
+      "recv-object-first": 1.0,
+      "recv-topic": 1.0
+     },
+     "nested_selected_layers": {
+      "give-canonical": 8,
+      "give-object-first": 9,
+      "give-recipient-first": 2,
+      "give-topic": 8,
+      "recv-canonical": 8,
+      "recv-object-first": 9,
+      "recv-topic": 8
+     },
+     "all_layer_median": 0.9431,
+     "all_layer_q25": 0.9096,
+     "all_layer_q75": 0.9721,
+     "all_layer_min": 0.8036,
+     "all_layer_max": 1.0,
+     "insample_minus_nested": 0.029
+    },
+    "ja_first_is_source_template_out": {
+     "best_layer_insample": 31,
+     "best_insample_acc": 0.6738,
+     "nested_acc": 0.5605,
+     "nested_by_group": {
+      "give-canonical": 1.0,
+      "give-object-first": 0.0,
+      "give-passive": 0.4844,
+      "give-recipient-first": 0.0,
+      "give-topic": 1.0,
+      "recv-canonical": 1.0,
+      "recv-object-first": 0.0,
+      "recv-topic": 1.0
+     },
+     "nested_selected_layers": {
+      "give-canonical": 27,
+      "give-object-first": 9,
+      "give-passive": 28,
+      "give-recipient-first": 3,
+      "give-topic": 31,
+      "recv-canonical": 27,
+      "recv-object-first": 3,
+      "recv-topic": 31
+     },
+     "all_layer_median": 0.5732,
+     "all_layer_q25": 0.4512,
+     "all_layer_q75": 0.6196,
+     "all_layer_min": 0.2871,
+     "all_layer_max": 0.6738,
+     "insample_minus_nested": 0.1133
+    },
+    "en_first_is_source_template_out": {
+     "best_layer_insample": 8,
+     "best_insample_acc": 0.9219,
+     "nested_acc": 0.6437,
+     "nested_by_group": {
+      "give-active": 0.0,
+      "give-cleft": 0.8281,
+      "give-passive": 1.0,
+      "recipient-passive": 1.0,
+      "recv-active": 0.3906
+     },
+     "nested_selected_layers": {
+      "give-active": 0,
+      "give-cleft": 17,
+      "give-passive": 7,
+      "recipient-passive": 7,
+      "recv-active": 6
+     },
+     "all_layer_median": 0.5906,
+     "all_layer_q25": 0.4641,
+     "all_layer_q75": 0.7367,
+     "all_layer_min": 0.3656,
+     "all_layer_max": 0.9219,
+     "insample_minus_nested": 0.2781
+    },
+    "en_to_ja_first_is_source": {
+     "best_layer_insample": 17,
+     "best_insample_acc": 0.6953,
+     "source_selected_layer": 8,
+     "source_selected_acc": 0.5977,
+     "all_layer_median": 0.5488,
+     "all_layer_q25": 0.5,
+     "all_layer_q75": 0.6099,
+     "insample_minus_source_selected": 0.0977
+    },
+    "ja_to_en_first_is_source": {
+     "best_layer_insample": 20,
+     "best_insample_acc": 0.8812,
+     "source_selected_layer": 31,
+     "source_selected_acc": 0.4031,
+     "all_layer_median": 0.6,
+     "all_layer_q25": 0.4313,
+     "all_layer_q75": 0.7031,
+     "insample_minus_source_selected": 0.4781
+    },
+    "model": "Qwen/Qwen3-4B@1cfa9a7208912126459214e8b04321603b3df60c",
+    "format": "chat"
+   },
+   "qwen3-8b": {
+    "n_layers": 36,
+    "ja_source_template_out": {
+     "best_layer_insample": 2,
+     "best_insample_acc": 0.957,
+     "nested_acc": 0.957,
+     "nested_by_group": {
+      "give-canonical": 1.0,
+      "give-object-first": 0.9844,
+      "give-passive": 0.9219,
+      "give-recipient-first": 1.0,
+      "give-topic": 1.0,
+      "recv-canonical": 1.0,
+      "recv-object-first": 0.75,
+      "recv-topic": 1.0
+     },
+     "nested_selected_layers": {
+      "give-canonical": 2,
+      "give-object-first": 2,
+      "give-passive": 2,
+      "give-recipient-first": 2,
+      "give-topic": 8,
+      "recv-canonical": 2,
+      "recv-object-first": 2,
+      "recv-topic": 10
+     },
+     "all_layer_median": 0.8203,
+     "all_layer_q25": 0.7656,
+     "all_layer_q75": 0.9033,
+     "all_layer_min": 0.3047,
+     "all_layer_max": 0.957,
+     "insample_minus_nested": -0.0
+    },
+    "ja_source_verb_out": {
+     "best_layer_insample": 8,
+     "best_insample_acc": 0.9648,
+     "nested_acc": 0.9551,
+     "nested_by_group": {
+      "hand": 0.9062,
+      "lend": 0.9531,
+      "sell": 0.9688,
+      "teach": 0.9922
+     },
+     "nested_selected_layers": {
+      "hand": 8,
+      "lend": 21,
+      "sell": 8,
+      "teach": 8
+     },
+     "all_layer_median": 0.8955,
+     "all_layer_q25": 0.8667,
+     "all_layer_q75": 0.9204,
+     "all_layer_min": 0.5312,
+     "all_layer_max": 0.9648,
+     "insample_minus_nested": 0.0098
+    },
+    "en_source_template_out": {
+     "best_layer_insample": 8,
+     "best_insample_acc": 0.8094,
+     "nested_acc": 0.7563,
+     "nested_by_group": {
+      "give-active": 0.3594,
+      "give-cleft": 1.0,
+      "give-passive": 0.9219,
+      "recipient-passive": 1.0,
+      "recv-active": 0.5
+     },
+     "nested_selected_layers": {
+      "give-active": 14,
+      "give-cleft": 7,
+      "give-passive": 31,
+      "recipient-passive": 30,
+      "recv-active": 32
+     },
+     "all_layer_median": 0.725,
+     "all_layer_q25": 0.6891,
+     "all_layer_q75": 0.7562,
+     "all_layer_min": 0.4281,
+     "all_layer_max": 0.8094,
+     "insample_minus_nested": 0.0531
+    },
+    "ja_subject_template_out": {
+     "best_layer_insample": 8,
+     "best_insample_acc": 1.0,
+     "nested_acc": 0.9531,
+     "nested_by_group": {
+      "give-canonical": 1.0,
+      "give-object-first": 1.0,
+      "give-recipient-first": 0.6719,
+      "give-topic": 1.0,
+      "recv-canonical": 1.0,
+      "recv-object-first": 1.0,
+      "recv-topic": 1.0
+     },
+     "nested_selected_layers": {
+      "give-canonical": 8,
+      "give-object-first": 8,
+      "give-recipient-first": 3,
+      "give-topic": 8,
+      "recv-canonical": 8,
+      "recv-object-first": 8,
+      "recv-topic": 8
+     },
+     "all_layer_median": 0.9732,
+     "all_layer_q25": 0.9224,
+     "all_layer_q75": 0.9944,
+     "all_layer_min": 0.7701,
+     "all_layer_max": 1.0,
+     "insample_minus_nested": 0.0469
+    },
+    "ja_first_is_source_template_out": {
+     "best_layer_insample": 29,
+     "best_insample_acc": 0.6758,
+     "nested_acc": 0.6543,
+     "nested_by_group": {
+      "give-canonical": 1.0,
+      "give-object-first": 0.0,
+      "give-passive": 0.8281,
+      "give-recipient-first": 0.4219,
+      "give-topic": 1.0,
+      "recv-canonical": 1.0,
+      "recv-object-first": 0.0,
+      "recv-topic": 0.9844
+     },
+     "nested_selected_layers": {
+      "give-canonical": 26,
+      "give-object-first": 3,
+      "give-passive": 35,
+      "give-recipient-first": 28,
+      "give-topic": 28,
+      "recv-canonical": 28,
+      "recv-object-first": 2,
+      "recv-topic": 29
+     },
+     "all_layer_median": 0.5176,
+     "all_layer_q25": 0.4414,
+     "all_layer_q75": 0.6445,
+     "all_layer_min": 0.3535,
+     "all_layer_max": 0.6758,
+     "insample_minus_nested": 0.0215
+    },
+    "en_first_is_source_template_out": {
+     "best_layer_insample": 7,
+     "best_insample_acc": 0.9563,
+     "nested_acc": 0.7188,
+     "nested_by_group": {
+      "give-active": 0.0,
+      "give-cleft": 1.0,
+      "give-passive": 1.0,
+      "recipient-passive": 1.0,
+      "recv-active": 0.5938
+     },
+     "nested_selected_layers": {
+      "give-active": 0,
+      "give-cleft": 14,
+      "give-passive": 8,
+      "recipient-passive": 8,
+      "recv-active": 6
+     },
+     "all_layer_median": 0.7125,
+     "all_layer_q25": 0.6273,
+     "all_layer_q75": 0.7695,
+     "all_layer_min": 0.4,
+     "all_layer_max": 0.9563,
+     "insample_minus_nested": 0.2375
+    },
+    "en_to_ja_first_is_source": {
+     "best_layer_insample": 22,
+     "best_insample_acc": 0.6875,
+     "source_selected_layer": 7,
+     "source_selected_acc": 0.5469,
+     "all_layer_median": 0.5508,
+     "all_layer_q25": 0.5342,
+     "all_layer_q75": 0.5923,
+     "insample_minus_source_selected": 0.1406
+    },
+    "ja_to_en_first_is_source": {
+     "best_layer_insample": 9,
+     "best_insample_acc": 0.9031,
+     "source_selected_layer": 29,
+     "source_selected_acc": 0.4,
+     "all_layer_median": 0.6344,
+     "all_layer_q25": 0.4781,
+     "all_layer_q75": 0.7164,
+     "insample_minus_source_selected": 0.5031
+    },
+    "model": "Qwen/Qwen3-8B@b968826d9c46dd6066d109eabc6255188de91218",
+    "format": "chat"
+   }
+  }
+ },
+ "forms": {
+  "counts": {
+   "total": 346,
+   "ja": 173,
+   "en": 173
+  },
+  "surface_baselines": {
+   "ja": {
+    "surface_markers": {
+     "mean": 0.3333,
+     "by_template": {
+      "borrow-0-active": 0.0,
+      "borrow-1-active": 1.0,
+      "borrow-2-active": 0.0,
+      "lend-0-active": 0.0,
+      "lend-1-active": 0.0,
+      "lend-2-active": 1.0
+     }
+    },
+    "surface_char_ngrams_1_3": {
+     "mean": 0.4223,
+     "by_template": {
+      "borrow-0-active": 0.0,
+      "borrow-1-active": 1.0,
+      "borrow-2-active": 0.303,
+      "lend-0-active": 0.0,
+      "lend-1-active": 1.0,
+      "lend-2-active": 0.2308
+     }
+    }
+   },
+   "en": {
+    "surface_markers": {
+     "mean": 0.6667,
+     "by_template": {
+      "borrow-0-active": 0.0,
+      "borrow-1-passive": 1.0,
+      "borrow-2-passive": 1.0,
+      "lend-0-active": 0.0,
+      "lend-1-passive": 1.0,
+      "lend-2-passive": 1.0
+     }
+    },
+    "surface_char_ngrams_1_3": {
+     "mean": 0.6667,
+     "by_template": {
+      "borrow-0-active": 0.0,
+      "borrow-1-passive": 1.0,
+      "borrow-2-passive": 1.0,
+      "lend-0-active": 0.0,
+      "lend-1-passive": 1.0,
+      "lend-2-passive": 1.0
+     }
+    }
+   }
+  },
+  "models": {
+   "qwen3-0.6b": {
+    "ja": {
+     "best_layer_insample": 10,
+     "best_insample_acc": 0.2874,
+     "nested_acc": 0.2167,
+     "nested_by_group": {
+      "borrow-0-active": 0.0,
+      "borrow-1-active": 0.5,
+      "borrow-2-active": 0.1515,
+      "lend-0-active": 0.0,
+      "lend-1-active": 0.5333,
+      "lend-2-active": 0.1154
+     },
+     "nested_selected_layers": {
+      "borrow-0-active": 0,
+      "borrow-1-active": 10,
+      "borrow-2-active": 15,
+      "lend-0-active": 0,
+      "lend-1-active": 25,
+      "lend-2-active": 10
+     },
+     "all_layer_median": 0.2262,
+     "all_layer_q25": 0.1839,
+     "all_layer_q75": 0.2596,
+     "all_layer_min": 0.0,
+     "all_layer_max": 0.2874,
+     "insample_minus_nested": 0.0707
+    },
+    "en": {
+     "best_layer_insample": 6,
+     "best_insample_acc": 0.6667,
+     "nested_acc": 0.6095,
+     "nested_by_group": {
+      "borrow-0-active": 0.0,
+      "borrow-1-passive": 1.0,
+      "borrow-2-passive": 0.697,
+      "lend-0-active": 0.0,
+      "lend-1-passive": 1.0,
+      "lend-2-passive": 0.96
+     },
+     "nested_selected_layers": {
+      "borrow-0-active": 11,
+      "borrow-1-passive": 0,
+      "borrow-2-passive": 13,
+      "lend-0-active": 4,
+      "lend-1-passive": 1,
+      "lend-2-passive": 2
+     },
+     "all_layer_median": 0.5077,
+     "all_layer_q25": 0.4546,
+     "all_layer_q75": 0.602,
+     "all_layer_min": 0.3333,
+     "all_layer_max": 0.6667,
+     "insample_minus_nested": 0.0572
+    }
+   },
+   "qwen3-1.7b": {
+    "ja": {
+     "best_layer_insample": 1,
+     "best_insample_acc": 0.3535,
+     "nested_acc": 0.2582,
+     "nested_by_group": {
+      "borrow-0-active": 0.0,
+      "borrow-1-active": 0.4615,
+      "borrow-2-active": 0.1212,
+      "lend-0-active": 0.0,
+      "lend-1-active": 0.9667,
+      "lend-2-active": 0.0
+     },
+     "nested_selected_layers": {
+      "borrow-0-active": 0,
+      "borrow-1-active": 12,
+      "borrow-2-active": 21,
+      "lend-0-active": 0,
+      "lend-1-active": 2,
+      "lend-2-active": 1
+     },
+     "all_layer_median": 0.2235,
+     "all_layer_q25": 0.1953,
+     "all_layer_q75": 0.2588,
+     "all_layer_min": 0.0,
+     "all_layer_max": 0.3535,
+     "insample_minus_nested": 0.0953
+    },
+    "en": {
+     "best_layer_insample": 1,
+     "best_insample_acc": 0.6667,
+     "nested_acc": 0.5725,
+     "nested_by_group": {
+      "borrow-0-active": 0.0,
+      "borrow-1-passive": 0.4348,
+      "borrow-2-passive": 1.0,
+      "lend-0-active": 0.0,
+      "lend-1-passive": 1.0,
+      "lend-2-passive": 1.0
+     },
+     "nested_selected_layers": {
+      "borrow-0-active": 0,
+      "borrow-1-passive": 5,
+      "borrow-2-passive": 1,
+      "lend-0-active": 2,
+      "lend-1-passive": 0,
+      "lend-2-passive": 1
+     },
+     "all_layer_median": 0.4442,
+     "all_layer_q25": 0.3692,
+     "all_layer_q75": 0.478,
+     "all_layer_min": 0.3333,
+     "all_layer_max": 0.6667,
+     "insample_minus_nested": 0.0942
+    }
+   },
+   "qwen3-4b-base_plain": {
+    "ja": {
+     "best_layer_insample": 10,
+     "best_insample_acc": 0.3744,
+     "nested_acc": 0.2055,
+     "nested_by_group": {
+      "borrow-0-active": 0.0,
+      "borrow-1-active": 0.2308,
+      "borrow-2-active": 0.0,
+      "lend-0-active": 0.0,
+      "lend-1-active": 0.7333,
+      "lend-2-active": 0.2692
+     },
+     "nested_selected_layers": {
+      "borrow-0-active": 0,
+      "borrow-1-active": 12,
+      "borrow-2-active": 33,
+      "lend-0-active": 0,
+      "lend-1-active": 10,
+      "lend-2-active": 10
+     },
+     "all_layer_median": 0.1682,
+     "all_layer_q25": 0.1346,
+     "all_layer_q75": 0.2101,
+     "all_layer_min": 0.0256,
+     "all_layer_max": 0.3744,
+     "insample_minus_nested": 0.1688
+    },
+    "en": {
+     "best_layer_insample": 2,
+     "best_insample_acc": 0.6667,
+     "nested_acc": 0.5,
+     "nested_by_group": {
+      "borrow-0-active": 0.0,
+      "borrow-1-passive": 1.0,
+      "borrow-2-passive": 0.0,
+      "lend-0-active": 0.0,
+      "lend-1-passive": 1.0,
+      "lend-2-passive": 1.0
+     },
+     "nested_selected_layers": {
+      "borrow-0-active": 0,
+      "borrow-1-passive": 3,
+      "borrow-2-passive": 0,
+      "lend-0-active": 5,
+      "lend-1-passive": 0,
+      "lend-2-passive": 1
+     },
+     "all_layer_median": 0.1882,
+     "all_layer_q25": 0.1609,
+     "all_layer_q75": 0.3649,
+     "all_layer_min": 0.0825,
+     "all_layer_max": 0.6667,
+     "insample_minus_nested": 0.1667
+    }
+   },
+   "qwen3-4b-base_chat": {
+    "ja": {
+     "best_layer_insample": 12,
+     "best_insample_acc": 0.2925,
+     "nested_acc": 0.1431,
+     "nested_by_group": {
+      "borrow-0-active": 0.0,
+      "borrow-1-active": 0.0,
+      "borrow-2-active": 0.1818,
+      "lend-0-active": 0.0,
+      "lend-1-active": 0.6,
+      "lend-2-active": 0.0769
+     },
+     "nested_selected_layers": {
+      "borrow-0-active": 0,
+      "borrow-1-active": 0,
+      "borrow-2-active": 33,
+      "lend-0-active": 0,
+      "lend-1-active": 10,
+      "lend-2-active": 1
+     },
+     "all_layer_median": 0.1729,
+     "all_layer_q25": 0.118,
+     "all_layer_q75": 0.1955,
+     "all_layer_min": 0.0101,
+     "all_layer_max": 0.2925,
+     "insample_minus_nested": 0.1494
+    },
+    "en": {
+     "best_layer_insample": 1,
+     "best_insample_acc": 0.6667,
+     "nested_acc": 0.505,
+     "nested_by_group": {
+      "borrow-0-active": 0.0,
+      "borrow-1-passive": 1.0,
+      "borrow-2-passive": 0.0303,
+      "lend-0-active": 0.0,
+      "lend-1-passive": 1.0,
+      "lend-2-passive": 1.0
+     },
+     "nested_selected_layers": {
+      "borrow-0-active": 0,
+      "borrow-1-passive": 1,
+      "borrow-2-passive": 0,
+      "lend-0-active": 4,
+      "lend-1-passive": 0,
+      "lend-2-passive": 1
+     },
+     "all_layer_median": 0.1826,
+     "all_layer_q25": 0.1159,
+     "all_layer_q75": 0.3382,
+     "all_layer_min": 0.0458,
+     "all_layer_max": 0.6667,
+     "insample_minus_nested": 0.1616
+    }
+   },
+   "qwen3-4b": {
+    "ja": {
+     "best_layer_insample": 10,
+     "best_insample_acc": 0.312,
+     "nested_acc": 0.2001,
+     "nested_by_group": {
+      "borrow-0-active": 0.0,
+      "borrow-1-active": 0.1538,
+      "borrow-2-active": 0.1212,
+      "lend-0-active": 0.0,
+      "lend-1-active": 0.7333,
+      "lend-2-active": 0.1923
+     },
+     "nested_selected_layers": {
+      "borrow-0-active": 0,
+      "borrow-1-active": 22,
+      "borrow-2-active": 16,
+      "lend-0-active": 0,
+      "lend-1-active": 10,
+      "lend-2-active": 1
+     },
+     "all_layer_median": 0.2088,
+     "all_layer_q25": 0.1669,
+     "all_layer_q75": 0.2285,
+     "all_layer_min": 0.0321,
+     "all_layer_max": 0.312,
+     "insample_minus_nested": 0.1119
+    },
+    "en": {
+     "best_layer_insample": 1,
+     "best_insample_acc": 0.6667,
+     "nested_acc": 0.5,
+     "nested_by_group": {
+      "borrow-0-active": 0.0,
+      "borrow-1-passive": 1.0,
+      "borrow-2-passive": 0.0,
+      "lend-0-active": 0.0,
+      "lend-1-passive": 1.0,
+      "lend-2-passive": 1.0
+     },
+     "nested_selected_layers": {
+      "borrow-0-active": 0,
+      "borrow-1-passive": 2,
+      "borrow-2-passive": 0,
+      "lend-0-active": 6,
+      "lend-1-passive": 0,
+      "lend-2-passive": 1
+     },
+     "all_layer_median": 0.4545,
+     "all_layer_q25": 0.4041,
+     "all_layer_q75": 0.5054,
+     "all_layer_min": 0.3333,
+     "all_layer_max": 0.6667,
+     "insample_minus_nested": 0.1667
+    }
+   },
+   "qwen3-8b": {
+    "ja": {
+     "best_layer_insample": 2,
+     "best_insample_acc": 0.2787,
+     "nested_acc": 0.199,
+     "nested_by_group": {
+      "borrow-0-active": 0.0,
+      "borrow-1-active": 0.5385,
+      "borrow-2-active": 0.2121,
+      "lend-0-active": 0.0,
+      "lend-1-active": 0.3667,
+      "lend-2-active": 0.0769
+     },
+     "nested_selected_layers": {
+      "borrow-0-active": 0,
+      "borrow-1-active": 1,
+      "borrow-2-active": 22,
+      "lend-0-active": 0,
+      "lend-1-active": 11,
+      "lend-2-active": 1
+     },
+     "all_layer_median": 0.1544,
+     "all_layer_q25": 0.1265,
+     "all_layer_q75": 0.1769,
+     "all_layer_min": 0.0064,
+     "all_layer_max": 0.2787,
+     "insample_minus_nested": 0.0796
+    },
+    "en": {
+     "best_layer_insample": 1,
+     "best_insample_acc": 0.6667,
+     "nested_acc": 0.6667,
+     "nested_by_group": {
+      "borrow-0-active": 0.0,
+      "borrow-1-passive": 1.0,
+      "borrow-2-passive": 1.0,
+      "lend-0-active": 0.0,
+      "lend-1-passive": 1.0,
+      "lend-2-passive": 1.0
+     },
+     "nested_selected_layers": {
+      "borrow-0-active": 0,
+      "borrow-1-passive": 0,
+      "borrow-2-passive": 1,
+      "lend-0-active": 18,
+      "lend-1-passive": 0,
+      "lend-2-passive": 2
+     },
+     "all_layer_median": 0.4412,
+     "all_layer_q25": 0.3725,
+     "all_layer_q75": 0.4938,
+     "all_layer_min": 0.3094,
+     "all_layer_max": 0.6667,
+     "insample_minus_nested": 0.0
+    }
+   }
+  }
+ }
+}
