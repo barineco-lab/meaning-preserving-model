@@ -1,6 +1,6 @@
 # 役割合成 v2
 
-日本語の格助詞「に」が動詞の向きや態に応じて受け手にも渡し手・動作主にもなる構造に対し、学習前同定証明書を満たす訓練分布による層帯別 LoRA 編集 ( 役割合成 v2 ) が、4 つのオープンウェイトモデル系列で一般常識評価 `JCommonsenseQA` 200 件の正答率をベースモデルと同水準に保ったまま再現し、かつ最終応答への因果読み出し経路を回復することを検証した記録です。用語の定義は [用語索引](../terminology.md) に、全体の整理は [成立事項と残余](../overview.md) にあります。
+役割合成 v2 は、動詞の向きや態に応じて受け手にも渡し手・動作主にもなる日本語の格助詞「に」に対し、学習前同定証明書を満たす訓練分布を用いて下位層へ LoRA を適用する手法です。用語の定義は [用語索引](../terminology.md) に、全体の整理は [成立事項と残余](../overview.md) にあります。
 
 ## 課題設計と自然日本語ベンチマーク
 
@@ -26,7 +26,7 @@
 | `Sarashina2.2-3B` ベースから v2 ( 3 シード ) | 0.7031 から 0.9323〜0.9427 | 確定 ( 全 3 シード単独同定 ) |
 | `Llama-3.1-Swallow-8B` ベースから v2 ( 2 シード ) | 0.5703 から 0.9740 ( 全 2 シード一致 ) | 確定 ( 全 2 シード単独同定 ) |
 
-同じモデル系列における一般常識評価 200 件および未指定保留群の正答率を示します。
+同じモデル系列における一般常識評価 200 件および未指定保留群の正答率:
 
 | モデル系列と条件 | 一般常識 200 件 | 未指定保留群 |
 |---|---|---|
@@ -89,12 +89,12 @@
 
 ## 関連ファイルと再現手順
 
-公開ベンチマーク、証明書および配布部品の記録カードは次のとおりです。
+ベンチマーク、証明書および配布部品の記録カードは次のとおりです。
 
 - 自然日本語ベンチマーク: [natural-ja-benchmark.jsonl](../../benchmarks/role-composition/natural-ja-benchmark.jsonl)
 - 訓練分布の同定証明書: [train-identifiability-certificate.json](../../benchmarks/role-composition/train-identifiability-certificate.json)
 - 評価分布の同定証明書: [eval-identifiability-certificate.json](../../benchmarks/role-composition/eval-identifiability-certificate.json)
-- 配布部品の公開記録カード: [ADAPTER_CARD.md](../../parts/qwen3-4b-role-v2/ADAPTER_CARD.md)
+- 配布部品の記録カード: [ADAPTER_CARD.md](../../parts/qwen3-4b-role-v2/ADAPTER_CARD.md)
 
 再現スクリプトと因果介入の要約 JSON は次のとおりです。
 

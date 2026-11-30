@@ -1,6 +1,6 @@
 # 用語索引
 
-本リポジトリの各実験ページで用いる入力形式、競合規則、評価指標および手法名の定義元です。観測商・残余・来歴・意味の密輸といった理論基盤の用語は [barineco-lab/epistemic-foundations](https://github.com/barineco-lab/epistemic-foundations) に定義があります。
+観測商・残余・来歴・意味の密輸といった基礎概念は、理論基盤の [用語ページ](https://barineco-lab.github.io/epistemic-foundations/terms/) およびリポジトリ [barineco-lab/epistemic-foundations](https://github.com/barineco-lab/epistemic-foundations) に定義があります。
 
 ## 入力形式とプロンプト
 
@@ -33,7 +33,7 @@
 
 ### 項目単位の残余記録と Adapter Card
 
-複数シードの評価出力を項目ごとに各候補規則と照合し、棄却された競合規則、残存した候補集合、トークン上限件数、および全シードの一致率分布をまとめた構造化記録です。この残余記録と配布重みのダイジェストから機械生成する公開記録カードが `ADAPTER_CARD.md` です。実装は [残余記録モジュール](../toolkit/identifiability/ledger.py) と [カード生成モジュール](../toolkit/identifiability/adapter_card.py) にあります。
+複数シードの評価出力を項目ごとに各候補規則と照合し、棄却された競合規則、残存した候補集合、トークン上限件数、および全シードの一致率分布をまとめた構造化記録です。この残余記録と配布重みのダイジェストから機械生成する記録カードが `ADAPTER_CARD.md` です。実装は [残余記録モジュール](../toolkit/identifiability/ledger.py) と [カード生成モジュール](../toolkit/identifiability/adapter_card.py) にあります。
 
 ## 機構解析と対照手法
 
