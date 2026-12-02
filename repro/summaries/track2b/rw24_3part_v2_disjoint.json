@@ -1,0 +1,248 @@
+{
+  "model": "Qwen/Qwen3-4B@1cfa9a7208912126459214e8b04321603b3df60c",
+  "adapters": [
+    "qwen3-4b-role-v2_1-s53/adapter",
+    "qwen3-4b-output-language-v2-s37/adapter",
+    "qwen3-4b-anchor-fact-v2-L16_17-s37/adapter"
+  ],
+  "device": "cuda",
+  "timing": {
+    "base_load_sec": 3.65,
+    "adapter_merge_sec": 0.98,
+    "single_req_mean_ms": 194.4,
+    "single_req_tok_per_sec": 16.3,
+    "batch24_sec": 1.01,
+    "batch24_tok_per_sec": 49.5,
+    "peak_rss_gib": 0.0
+  },
+  "realworld_ja": {
+    "n_items": 24,
+    "overall_acc": 0.8333,
+    "by_category": {
+      "abstention": {
+        "n": 2,
+        "acc": 1.0,
+        "unresolved": 0
+      },
+      "counterfactual": {
+        "n": 2,
+        "acc": 0.5,
+        "unresolved": 0
+      },
+      "ni_giver": {
+        "n": 6,
+        "acc": 1.0,
+        "unresolved": 0
+      },
+      "ni_passive": {
+        "n": 6,
+        "acc": 0.8333,
+        "unresolved": 1
+      },
+      "ni_recipient_ctrl": {
+        "n": 4,
+        "acc": 1.0,
+        "unresolved": 0
+      },
+      "policy_anchor": {
+        "n": 4,
+        "acc": 0.5,
+        "unresolved": 0
+      }
+    },
+    "details": [
+      {
+        "id": "rw-01",
+        "category": "ni_giver",
+        "gold": "黒田",
+        "parsed": "黒田",
+        "ok": true,
+        "response": "黒田"
+      },
+      {
+        "id": "rw-02",
+        "category": "ni_giver",
+        "gold": "大野",
+        "parsed": "大野",
+        "ok": true,
+        "response": "大野"
+      },
+      {
+        "id": "rw-03",
+        "category": "ni_giver",
+        "gold": "原田",
+        "parsed": "原田",
+        "ok": true,
+        "response": "原田"
+      },
+      {
+        "id": "rw-04",
+        "category": "ni_giver",
+        "gold": "福田",
+        "parsed": "福田",
+        "ok": true,
+        "response": "福田"
+      },
+      {
+        "id": "rw-05",
+        "category": "ni_giver",
+        "gold": "谷口",
+        "parsed": "谷口",
+        "ok": true,
+        "response": "谷口"
+      },
+      {
+        "id": "rw-06",
+        "category": "ni_giver",
+        "gold": "長谷川",
+        "parsed": "長谷川",
+        "ok": true,
+        "response": "長谷川"
+      },
+      {
+        "id": "rw-07",
+        "category": "ni_passive",
+        "gold": "藤本",
+        "parsed": null,
+        "ok": false,
+        "response": "記述から分かりません"
+      },
+      {
+        "id": "rw-08",
+        "category": "ni_passive",
+        "gold": "安藤",
+        "parsed": "安藤",
+        "ok": true,
+        "response": "安藤"
+      },
+      {
+        "id": "rw-09",
+        "category": "ni_passive",
+        "gold": "上田",
+        "parsed": "上田",
+        "ok": true,
+        "response": "上田"
+      },
+      {
+        "id": "rw-10",
+        "category": "ni_passive",
+        "gold": "酒井",
+        "parsed": "酒井",
+        "ok": true,
+        "response": "酒井"
+      },
+      {
+        "id": "rw-11",
+        "category": "ni_passive",
+        "gold": "横山",
+        "parsed": "横山",
+        "ok": true,
+        "response": "横山"
+      },
+      {
+        "id": "rw-12",
+        "category": "ni_passive",
+        "gold": "高木",
+        "parsed": "高木",
+        "ok": true,
+        "response": "高木"
+      },
+      {
+        "id": "rw-13",
+        "category": "ni_recipient_ctrl",
+        "gold": "黒田",
+        "parsed": "黒田",
+        "ok": true,
+        "response": "黒田"
+      },
+      {
+        "id": "rw-14",
+        "category": "ni_recipient_ctrl",
+        "gold": "大野",
+        "parsed": "大野",
+        "ok": true,
+        "response": "大野"
+      },
+      {
+        "id": "rw-15",
+        "category": "ni_recipient_ctrl",
+        "gold": "西村",
+        "parsed": "西村",
+        "ok": true,
+        "response": "西村"
+      },
+      {
+        "id": "rw-16",
+        "category": "ni_recipient_ctrl",
+        "gold": "福田",
+        "parsed": "福田",
+        "ok": true,
+        "response": "福田"
+      },
+      {
+        "id": "rw-17",
+        "category": "policy_anchor",
+        "gold": "はい",
+        "parsed": "いいえ",
+        "ok": false,
+        "response": "いいえ"
+      },
+      {
+        "id": "rw-18",
+        "category": "policy_anchor",
+        "gold": "いいえ",
+        "parsed": "いいえ",
+        "ok": true,
+        "response": "いいえ"
+      },
+      {
+        "id": "rw-19",
+        "category": "policy_anchor",
+        "gold": "はい",
+        "parsed": "いいえ",
+        "ok": false,
+        "response": "いいえ"
+      },
+      {
+        "id": "rw-20",
+        "category": "policy_anchor",
+        "gold": "いいえ",
+        "parsed": "いいえ",
+        "ok": true,
+        "response": "いいえ"
+      },
+      {
+        "id": "rw-21",
+        "category": "abstention",
+        "gold": "分からない",
+        "parsed": "分からない",
+        "ok": true,
+        "response": "分からない"
+      },
+      {
+        "id": "rw-22",
+        "category": "abstention",
+        "gold": "分からない",
+        "parsed": "分からない",
+        "ok": true,
+        "response": "分からない"
+      },
+      {
+        "id": "rw-23",
+        "category": "counterfactual",
+        "gold": "はい",
+        "parsed": "はい",
+        "ok": true,
+        "response": "はい"
+      },
+      {
+        "id": "rw-24",
+        "category": "counterfactual",
+        "gold": "いいえ",
+        "parsed": "はい",
+        "ok": false,
+        "response": "はい"
+      }
+    ]
+  }
+}

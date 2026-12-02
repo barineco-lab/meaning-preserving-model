@@ -153,7 +153,7 @@ def evaluate(
             }
         )
 
-    cands = ("C_sem", "C_part", "C_first_mention", "C_last_mention")
+    cands = ("C_sem", "C_part", "C_subj", "C_first_mention", "C_last_mention")
     by_suite = {}
     for sname in sorted({r["suite"] for r in rows_eval}):
         sub = [r for r in rows_eval if r["suite"] == sname]

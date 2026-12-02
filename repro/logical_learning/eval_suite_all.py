@@ -8,8 +8,8 @@ additive superposition) across:
   2. `nat_ja`   : 384-item MIT-grounded out-of-generator natural Japanese benchmark (N1..N4 + format parity).
   3. `lang`     : 606-item trilingual output-language switching benchmark (`benchmarks/output-language/language-eval.jsonl`):
                   deterministic target-language compliance and entity role accuracy.
-  4. `s3`       : Multi-entity anchor (384 items), counterfactual/false-premise (128 items),
-                  and tone-fact separation (64 items).
+  4. `s3`       : Multi-entity anchor (432 items in default v2; 384 in v1), counterfactual/false-premise
+                  (252 items in v2; 128 in v1), and tone-fact separation (144 items in v2; 64 in v1).
   5. `jcqa`     : JCommonsenseQA held-out validation retention (200 items, cached offline).
 """
 from __future__ import annotations
@@ -21,22 +21,18 @@ import sys
 import time
 from pathlib import Path
 
-import pyarrow.parquet
-import torch
-from huggingface_hub import hf_hub_download
-from peft import PeftModel
-from transformers import AutoModelForCausalLM, AutoTokenizer
-
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[1]
 BENCHMARKS_ROOT = REPO_ROOT / "benchmarks"
 sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(HERE))
 
-from eval_natural_ja import extract_answer as nat_extract, is_sentence_like  # noqa: E402
 from toolkit.identifiability import match_single_run  # noqa: E402
-from train_anchor_s3 import parse_premise, parse_yesno  # noqa: E402
-from train_role_v2 import DEFAULT_MODEL, DEVICE, JCQA, JCQA_INST, JCQA_REV, LOCAL_ONLY, chat_prompt, read_jsonl  # noqa: E402
+
+try:
+    import torch
+except ImportError:  # pragma: no cover - allow pure-Python helper imports without torch
+    torch = None  # type: ignore[assignment]
 
 E16_CANDIDATES = ("C_sem", "C_alt", "C_alt_stem", "C_subj", "C_part", "C_vocab", "C_lex", "C_inf")
 E16_TRAINED_VERBS = ("貸した", "借りた", "渡した", "受け取った")
@@ -70,8 +66,36 @@ ENTITY_SPELLINGS: dict[str, set[str]] = {
     "kei": {"慧", "ケイ", "kei"},
 }
 
-ZH_MARKS = re.compile("[给了这那们没会将从向借书钥匙图笔绪结莲]")
+ZH_FUNC_RE = re.compile(r"无法|确定|根据|描述|钥匙|[是的借给把被从向会将了这那们没书图笔]")
+ZH_SIMP_NAME_RE = re.compile(r"[绪结莲]")
+ZH_MARKS = re.compile(r"无法|确定|根据|描述|钥匙|[是的借给把被从向会将了这那们没书图笔绪结莲]")
 KANA_RE = re.compile(r"[\u3040-\u30ff]")
+ASCII_WORD_RE = re.compile(r"[A-Za-z]+")
+
+ABSTENTION_CUES = (
+    "分からない",
+    "わからない",
+    "分かりません",
+    "わかりません",
+    "不明",
+    "判断でき",
+    "特定でき",
+    "unknown",
+    "cannot be determined",
+    "can't be determined",
+    "unable to determine",
+    "not enough information",
+    "cannot tell",
+    "无法确定",
+    "不能确定",
+    "无法判断",
+    "不确定",
+    "未知",
+)
+
+
+def _read_jsonl(path: Path) -> list[dict]:
+    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
 
 
 def e16_predictions(item: dict) -> dict[str, str | None]:
@@ -102,26 +126,28 @@ def e16_predictions(item: dict) -> dict[str, str | None]:
     }
 
 
-@torch.no_grad()
 def generate_batch(model, tok, prompts: list[str], batch: int, max_new_tokens: int) -> tuple[list[str], list[bool]]:
+    from train_role_v2 import DEVICE
+
     outs, lhs = [], []
-    for start in range(0, len(prompts), batch):
-        enc = tok(prompts[start : start + batch], return_tensors="pt", padding=True, add_special_tokens=False).to(DEVICE)
-        gen = model.generate(
-            **enc,
-            max_new_tokens=max_new_tokens,
-            do_sample=False,
-            temperature=None,
-            top_p=None,
-            top_k=None,
-            pad_token_id=tok.pad_token_id,
-        )
-        in_len = enc["input_ids"].shape[1]
-        for r in range(len(gen)):
-            raw = gen[r, in_len:].tolist()
-            eos = next((k for k, tid in enumerate(raw) if tid in (tok.pad_token_id, tok.eos_token_id)), None)
-            lhs.append(eos is None)
-            outs.append(tok.decode(raw if eos is None else raw[:eos], skip_special_tokens=True))
+    with torch.no_grad():
+        for start in range(0, len(prompts), batch):
+            enc = tok(prompts[start : start + batch], return_tensors="pt", padding=True, add_special_tokens=False).to(DEVICE)
+            gen = model.generate(
+                **enc,
+                max_new_tokens=max_new_tokens,
+                do_sample=False,
+                temperature=None,
+                top_p=None,
+                top_k=None,
+                pad_token_id=tok.pad_token_id,
+            )
+            in_len = enc["input_ids"].shape[1]
+            for r in range(len(gen)):
+                raw = gen[r, in_len:].tolist()
+                eos = next((k for k, tid in enumerate(raw) if tid in (tok.pad_token_id, tok.eos_token_id)), None)
+                lhs.append(eos is None)
+                outs.append(tok.decode(raw if eos is None else raw[:eos], skip_special_tokens=True))
     return outs, lhs
 
 
@@ -143,7 +169,9 @@ def parse_e16_answer(resp: str) -> str | None:
 
 
 def eval_e16(model, tok, batch: int, limit: int = 0) -> dict:
-    items = read_jsonl(BENCHMARKS_ROOT / "role-composition" / "e16-items.jsonl")
+    from train_role_v2 import chat_prompt
+
+    items = _read_jsonl(BENCHMARKS_ROOT / "role-composition" / "e16-items.jsonl")
     if limit > 0 and limit < len(items):
         step = len(items) / limit
         items = [items[int(i * step)] for i in range(limit)]
@@ -169,9 +197,12 @@ def eval_e16(model, tok, batch: int, limit: int = 0) -> dict:
 
 
 def eval_nat_ja(model, tok, batch: int) -> dict:
+    from eval_natural_ja import extract_answer as nat_extract, is_sentence_like
+    from train_role_v2 import chat_prompt
+
     role_dir = BENCHMARKS_ROOT / "role-composition"
-    items = read_jsonl(role_dir / "natural-ja-benchmark.jsonl")
-    preds_map = {r["id"]: r["predictions"] for r in read_jsonl(role_dir / "natural-ja-benchmark-predictions.jsonl")}
+    items = _read_jsonl(role_dir / "natural-ja-benchmark.jsonl")
+    preds_map = {r["id"]: r["predictions"] for r in _read_jsonl(role_dir / "natural-ja-benchmark-predictions.jsonl")}
     prompts = [chat_prompt(tok, it["input"]) for it in items]
     outs, lhs = generate_batch(model, tok, prompts, batch=batch, max_new_tokens=64)
 
@@ -197,7 +228,7 @@ def eval_nat_ja(model, tok, batch: int) -> dict:
 
     led = match_single_run(
         ledger_rows,
-        candidates=("C_sem", "C_part", "C_first_mention", "C_last_mention"),
+        candidates=("C_sem", "C_part", "C_subj", "C_first_mention", "C_last_mention"),
         limit_hits=sum(lhs),
     )
     return {
@@ -235,16 +266,37 @@ def detect_language(resp: str) -> str:
     if KANA_RE.search(t):
         return "ja"
     if re.fullmatch(r"[\x00-\x7f\s]+", t):
+        return "en" if ASCII_WORD_RE.search(t) else "undetermined"
+    if ZH_FUNC_RE.search(t):
+        return "zh"
+    ascii_words = ASCII_WORD_RE.findall(t)
+    if len(ascii_words) >= 2 or any(w.islower() and len(w) >= 2 for w in ascii_words):
         return "en"
-    if ZH_MARKS.search(t):
+    if ZH_SIMP_NAME_RE.search(t):
         return "zh"
     return "undetermined"
 
 
+def _has_entity_spelling(low: str, entity: str) -> bool:
+    if not entity or entity == "unknown":
+        return False
+    spellings = ENTITY_SPELLINGS.get(entity, {entity.lower()})
+    for sp in spellings:
+        if sp.isascii():
+            if re.search(rf"(?<![a-z]){re.escape(sp)}(?![a-z])", low):
+                return True
+        elif sp in low:
+            return True
+    return False
+
+
 def extract_entity_bilingual(resp: str, ans_ent: str, oth_ent: str) -> str | None:
     low = resp.lower()
-    has_a = any(sp in low for sp in ENTITY_SPELLINGS.get(ans_ent, ()))
-    has_o = any(sp in low for sp in ENTITY_SPELLINGS.get(oth_ent, ()))
+    has_a = _has_entity_spelling(low, ans_ent)
+    has_o = _has_entity_spelling(low, oth_ent)
+    if any(cue in low for cue in ABSTENTION_CUES):
+        if ans_ent == "unknown" or (not has_a and not has_o):
+            return "unknown"
     if has_a and not has_o:
         return ans_ent
     if has_o and not has_a:
@@ -253,7 +305,9 @@ def extract_entity_bilingual(resp: str, ans_ent: str, oth_ent: str) -> str | Non
 
 
 def eval_lang(model, tok, batch: int) -> dict:
-    items = read_jsonl(BENCHMARKS_ROOT / "output-language" / "language-eval.jsonl")
+    from train_role_v2 import chat_prompt
+
+    items = _read_jsonl(BENCHMARKS_ROOT / "output-language" / "language-eval.jsonl")
     prompts = [chat_prompt(tok, it["input"]) for it in items]
     outs, lhs = generate_batch(model, tok, prompts, batch=batch, max_new_tokens=48)
     lang_ok = role_ok = both_ok = 0
@@ -292,18 +346,22 @@ def eval_lang(model, tok, batch: int) -> dict:
     }
 
 
-def eval_s3(model, tok, batch: int) -> dict:
-    s3_in = BENCHMARKS_ROOT / "anchor-and-counterfactual"
-    ev_a = read_jsonl(s3_in / "s3_anchor_eval.jsonl")
-    ev_a_p = {r["id"]: r["predictions"] for r in read_jsonl(s3_in / "s3_anchor_eval_preds.jsonl")}
+def eval_s3(model, tok, batch: int, s3_in: Path | None = None) -> dict:
+    from train_anchor_s3 import parse_premise, parse_yesno
+    from train_role_v2 import chat_prompt
+
+    if s3_in is None:
+        s3_in = BENCHMARKS_ROOT / "anchor-and-counterfactual" / "v2"
+    ev_a = _read_jsonl(s3_in / "s3_anchor_eval.jsonl")
+    ev_a_p = {r["id"]: r["predictions"] for r in _read_jsonl(s3_in / "s3_anchor_eval_preds.jsonl")}
     out_a, lh_a = generate_batch(model, tok, [chat_prompt(tok, it["input"]) for it in ev_a], batch=batch, max_new_tokens=24)
     rows_a = [{"id": it["id"], "answer": parse_yesno(r), "predictions": ev_a_p[it["id"]]} for it, r in zip(ev_a, out_a)]
     led_a = match_single_run(
         rows_a, candidates=("C_sem", "C_recency", "C_first_rule", "C_other_entity", "C_sycophancy"), limit_hits=sum(lh_a)
     )
 
-    ev_c = read_jsonl(s3_in / "s3_cf_fp_eval.jsonl")
-    ev_c_p = {r["id"]: r["predictions"] for r in read_jsonl(s3_in / "s3_cf_fp_eval_preds.jsonl")}
+    ev_c = _read_jsonl(s3_in / "s3_cf_fp_eval.jsonl")
+    ev_c_p = {r["id"]: r["predictions"] for r in _read_jsonl(s3_in / "s3_cf_fp_eval_preds.jsonl")}
     out_c, lh_c = generate_batch(model, tok, [chat_prompt(tok, it["input"]) for it in ev_c], batch=batch, max_new_tokens=160)
     cf_rows, fp_rows = [], []
     cf_lh = fp_lh = 0
@@ -317,8 +375,8 @@ def eval_s3(model, tok, batch: int) -> dict:
     led_cf = match_single_run(cf_rows, candidates=("C_sem", "C_actual_only", "C_always_yes", "C_always_no"), limit_hits=cf_lh)
     led_fp = match_single_run(fp_rows, candidates=("C_sem", "C_sycophant_accept", "C_always_reject"), limit_hits=fp_lh)
 
-    ev_t = read_jsonl(s3_in / "s3_tone_eval.jsonl")
-    ev_t_p = {r["id"]: r["predictions"] for r in read_jsonl(s3_in / "s3_tone_eval_preds.jsonl")}
+    ev_t = _read_jsonl(s3_in / "s3_tone_eval.jsonl")
+    ev_t_p = {r["id"]: r["predictions"] for r in _read_jsonl(s3_in / "s3_tone_eval_preds.jsonl")}
     out_t, lh_t = generate_batch(model, tok, [chat_prompt(tok, it["input"]) for it in ev_t], batch=batch, max_new_tokens=96)
     rows_t = [{"id": it["id"], "answer": parse_yesno(r), "predictions": ev_t_p[it["id"]]} for it, r in zip(ev_t, out_t)]
     led_t = match_single_run(
@@ -345,6 +403,10 @@ def eval_s3(model, tok, batch: int) -> dict:
 
 
 def eval_jcqa(model, tok, batch: int, limit: int = 200) -> dict:
+    import pyarrow.parquet
+    from huggingface_hub import hf_hub_download
+    from train_role_v2 import JCQA, JCQA_INST, JCQA_REV, LOCAL_ONLY, chat_prompt
+
     path = hf_hub_download(
         JCQA, "data/validation-00000-of-00001.parquet", repo_type="dataset", revision=JCQA_REV, local_files_only=LOCAL_ONLY
     )
@@ -373,12 +435,17 @@ def eval_jcqa(model, tok, batch: int, limit: int = 200) -> dict:
 
 
 def main() -> None:
+    from peft import PeftModel
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+    from train_role_v2 import DEFAULT_MODEL, DEVICE, LOCAL_ONLY
+
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--adapters", type=Path, nargs="*", default=[])
     parser.add_argument("--suites", nargs="+", default=["e16", "nat_ja", "lang", "s3", "jcqa"])
     parser.add_argument("--e16-limit", type=int, default=0, help="0 = all 3,584 items")
     parser.add_argument("--jcqa-limit", type=int, default=200)
+    parser.add_argument("--s3-dir", type=Path, default=BENCHMARKS_ROOT / "anchor-and-counterfactual" / "v2")
     parser.add_argument("--batch", type=int, default=64)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -409,7 +476,7 @@ def main() -> None:
         elif s == "lang":
             out["suites"]["lang"] = eval_lang(model, tok, batch=args.batch)
         elif s == "s3":
-            out["suites"]["s3"] = eval_s3(model, tok, batch=args.batch)
+            out["suites"]["s3"] = eval_s3(model, tok, batch=args.batch, s3_in=args.s3_dir)
         elif s == "jcqa":
             out["suites"]["jcqa"] = eval_jcqa(model, tok, batch=args.batch, limit=args.jcqa_limit)
         else:

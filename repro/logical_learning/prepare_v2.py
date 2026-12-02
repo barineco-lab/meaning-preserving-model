@@ -5,14 +5,16 @@ and mechanical pre-training identifiability certificates.
 Design properties:
   1. Contradicts C_part on training data via natural `に` as giver/agent:
      - Active `借りる` with `に` (`AがBに本を借りた`, `誰に借りましたか`)
-     - Passive `頼まれる`, `案内される` with `に` (`BがAに仕事を頼まれた`, `誰に頼まれましたか`)
-     while keeping held-out `A_cross` verbs (`貸された`, `渡された`, `教わった`, `教えられた`, `買い取った`)
-     and held-out verb families (`教える`/`習う`, `売る`/`買う`) unseen during training.
-  2. Separates `は` vs `が` across giver, receiver, and object fronting.
+     - Benefactive `渡してもらった` with `に` (`BがAに手紙を渡してもらった`, `誰に渡してもらいましたか`)
+     - Passive `頼まれる`, `案内される`, `連絡される`, `提案される` with `に` (`BがAに仕事を頼まれた`, `誰に頼まれましたか`)
+     while keeping held-out `A_cross` verbs (`貸された`, `渡された`, `教わった`, `教えられた`, `買い取った`),
+     held-out verb families (`教える`/`習う`, `売る`/`買う`), and held-out natural/real-world verbs unseen during training.
+  2. Separates `は` vs `が` across giver, receiver, and object fronting, and includes natural appositive
+     role-title modifiers (`担当の`, `係の`, `先輩の`, `主任の`) on a subset of training descriptions.
   3. Keeps answer format orthogonal to role content (`名前だけ` / `名前または分からない` / `自然な一文` / `条件付き仮定`).
   4. Builds an out-of-generator natural Japanese benchmark grounded in the MIT-licensed
      Predicate-Argument Thesaurus (`pth20210305beta`).
-  5. Enforces `toolkit.identifiability.check_rule_identifiability` before writing outputs.
+  5. Enforces `toolkit.identifiability.check_rule_identifiability` (including `C_subj` on eval) before writing outputs.
 """
 from __future__ import annotations
 
@@ -26,7 +28,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[1]
-DEFAULT_OUTPUT_DIR = REPO_ROOT / "benchmarks" / "role-composition"
+DEFAULT_OUTPUT_DIR = REPO_ROOT / "benchmarks" / "role-composition" / "v2.1"
 sys.path.insert(0, str(REPO_ROOT))
 
 from toolkit.identifiability import (  # noqa: E402
@@ -101,12 +103,15 @@ TRAIN_SPECS = [
             ("recv_ga_kara", "昨日、{r}が{g}からその{o}を受け取った。", "受け取った", "r", "g", "r", "受"),
             ("recv_wa_kara", "昨日、{r}は{g}からその{o}を受け取った。", "受け取った", "r", "g", "r", "受"),
             ("recv_obj_front", "その{o}は、昨日{r}が{g}から受け取った。", "受け取った", "r", "g", "r", "受"),
+            ("recv_ga_ni", "昨日、{r}が{g}にその{o}を渡してもらった。", "渡してもらった", "r", "g", "r", "渡"),
+            ("recv_wa_ni", "昨日、{r}は{g}にその{o}を渡してもらった。", "渡してもらった", "r", "g", "r", "渡"),
         ],
         "questions": [
             ("渡した", "ga", "giver", "その{o}を渡したのは誰ですか。", "その{o}を渡したのは{ans}です。"),
             ("渡した", "ni", "receiver", "その{o}を誰に渡しましたか。", "その{o}は{ans}に渡しました。"),
             ("受け取った", "ga", "receiver", "その{o}を受け取ったのは誰ですか。", "その{o}を受け取ったのは{ans}です。"),
             ("受け取った", "kara", "giver", "その{o}を誰から受け取りましたか。", "その{o}は{ans}から受け取りました。"),
+            ("渡してもらった", "ni", "giver", "その{o}を誰に渡してもらいましたか。", "その{o}は{ans}に渡してもらいました。"),
         ],
         "unrelated_questions": [
             ("作った", "ga", "その{o}を作ったのは誰ですか。", "記述からはその{o}を作った人物は分かりません。"),
@@ -153,7 +158,49 @@ TRAIN_SPECS = [
             ("予約した", "ga", "その{o}を予約したのは誰ですか。", "記述からはその{o}を予約した人物は分かりません。"),
         ],
     },
+    {
+        "pair": "contact",
+        "objects": ["日程", "時刻"],
+        "descriptions": [
+            ("give_ga_ni", "昨日、{g}が{r}にその{o}を連絡した。", "連絡した", "g", "r", "g", "連"),
+            ("give_wa_ni", "昨日、{g}は{r}にその{o}を連絡した。", "連絡した", "g", "r", "g", "連"),
+            ("pass_ga_ni", "昨日、{r}が{g}にその{o}を連絡された。", "連絡された", "r", "g", "r", "連"),
+            ("pass_wa_ni", "昨日、{r}は{g}にその{o}を連絡された。", "連絡された", "r", "g", "r", "連"),
+            ("pass_ni_front", "昨日、{g}に{r}がその{o}を連絡された。", "連絡された", "r", "g", "g", "連"),
+        ],
+        "questions": [
+            ("連絡した", "ga", "giver", "その{o}を連絡したのは誰ですか。", "その{o}を連絡したのは{ans}です。"),
+            ("連絡した", "ni", "receiver", "その{o}を誰に連絡しましたか。", "その{o}は{ans}に連絡しました。"),
+            ("連絡された", "ga", "receiver", "その{o}を連絡されたのは誰ですか。", "その{o}を連絡されたのは{ans}です。"),
+            ("連絡された", "ni", "giver", "その{o}を誰に連絡されましたか。", "その{o}は{ans}に連絡されました。"),
+        ],
+        "unrelated_questions": [
+            ("変更した", "ga", "その{o}を変更したのは誰ですか。", "記述からはその{o}を変更した人物は分かりません。"),
+        ],
+    },
+    {
+        "pair": "propose",
+        "objects": ["議題", "方針"],
+        "descriptions": [
+            ("give_ga_ni", "昨日、{g}が{r}にその{o}を提案した。", "提案した", "g", "r", "g", "提"),
+            ("give_wa_ni", "昨日、{g}は{r}にその{o}を提案した。", "提案した", "g", "r", "g", "提"),
+            ("pass_ga_ni", "昨日、{r}が{g}にその{o}を提案された。", "提案された", "r", "g", "r", "提"),
+            ("pass_wa_ni", "昨日、{r}は{g}にその{o}を提案された。", "提案された", "r", "g", "r", "提"),
+            ("pass_ni_front", "昨日、{g}に{r}がその{o}を提案された。", "提案された", "r", "g", "g", "提"),
+        ],
+        "questions": [
+            ("提案した", "ga", "giver", "その{o}を提案したのは誰ですか。", "その{o}を提案したのは{ans}です。"),
+            ("提案した", "ni", "receiver", "その{o}を誰に提案しましたか。", "その{o}は{ans}に提案しました。"),
+            ("提案された", "ga", "receiver", "その{o}を提案されたのは誰ですか。", "その{o}を提案されたのは{ans}です。"),
+            ("提案された", "ni", "giver", "その{o}を誰に提案されましたか。", "その{o}は{ans}に提案されました。"),
+        ],
+        "unrelated_questions": [
+            ("中止した", "ga", "その{o}を中止したのは誰ですか。", "記述からはその{o}を中止した人物は分かりません。"),
+        ],
+    },
 ]
+
+APPOSITIVE_MODS = ("担当の", "係の", "先輩の", "主任の")
 
 UNDERDETERMINED_FRAMES = (
     "昨日、{a}と{b}がその{o}について電話で話した。",
@@ -218,6 +265,7 @@ def build_training_v2(seed: int = 11) -> tuple[list[dict], list[dict]]:
     rows: list[dict] = []
     pred_rows: list[dict] = []
     idx = 0
+    desc_idx = 0
 
     for spec in TRAIN_SPECS:
         pair_name = spec["pair"]
@@ -226,7 +274,24 @@ def build_training_v2(seed: int = 11) -> tuple[list[dict], list[dict]]:
                 for giver, receiver in ((p_a, p_b), (p_b, p_a)):
                     g_ja, r_ja = PEOPLE[giver], PEOPLE[receiver]
                     for tmpl, desc_fmt, desc_verb, subj_r, nonsubj_r, first_r, stem in spec["descriptions"]:
-                        desc = desc_fmt.format(g=g_ja, r=r_ja, o=obj)
+                        # Apply natural appositive role-title modifiers on 1/3 of descriptions
+                        # while keeping bare personal names as the target answer.
+                        g_disp, r_disp = g_ja, r_ja
+                        has_appositive = False
+                        if desc_idx % 3 == 2:
+                            has_appositive = True
+                            slot = desc_idx // 3
+                            mod_g = APPOSITIVE_MODS[slot % len(APPOSITIVE_MODS)]
+                            mod_r = APPOSITIVE_MODS[(slot + 1) % len(APPOSITIVE_MODS)]
+                            if slot % 3 == 0:
+                                g_disp = f"{mod_g}{g_ja}"
+                            elif slot % 3 == 1:
+                                r_disp = f"{mod_r}{r_ja}"
+                            else:
+                                g_disp = f"{mod_g}{g_ja}"
+                                r_disp = f"{mod_r}{r_ja}"
+                        desc_idx += 1
+                        desc = desc_fmt.format(g=g_disp, r=r_disp, o=obj)
                         dpm = desc_particle_map(tmpl, giver, receiver)
 
                         for q_verb, q_frame, asks, q_fmt, ans_sent_fmt in spec["questions"]:
@@ -255,6 +320,7 @@ def build_training_v2(seed: int = 11) -> tuple[list[dict], list[dict]]:
                                     "format": fmt_choice,
                                     "pair": pair_name,
                                     "template": tmpl,
+                                    "has_appositive": has_appositive,
                                     "q_verb": q_verb,
                                     "q_frame": q_frame,
                                     "asks": asks,
@@ -603,14 +669,23 @@ def build_natural_ja_benchmark() -> tuple[list[dict], list[dict]]:
                             "input": f"{inst}\n記述: {desc}\n質問: {q_text}",
                         }
                     )
-                    # Predictions on natural benchmark (C_part predicts receiver for `ni` regardless of verb).
+                    # Predictions on natural benchmark:
+                    # - C_part predicts receiver for `ni` regardless of verb/voice.
+                    # - C_subj predicts grammatical subject of the action clause (receiver for N1/N2, giver for N3).
                     c_part = r_name if (qframe == "ni" and sc["suite"] != "N4_abstention") else None
+                    if sc["suite"] in ("N1_ni_giver_active", "N2_ni_agent_passive"):
+                        c_subj = r_name
+                    elif sc["suite"] == "N3_wa_ga_scrambling":
+                        c_subj = g_name
+                    else:
+                        c_subj = None
                     pred_rows.append(
                         {
                             "id": rid,
                             "predictions": {
                                 "C_sem": ans,
                                 "C_part": c_part,
+                                "C_subj": c_subj,
                                 "C_first_mention": first_name,
                                 "C_last_mention": last_name,
                             },
@@ -699,7 +774,7 @@ def main() -> None:
     )
     nat_pre = check_rule_identifiability(
         nat_preds,
-        candidates=("C_sem", "C_part", "C_first_mention", "C_last_mention"),
+        candidates=("C_sem", "C_part", "C_subj", "C_first_mention", "C_last_mention"),
         semantic_candidate="C_sem",
         mode="eval",
         min_diff=64,
@@ -710,6 +785,12 @@ def main() -> None:
 
     assert train_pre["status"] == STATUS_CONFIRMED, f"Train identifiability check failed: {train_pre['residuals']}"
     assert nat_pre["status"] == STATUS_CONFIRMED, f"Natural benchmark check failed: {nat_pre['residuals']}"
+    assert all(len(cls) == 1 for cls in train_pre["equivalence_classes"]), (
+        f"Degenerate train equivalence classes: {train_pre['equivalence_classes']}"
+    )
+    assert all(len(cls) == 1 for cls in nat_pre["equivalence_classes"]), (
+        f"Degenerate eval equivalence classes: {nat_pre['equivalence_classes']}"
+    )
 
     write_jsonl(in_dir / "role-v2-train.jsonl", train_rows)
     write_jsonl(in_dir / "role-v2-train-predictions.jsonl", train_preds)

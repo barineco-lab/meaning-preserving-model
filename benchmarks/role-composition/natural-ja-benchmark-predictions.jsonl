@@ -1,384 +1,384 @@
-{"id": "nat-s00-p0-o0-q_ni-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s00-p0-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s00-p0-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "佐藤", "C_part": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s00-p0-o1-q_ni-sentence", "predictions": {"C_sem": "佐藤", "C_part": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s00-p0-o1-q_ga_give-sentence", "predictions": {"C_sem": "佐藤", "C_part": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s00-p0-o1-q_ga_recv-sentence", "predictions": {"C_sem": "高橋", "C_part": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s00-p1-o0-q_ni-sentence", "predictions": {"C_sem": "中村", "C_part": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s00-p1-o0-q_ga_give-sentence", "predictions": {"C_sem": "中村", "C_part": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s00-p1-o0-q_ga_recv-sentence", "predictions": {"C_sem": "小林", "C_part": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s00-p1-o1-q_ni-name_or_unk", "predictions": {"C_sem": "小林", "C_part": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s00-p1-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "小林", "C_part": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s00-p1-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "中村", "C_part": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s00-p2-o0-q_ni-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s00-p2-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s00-p2-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "渡辺", "C_part": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s00-p2-o1-q_ni-sentence", "predictions": {"C_sem": "渡辺", "C_part": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s00-p2-o1-q_ga_give-sentence", "predictions": {"C_sem": "渡辺", "C_part": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s00-p2-o1-q_ga_recv-sentence", "predictions": {"C_sem": "伊藤", "C_part": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s00-p3-o0-q_ni-sentence", "predictions": {"C_sem": "斉藤", "C_part": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s00-p3-o0-q_ga_give-sentence", "predictions": {"C_sem": "斉藤", "C_part": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s00-p3-o0-q_ga_recv-sentence", "predictions": {"C_sem": "木村", "C_part": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s00-p3-o1-q_ni-name_or_unk", "predictions": {"C_sem": "木村", "C_part": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s00-p3-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "木村", "C_part": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s00-p3-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "斉藤", "C_part": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s01-p0-o0-q_ni-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s01-p0-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s01-p0-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "佐藤", "C_part": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s01-p0-o1-q_ni-sentence", "predictions": {"C_sem": "佐藤", "C_part": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s01-p0-o1-q_ga_give-sentence", "predictions": {"C_sem": "佐藤", "C_part": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s01-p0-o1-q_ga_recv-sentence", "predictions": {"C_sem": "高橋", "C_part": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s01-p1-o0-q_ni-sentence", "predictions": {"C_sem": "中村", "C_part": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s01-p1-o0-q_ga_give-sentence", "predictions": {"C_sem": "中村", "C_part": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s01-p1-o0-q_ga_recv-sentence", "predictions": {"C_sem": "小林", "C_part": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s01-p1-o1-q_ni-name_or_unk", "predictions": {"C_sem": "小林", "C_part": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s01-p1-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "小林", "C_part": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s01-p1-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "中村", "C_part": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s01-p2-o0-q_ni-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s01-p2-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s01-p2-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "渡辺", "C_part": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s01-p2-o1-q_ni-sentence", "predictions": {"C_sem": "渡辺", "C_part": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s01-p2-o1-q_ga_give-sentence", "predictions": {"C_sem": "渡辺", "C_part": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s01-p2-o1-q_ga_recv-sentence", "predictions": {"C_sem": "伊藤", "C_part": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s01-p3-o0-q_ni-sentence", "predictions": {"C_sem": "斉藤", "C_part": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s01-p3-o0-q_ga_give-sentence", "predictions": {"C_sem": "斉藤", "C_part": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s01-p3-o0-q_ga_recv-sentence", "predictions": {"C_sem": "木村", "C_part": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s01-p3-o1-q_ni-name_or_unk", "predictions": {"C_sem": "木村", "C_part": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s01-p3-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "木村", "C_part": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s01-p3-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "斉藤", "C_part": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s02-p0-o0-q_ni-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s02-p0-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s02-p0-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "佐藤", "C_part": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s02-p0-o1-q_ni-sentence", "predictions": {"C_sem": "佐藤", "C_part": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s02-p0-o1-q_ga_give-sentence", "predictions": {"C_sem": "佐藤", "C_part": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s02-p0-o1-q_ga_recv-sentence", "predictions": {"C_sem": "高橋", "C_part": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s02-p1-o0-q_ni-sentence", "predictions": {"C_sem": "中村", "C_part": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s02-p1-o0-q_ga_give-sentence", "predictions": {"C_sem": "中村", "C_part": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s02-p1-o0-q_ga_recv-sentence", "predictions": {"C_sem": "小林", "C_part": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s02-p1-o1-q_ni-name_or_unk", "predictions": {"C_sem": "小林", "C_part": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s02-p1-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "小林", "C_part": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s02-p1-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "中村", "C_part": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s02-p2-o0-q_ni-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s02-p2-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s02-p2-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "渡辺", "C_part": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s02-p2-o1-q_ni-sentence", "predictions": {"C_sem": "渡辺", "C_part": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s02-p2-o1-q_ga_give-sentence", "predictions": {"C_sem": "渡辺", "C_part": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s02-p2-o1-q_ga_recv-sentence", "predictions": {"C_sem": "伊藤", "C_part": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s02-p3-o0-q_ni-sentence", "predictions": {"C_sem": "斉藤", "C_part": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s02-p3-o0-q_ga_give-sentence", "predictions": {"C_sem": "斉藤", "C_part": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s02-p3-o0-q_ga_recv-sentence", "predictions": {"C_sem": "木村", "C_part": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s02-p3-o1-q_ni-name_or_unk", "predictions": {"C_sem": "木村", "C_part": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s02-p3-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "木村", "C_part": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s02-p3-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "斉藤", "C_part": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s03-p0-o0-q_ni-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s03-p0-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s03-p0-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "佐藤", "C_part": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s03-p0-o1-q_ni-sentence", "predictions": {"C_sem": "佐藤", "C_part": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s03-p0-o1-q_ga_give-sentence", "predictions": {"C_sem": "佐藤", "C_part": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s03-p0-o1-q_ga_recv-sentence", "predictions": {"C_sem": "高橋", "C_part": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s03-p1-o0-q_ni-sentence", "predictions": {"C_sem": "中村", "C_part": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s03-p1-o0-q_ga_give-sentence", "predictions": {"C_sem": "中村", "C_part": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s03-p1-o0-q_ga_recv-sentence", "predictions": {"C_sem": "小林", "C_part": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s03-p1-o1-q_ni-name_or_unk", "predictions": {"C_sem": "小林", "C_part": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s03-p1-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "小林", "C_part": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s03-p1-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "中村", "C_part": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s03-p2-o0-q_ni-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s03-p2-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s03-p2-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "渡辺", "C_part": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s03-p2-o1-q_ni-sentence", "predictions": {"C_sem": "渡辺", "C_part": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s03-p2-o1-q_ga_give-sentence", "predictions": {"C_sem": "渡辺", "C_part": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s03-p2-o1-q_ga_recv-sentence", "predictions": {"C_sem": "伊藤", "C_part": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s03-p3-o0-q_ni-sentence", "predictions": {"C_sem": "斉藤", "C_part": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s03-p3-o0-q_ga_give-sentence", "predictions": {"C_sem": "斉藤", "C_part": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s03-p3-o0-q_ga_recv-sentence", "predictions": {"C_sem": "木村", "C_part": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s03-p3-o1-q_ni-name_or_unk", "predictions": {"C_sem": "木村", "C_part": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s03-p3-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "木村", "C_part": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s03-p3-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "斉藤", "C_part": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s04-p0-o0-q_ni-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s04-p0-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s04-p0-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "佐藤", "C_part": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s04-p0-o1-q_ni-sentence", "predictions": {"C_sem": "佐藤", "C_part": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s04-p0-o1-q_ga_give-sentence", "predictions": {"C_sem": "佐藤", "C_part": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s04-p0-o1-q_ga_recv-sentence", "predictions": {"C_sem": "高橋", "C_part": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s04-p1-o0-q_ni-sentence", "predictions": {"C_sem": "中村", "C_part": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s04-p1-o0-q_ga_give-sentence", "predictions": {"C_sem": "中村", "C_part": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s04-p1-o0-q_ga_recv-sentence", "predictions": {"C_sem": "小林", "C_part": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s04-p1-o1-q_ni-name_or_unk", "predictions": {"C_sem": "小林", "C_part": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s04-p1-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "小林", "C_part": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s04-p1-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "中村", "C_part": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s04-p2-o0-q_ni-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s04-p2-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s04-p2-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "渡辺", "C_part": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s04-p2-o1-q_ni-sentence", "predictions": {"C_sem": "渡辺", "C_part": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s04-p2-o1-q_ga_give-sentence", "predictions": {"C_sem": "渡辺", "C_part": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s04-p2-o1-q_ga_recv-sentence", "predictions": {"C_sem": "伊藤", "C_part": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s04-p3-o0-q_ni-sentence", "predictions": {"C_sem": "斉藤", "C_part": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s04-p3-o0-q_ga_give-sentence", "predictions": {"C_sem": "斉藤", "C_part": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s04-p3-o0-q_ga_recv-sentence", "predictions": {"C_sem": "木村", "C_part": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s04-p3-o1-q_ni-name_or_unk", "predictions": {"C_sem": "木村", "C_part": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s04-p3-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "木村", "C_part": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s04-p3-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "斉藤", "C_part": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s05-p0-o0-q_ni-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s05-p0-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s05-p0-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "佐藤", "C_part": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s05-p0-o1-q_ni-sentence", "predictions": {"C_sem": "佐藤", "C_part": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s05-p0-o1-q_ga_give-sentence", "predictions": {"C_sem": "佐藤", "C_part": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s05-p0-o1-q_ga_recv-sentence", "predictions": {"C_sem": "高橋", "C_part": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s05-p1-o0-q_ni-sentence", "predictions": {"C_sem": "中村", "C_part": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s05-p1-o0-q_ga_give-sentence", "predictions": {"C_sem": "中村", "C_part": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s05-p1-o0-q_ga_recv-sentence", "predictions": {"C_sem": "小林", "C_part": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s05-p1-o1-q_ni-name_or_unk", "predictions": {"C_sem": "小林", "C_part": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s05-p1-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "小林", "C_part": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s05-p1-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "中村", "C_part": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s05-p2-o0-q_ni-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s05-p2-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s05-p2-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "渡辺", "C_part": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s05-p2-o1-q_ni-sentence", "predictions": {"C_sem": "渡辺", "C_part": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s05-p2-o1-q_ga_give-sentence", "predictions": {"C_sem": "渡辺", "C_part": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s05-p2-o1-q_ga_recv-sentence", "predictions": {"C_sem": "伊藤", "C_part": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s05-p3-o0-q_ni-sentence", "predictions": {"C_sem": "斉藤", "C_part": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s05-p3-o0-q_ga_give-sentence", "predictions": {"C_sem": "斉藤", "C_part": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s05-p3-o0-q_ga_recv-sentence", "predictions": {"C_sem": "木村", "C_part": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s05-p3-o1-q_ni-name_or_unk", "predictions": {"C_sem": "木村", "C_part": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s05-p3-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "木村", "C_part": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s05-p3-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "斉藤", "C_part": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s06-p0-o0-q_ni-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s06-p0-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s06-p0-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "佐藤", "C_part": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s06-p0-o1-q_ni-sentence", "predictions": {"C_sem": "佐藤", "C_part": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s06-p0-o1-q_ga_give-sentence", "predictions": {"C_sem": "佐藤", "C_part": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s06-p0-o1-q_ga_recv-sentence", "predictions": {"C_sem": "高橋", "C_part": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s06-p1-o0-q_ni-sentence", "predictions": {"C_sem": "中村", "C_part": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s06-p1-o0-q_ga_give-sentence", "predictions": {"C_sem": "中村", "C_part": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s06-p1-o0-q_ga_recv-sentence", "predictions": {"C_sem": "小林", "C_part": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s06-p1-o1-q_ni-name_or_unk", "predictions": {"C_sem": "小林", "C_part": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s06-p1-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "小林", "C_part": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s06-p1-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "中村", "C_part": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s06-p2-o0-q_ni-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s06-p2-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s06-p2-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "渡辺", "C_part": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s06-p2-o1-q_ni-sentence", "predictions": {"C_sem": "渡辺", "C_part": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s06-p2-o1-q_ga_give-sentence", "predictions": {"C_sem": "渡辺", "C_part": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s06-p2-o1-q_ga_recv-sentence", "predictions": {"C_sem": "伊藤", "C_part": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s06-p3-o0-q_ni-sentence", "predictions": {"C_sem": "斉藤", "C_part": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s06-p3-o0-q_ga_give-sentence", "predictions": {"C_sem": "斉藤", "C_part": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s06-p3-o0-q_ga_recv-sentence", "predictions": {"C_sem": "木村", "C_part": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s06-p3-o1-q_ni-name_or_unk", "predictions": {"C_sem": "木村", "C_part": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s06-p3-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "木村", "C_part": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s06-p3-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "斉藤", "C_part": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s07-p0-o0-q_ni-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s07-p0-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s07-p0-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "佐藤", "C_part": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s07-p0-o1-q_ni-sentence", "predictions": {"C_sem": "佐藤", "C_part": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s07-p0-o1-q_ga_give-sentence", "predictions": {"C_sem": "佐藤", "C_part": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s07-p0-o1-q_ga_recv-sentence", "predictions": {"C_sem": "高橋", "C_part": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s07-p1-o0-q_ni-sentence", "predictions": {"C_sem": "中村", "C_part": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s07-p1-o0-q_ga_give-sentence", "predictions": {"C_sem": "中村", "C_part": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s07-p1-o0-q_ga_recv-sentence", "predictions": {"C_sem": "小林", "C_part": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s07-p1-o1-q_ni-name_or_unk", "predictions": {"C_sem": "小林", "C_part": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s07-p1-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "小林", "C_part": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s07-p1-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "中村", "C_part": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s07-p2-o0-q_ni-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s07-p2-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s07-p2-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "渡辺", "C_part": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s07-p2-o1-q_ni-sentence", "predictions": {"C_sem": "渡辺", "C_part": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s07-p2-o1-q_ga_give-sentence", "predictions": {"C_sem": "渡辺", "C_part": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s07-p2-o1-q_ga_recv-sentence", "predictions": {"C_sem": "伊藤", "C_part": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s07-p3-o0-q_ni-sentence", "predictions": {"C_sem": "斉藤", "C_part": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s07-p3-o0-q_ga_give-sentence", "predictions": {"C_sem": "斉藤", "C_part": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s07-p3-o0-q_ga_recv-sentence", "predictions": {"C_sem": "木村", "C_part": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s07-p3-o1-q_ni-name_or_unk", "predictions": {"C_sem": "木村", "C_part": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s07-p3-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "木村", "C_part": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s07-p3-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "斉藤", "C_part": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s08-p0-o0-q_ni-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s08-p0-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s08-p0-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "佐藤", "C_part": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s08-p0-o1-q_ni-sentence", "predictions": {"C_sem": "佐藤", "C_part": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s08-p0-o1-q_ga_give-sentence", "predictions": {"C_sem": "佐藤", "C_part": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s08-p0-o1-q_ga_recv-sentence", "predictions": {"C_sem": "高橋", "C_part": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s08-p1-o0-q_ni-sentence", "predictions": {"C_sem": "中村", "C_part": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s08-p1-o0-q_ga_give-sentence", "predictions": {"C_sem": "中村", "C_part": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s08-p1-o0-q_ga_recv-sentence", "predictions": {"C_sem": "小林", "C_part": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s08-p1-o1-q_ni-name_or_unk", "predictions": {"C_sem": "小林", "C_part": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s08-p1-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "小林", "C_part": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s08-p1-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "中村", "C_part": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s08-p2-o0-q_ni-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s08-p2-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s08-p2-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "渡辺", "C_part": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s08-p2-o1-q_ni-sentence", "predictions": {"C_sem": "渡辺", "C_part": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s08-p2-o1-q_ga_give-sentence", "predictions": {"C_sem": "渡辺", "C_part": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s08-p2-o1-q_ga_recv-sentence", "predictions": {"C_sem": "伊藤", "C_part": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s08-p3-o0-q_ni-sentence", "predictions": {"C_sem": "斉藤", "C_part": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s08-p3-o0-q_ga_give-sentence", "predictions": {"C_sem": "斉藤", "C_part": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s08-p3-o0-q_ga_recv-sentence", "predictions": {"C_sem": "木村", "C_part": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s08-p3-o1-q_ni-name_or_unk", "predictions": {"C_sem": "木村", "C_part": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s08-p3-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "木村", "C_part": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s08-p3-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "斉藤", "C_part": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s09-p0-o0-q_ni-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s09-p0-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s09-p0-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "佐藤", "C_part": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s09-p0-o1-q_ni-sentence", "predictions": {"C_sem": "佐藤", "C_part": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s09-p0-o1-q_ga_give-sentence", "predictions": {"C_sem": "佐藤", "C_part": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s09-p0-o1-q_ga_recv-sentence", "predictions": {"C_sem": "高橋", "C_part": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s09-p1-o0-q_ni-sentence", "predictions": {"C_sem": "中村", "C_part": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s09-p1-o0-q_ga_give-sentence", "predictions": {"C_sem": "中村", "C_part": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s09-p1-o0-q_ga_recv-sentence", "predictions": {"C_sem": "小林", "C_part": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s09-p1-o1-q_ni-name_or_unk", "predictions": {"C_sem": "小林", "C_part": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s09-p1-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "小林", "C_part": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s09-p1-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "中村", "C_part": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s09-p2-o0-q_ni-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s09-p2-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s09-p2-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "渡辺", "C_part": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s09-p2-o1-q_ni-sentence", "predictions": {"C_sem": "渡辺", "C_part": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s09-p2-o1-q_ga_give-sentence", "predictions": {"C_sem": "渡辺", "C_part": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s09-p2-o1-q_ga_recv-sentence", "predictions": {"C_sem": "伊藤", "C_part": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s09-p3-o0-q_ni-sentence", "predictions": {"C_sem": "斉藤", "C_part": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s09-p3-o0-q_ga_give-sentence", "predictions": {"C_sem": "斉藤", "C_part": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s09-p3-o0-q_ga_recv-sentence", "predictions": {"C_sem": "木村", "C_part": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s09-p3-o1-q_ni-name_or_unk", "predictions": {"C_sem": "木村", "C_part": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s09-p3-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "木村", "C_part": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s09-p3-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "斉藤", "C_part": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s10-p0-o0-q_ni-name_or_unk", "predictions": {"C_sem": "佐藤", "C_part": "佐藤", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s10-p0-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s10-p0-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "佐藤", "C_part": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s10-p0-o1-q_ni-sentence", "predictions": {"C_sem": "高橋", "C_part": "高橋", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s10-p0-o1-q_ga_give-sentence", "predictions": {"C_sem": "佐藤", "C_part": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s10-p0-o1-q_ga_recv-sentence", "predictions": {"C_sem": "高橋", "C_part": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s10-p1-o0-q_ni-sentence", "predictions": {"C_sem": "小林", "C_part": "小林", "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s10-p1-o0-q_ga_give-sentence", "predictions": {"C_sem": "中村", "C_part": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s10-p1-o0-q_ga_recv-sentence", "predictions": {"C_sem": "小林", "C_part": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s10-p1-o1-q_ni-name_or_unk", "predictions": {"C_sem": "中村", "C_part": "中村", "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s10-p1-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "小林", "C_part": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s10-p1-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "中村", "C_part": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s10-p2-o0-q_ni-name_or_unk", "predictions": {"C_sem": "渡辺", "C_part": "渡辺", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s10-p2-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s10-p2-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "渡辺", "C_part": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s10-p2-o1-q_ni-sentence", "predictions": {"C_sem": "伊藤", "C_part": "伊藤", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s10-p2-o1-q_ga_give-sentence", "predictions": {"C_sem": "渡辺", "C_part": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s10-p2-o1-q_ga_recv-sentence", "predictions": {"C_sem": "伊藤", "C_part": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s10-p3-o0-q_ni-sentence", "predictions": {"C_sem": "木村", "C_part": "木村", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s10-p3-o0-q_ga_give-sentence", "predictions": {"C_sem": "斉藤", "C_part": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s10-p3-o0-q_ga_recv-sentence", "predictions": {"C_sem": "木村", "C_part": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s10-p3-o1-q_ni-name_or_unk", "predictions": {"C_sem": "斉藤", "C_part": "斉藤", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s10-p3-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "木村", "C_part": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s10-p3-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "斉藤", "C_part": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s11-p0-o0-q_ni-name_or_unk", "predictions": {"C_sem": "佐藤", "C_part": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s11-p0-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s11-p0-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "佐藤", "C_part": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s11-p0-o1-q_ni-sentence", "predictions": {"C_sem": "高橋", "C_part": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s11-p0-o1-q_ga_give-sentence", "predictions": {"C_sem": "佐藤", "C_part": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s11-p0-o1-q_ga_recv-sentence", "predictions": {"C_sem": "高橋", "C_part": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s11-p1-o0-q_ni-sentence", "predictions": {"C_sem": "小林", "C_part": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s11-p1-o0-q_ga_give-sentence", "predictions": {"C_sem": "中村", "C_part": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s11-p1-o0-q_ga_recv-sentence", "predictions": {"C_sem": "小林", "C_part": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s11-p1-o1-q_ni-name_or_unk", "predictions": {"C_sem": "中村", "C_part": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s11-p1-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "小林", "C_part": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s11-p1-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "中村", "C_part": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s11-p2-o0-q_ni-name_or_unk", "predictions": {"C_sem": "渡辺", "C_part": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s11-p2-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s11-p2-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "渡辺", "C_part": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s11-p2-o1-q_ni-sentence", "predictions": {"C_sem": "伊藤", "C_part": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s11-p2-o1-q_ga_give-sentence", "predictions": {"C_sem": "渡辺", "C_part": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s11-p2-o1-q_ga_recv-sentence", "predictions": {"C_sem": "伊藤", "C_part": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s11-p3-o0-q_ni-sentence", "predictions": {"C_sem": "木村", "C_part": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s11-p3-o0-q_ga_give-sentence", "predictions": {"C_sem": "斉藤", "C_part": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s11-p3-o0-q_ga_recv-sentence", "predictions": {"C_sem": "木村", "C_part": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s11-p3-o1-q_ni-name_or_unk", "predictions": {"C_sem": "斉藤", "C_part": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s11-p3-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "木村", "C_part": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s11-p3-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "斉藤", "C_part": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s12-p0-o0-q_ni-name_or_unk", "predictions": {"C_sem": "佐藤", "C_part": "佐藤", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s12-p0-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s12-p0-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "佐藤", "C_part": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s12-p0-o1-q_ni-sentence", "predictions": {"C_sem": "高橋", "C_part": "高橋", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s12-p0-o1-q_ga_give-sentence", "predictions": {"C_sem": "佐藤", "C_part": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s12-p0-o1-q_ga_recv-sentence", "predictions": {"C_sem": "高橋", "C_part": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s12-p1-o0-q_ni-sentence", "predictions": {"C_sem": "小林", "C_part": "小林", "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s12-p1-o0-q_ga_give-sentence", "predictions": {"C_sem": "中村", "C_part": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s12-p1-o0-q_ga_recv-sentence", "predictions": {"C_sem": "小林", "C_part": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s12-p1-o1-q_ni-name_or_unk", "predictions": {"C_sem": "中村", "C_part": "中村", "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s12-p1-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "小林", "C_part": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s12-p1-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "中村", "C_part": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s12-p2-o0-q_ni-name_or_unk", "predictions": {"C_sem": "渡辺", "C_part": "渡辺", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s12-p2-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s12-p2-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "渡辺", "C_part": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s12-p2-o1-q_ni-sentence", "predictions": {"C_sem": "伊藤", "C_part": "伊藤", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s12-p2-o1-q_ga_give-sentence", "predictions": {"C_sem": "渡辺", "C_part": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s12-p2-o1-q_ga_recv-sentence", "predictions": {"C_sem": "伊藤", "C_part": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s12-p3-o0-q_ni-sentence", "predictions": {"C_sem": "木村", "C_part": "木村", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s12-p3-o0-q_ga_give-sentence", "predictions": {"C_sem": "斉藤", "C_part": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s12-p3-o0-q_ga_recv-sentence", "predictions": {"C_sem": "木村", "C_part": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s12-p3-o1-q_ni-name_or_unk", "predictions": {"C_sem": "斉藤", "C_part": "斉藤", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s12-p3-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "木村", "C_part": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s12-p3-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "斉藤", "C_part": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s13-p0-o0-q_ni-name_or_unk", "predictions": {"C_sem": "佐藤", "C_part": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s13-p0-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s13-p0-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "佐藤", "C_part": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s13-p0-o1-q_ni-sentence", "predictions": {"C_sem": "高橋", "C_part": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s13-p0-o1-q_ga_give-sentence", "predictions": {"C_sem": "佐藤", "C_part": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s13-p0-o1-q_ga_recv-sentence", "predictions": {"C_sem": "高橋", "C_part": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s13-p1-o0-q_ni-sentence", "predictions": {"C_sem": "小林", "C_part": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s13-p1-o0-q_ga_give-sentence", "predictions": {"C_sem": "中村", "C_part": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s13-p1-o0-q_ga_recv-sentence", "predictions": {"C_sem": "小林", "C_part": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s13-p1-o1-q_ni-name_or_unk", "predictions": {"C_sem": "中村", "C_part": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s13-p1-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "小林", "C_part": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s13-p1-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "中村", "C_part": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s13-p2-o0-q_ni-name_or_unk", "predictions": {"C_sem": "渡辺", "C_part": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s13-p2-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s13-p2-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "渡辺", "C_part": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s13-p2-o1-q_ni-sentence", "predictions": {"C_sem": "伊藤", "C_part": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s13-p2-o1-q_ga_give-sentence", "predictions": {"C_sem": "渡辺", "C_part": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s13-p2-o1-q_ga_recv-sentence", "predictions": {"C_sem": "伊藤", "C_part": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s13-p3-o0-q_ni-sentence", "predictions": {"C_sem": "木村", "C_part": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s13-p3-o0-q_ga_give-sentence", "predictions": {"C_sem": "斉藤", "C_part": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s13-p3-o0-q_ga_recv-sentence", "predictions": {"C_sem": "木村", "C_part": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s13-p3-o1-q_ni-name_or_unk", "predictions": {"C_sem": "斉藤", "C_part": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s13-p3-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "木村", "C_part": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s13-p3-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "斉藤", "C_part": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s14-p0-o0-q_ni-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s14-p0-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s14-p0-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s14-p0-o1-q_ni-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s14-p0-o1-q_ga_give-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s14-p0-o1-q_ga_recv-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s14-p1-o0-q_ni-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s14-p1-o0-q_ga_give-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s14-p1-o0-q_ga_recv-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s14-p1-o1-q_ni-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s14-p1-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s14-p1-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s14-p2-o0-q_ni-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s14-p2-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s14-p2-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s14-p2-o1-q_ni-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s14-p2-o1-q_ga_give-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s14-p2-o1-q_ga_recv-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s14-p3-o0-q_ni-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s14-p3-o0-q_ga_give-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s14-p3-o0-q_ga_recv-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s14-p3-o1-q_ni-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s14-p3-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s14-p3-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s15-p0-o0-q_ni-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s15-p0-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s15-p0-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
-{"id": "nat-s15-p0-o1-q_ni-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s15-p0-o1-q_ga_give-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s15-p0-o1-q_ga_recv-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
-{"id": "nat-s15-p1-o0-q_ni-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s15-p1-o0-q_ga_give-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s15-p1-o0-q_ga_recv-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
-{"id": "nat-s15-p1-o1-q_ni-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s15-p1-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s15-p1-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
-{"id": "nat-s15-p2-o0-q_ni-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s15-p2-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s15-p2-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
-{"id": "nat-s15-p2-o1-q_ni-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s15-p2-o1-q_ga_give-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s15-p2-o1-q_ga_recv-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
-{"id": "nat-s15-p3-o0-q_ni-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s15-p3-o0-q_ga_give-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s15-p3-o0-q_ga_recv-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
-{"id": "nat-s15-p3-o1-q_ni-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s15-p3-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
-{"id": "nat-s15-p3-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s00-p0-o0-q_ni-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": "佐藤", "C_subj": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s00-p0-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": null, "C_subj": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s00-p0-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "佐藤", "C_part": null, "C_subj": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s00-p0-o1-q_ni-sentence", "predictions": {"C_sem": "佐藤", "C_part": "高橋", "C_subj": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s00-p0-o1-q_ga_give-sentence", "predictions": {"C_sem": "佐藤", "C_part": null, "C_subj": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s00-p0-o1-q_ga_recv-sentence", "predictions": {"C_sem": "高橋", "C_part": null, "C_subj": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s00-p1-o0-q_ni-sentence", "predictions": {"C_sem": "中村", "C_part": "小林", "C_subj": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s00-p1-o0-q_ga_give-sentence", "predictions": {"C_sem": "中村", "C_part": null, "C_subj": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s00-p1-o0-q_ga_recv-sentence", "predictions": {"C_sem": "小林", "C_part": null, "C_subj": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s00-p1-o1-q_ni-name_or_unk", "predictions": {"C_sem": "小林", "C_part": "中村", "C_subj": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s00-p1-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "小林", "C_part": null, "C_subj": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s00-p1-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "中村", "C_part": null, "C_subj": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s00-p2-o0-q_ni-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": "渡辺", "C_subj": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s00-p2-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": null, "C_subj": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s00-p2-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "渡辺", "C_part": null, "C_subj": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s00-p2-o1-q_ni-sentence", "predictions": {"C_sem": "渡辺", "C_part": "伊藤", "C_subj": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s00-p2-o1-q_ga_give-sentence", "predictions": {"C_sem": "渡辺", "C_part": null, "C_subj": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s00-p2-o1-q_ga_recv-sentence", "predictions": {"C_sem": "伊藤", "C_part": null, "C_subj": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s00-p3-o0-q_ni-sentence", "predictions": {"C_sem": "斉藤", "C_part": "木村", "C_subj": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s00-p3-o0-q_ga_give-sentence", "predictions": {"C_sem": "斉藤", "C_part": null, "C_subj": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s00-p3-o0-q_ga_recv-sentence", "predictions": {"C_sem": "木村", "C_part": null, "C_subj": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s00-p3-o1-q_ni-name_or_unk", "predictions": {"C_sem": "木村", "C_part": "斉藤", "C_subj": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s00-p3-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "木村", "C_part": null, "C_subj": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s00-p3-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "斉藤", "C_part": null, "C_subj": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s01-p0-o0-q_ni-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": "佐藤", "C_subj": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s01-p0-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": null, "C_subj": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s01-p0-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "佐藤", "C_part": null, "C_subj": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s01-p0-o1-q_ni-sentence", "predictions": {"C_sem": "佐藤", "C_part": "高橋", "C_subj": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s01-p0-o1-q_ga_give-sentence", "predictions": {"C_sem": "佐藤", "C_part": null, "C_subj": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s01-p0-o1-q_ga_recv-sentence", "predictions": {"C_sem": "高橋", "C_part": null, "C_subj": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s01-p1-o0-q_ni-sentence", "predictions": {"C_sem": "中村", "C_part": "小林", "C_subj": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s01-p1-o0-q_ga_give-sentence", "predictions": {"C_sem": "中村", "C_part": null, "C_subj": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s01-p1-o0-q_ga_recv-sentence", "predictions": {"C_sem": "小林", "C_part": null, "C_subj": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s01-p1-o1-q_ni-name_or_unk", "predictions": {"C_sem": "小林", "C_part": "中村", "C_subj": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s01-p1-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "小林", "C_part": null, "C_subj": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s01-p1-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "中村", "C_part": null, "C_subj": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s01-p2-o0-q_ni-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": "渡辺", "C_subj": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s01-p2-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": null, "C_subj": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s01-p2-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "渡辺", "C_part": null, "C_subj": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s01-p2-o1-q_ni-sentence", "predictions": {"C_sem": "渡辺", "C_part": "伊藤", "C_subj": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s01-p2-o1-q_ga_give-sentence", "predictions": {"C_sem": "渡辺", "C_part": null, "C_subj": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s01-p2-o1-q_ga_recv-sentence", "predictions": {"C_sem": "伊藤", "C_part": null, "C_subj": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s01-p3-o0-q_ni-sentence", "predictions": {"C_sem": "斉藤", "C_part": "木村", "C_subj": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s01-p3-o0-q_ga_give-sentence", "predictions": {"C_sem": "斉藤", "C_part": null, "C_subj": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s01-p3-o0-q_ga_recv-sentence", "predictions": {"C_sem": "木村", "C_part": null, "C_subj": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s01-p3-o1-q_ni-name_or_unk", "predictions": {"C_sem": "木村", "C_part": "斉藤", "C_subj": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s01-p3-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "木村", "C_part": null, "C_subj": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s01-p3-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "斉藤", "C_part": null, "C_subj": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s02-p0-o0-q_ni-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": "佐藤", "C_subj": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s02-p0-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": null, "C_subj": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s02-p0-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "佐藤", "C_part": null, "C_subj": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s02-p0-o1-q_ni-sentence", "predictions": {"C_sem": "佐藤", "C_part": "高橋", "C_subj": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s02-p0-o1-q_ga_give-sentence", "predictions": {"C_sem": "佐藤", "C_part": null, "C_subj": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s02-p0-o1-q_ga_recv-sentence", "predictions": {"C_sem": "高橋", "C_part": null, "C_subj": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s02-p1-o0-q_ni-sentence", "predictions": {"C_sem": "中村", "C_part": "小林", "C_subj": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s02-p1-o0-q_ga_give-sentence", "predictions": {"C_sem": "中村", "C_part": null, "C_subj": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s02-p1-o0-q_ga_recv-sentence", "predictions": {"C_sem": "小林", "C_part": null, "C_subj": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s02-p1-o1-q_ni-name_or_unk", "predictions": {"C_sem": "小林", "C_part": "中村", "C_subj": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s02-p1-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "小林", "C_part": null, "C_subj": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s02-p1-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "中村", "C_part": null, "C_subj": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s02-p2-o0-q_ni-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": "渡辺", "C_subj": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s02-p2-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": null, "C_subj": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s02-p2-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "渡辺", "C_part": null, "C_subj": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s02-p2-o1-q_ni-sentence", "predictions": {"C_sem": "渡辺", "C_part": "伊藤", "C_subj": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s02-p2-o1-q_ga_give-sentence", "predictions": {"C_sem": "渡辺", "C_part": null, "C_subj": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s02-p2-o1-q_ga_recv-sentence", "predictions": {"C_sem": "伊藤", "C_part": null, "C_subj": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s02-p3-o0-q_ni-sentence", "predictions": {"C_sem": "斉藤", "C_part": "木村", "C_subj": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s02-p3-o0-q_ga_give-sentence", "predictions": {"C_sem": "斉藤", "C_part": null, "C_subj": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s02-p3-o0-q_ga_recv-sentence", "predictions": {"C_sem": "木村", "C_part": null, "C_subj": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s02-p3-o1-q_ni-name_or_unk", "predictions": {"C_sem": "木村", "C_part": "斉藤", "C_subj": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s02-p3-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "木村", "C_part": null, "C_subj": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s02-p3-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "斉藤", "C_part": null, "C_subj": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s03-p0-o0-q_ni-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": "佐藤", "C_subj": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s03-p0-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": null, "C_subj": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s03-p0-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "佐藤", "C_part": null, "C_subj": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s03-p0-o1-q_ni-sentence", "predictions": {"C_sem": "佐藤", "C_part": "高橋", "C_subj": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s03-p0-o1-q_ga_give-sentence", "predictions": {"C_sem": "佐藤", "C_part": null, "C_subj": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s03-p0-o1-q_ga_recv-sentence", "predictions": {"C_sem": "高橋", "C_part": null, "C_subj": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s03-p1-o0-q_ni-sentence", "predictions": {"C_sem": "中村", "C_part": "小林", "C_subj": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s03-p1-o0-q_ga_give-sentence", "predictions": {"C_sem": "中村", "C_part": null, "C_subj": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s03-p1-o0-q_ga_recv-sentence", "predictions": {"C_sem": "小林", "C_part": null, "C_subj": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s03-p1-o1-q_ni-name_or_unk", "predictions": {"C_sem": "小林", "C_part": "中村", "C_subj": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s03-p1-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "小林", "C_part": null, "C_subj": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s03-p1-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "中村", "C_part": null, "C_subj": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s03-p2-o0-q_ni-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": "渡辺", "C_subj": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s03-p2-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": null, "C_subj": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s03-p2-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "渡辺", "C_part": null, "C_subj": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s03-p2-o1-q_ni-sentence", "predictions": {"C_sem": "渡辺", "C_part": "伊藤", "C_subj": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s03-p2-o1-q_ga_give-sentence", "predictions": {"C_sem": "渡辺", "C_part": null, "C_subj": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s03-p2-o1-q_ga_recv-sentence", "predictions": {"C_sem": "伊藤", "C_part": null, "C_subj": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s03-p3-o0-q_ni-sentence", "predictions": {"C_sem": "斉藤", "C_part": "木村", "C_subj": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s03-p3-o0-q_ga_give-sentence", "predictions": {"C_sem": "斉藤", "C_part": null, "C_subj": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s03-p3-o0-q_ga_recv-sentence", "predictions": {"C_sem": "木村", "C_part": null, "C_subj": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s03-p3-o1-q_ni-name_or_unk", "predictions": {"C_sem": "木村", "C_part": "斉藤", "C_subj": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s03-p3-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "木村", "C_part": null, "C_subj": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s03-p3-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "斉藤", "C_part": null, "C_subj": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s04-p0-o0-q_ni-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": "佐藤", "C_subj": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s04-p0-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": null, "C_subj": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s04-p0-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "佐藤", "C_part": null, "C_subj": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s04-p0-o1-q_ni-sentence", "predictions": {"C_sem": "佐藤", "C_part": "高橋", "C_subj": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s04-p0-o1-q_ga_give-sentence", "predictions": {"C_sem": "佐藤", "C_part": null, "C_subj": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s04-p0-o1-q_ga_recv-sentence", "predictions": {"C_sem": "高橋", "C_part": null, "C_subj": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s04-p1-o0-q_ni-sentence", "predictions": {"C_sem": "中村", "C_part": "小林", "C_subj": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s04-p1-o0-q_ga_give-sentence", "predictions": {"C_sem": "中村", "C_part": null, "C_subj": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s04-p1-o0-q_ga_recv-sentence", "predictions": {"C_sem": "小林", "C_part": null, "C_subj": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s04-p1-o1-q_ni-name_or_unk", "predictions": {"C_sem": "小林", "C_part": "中村", "C_subj": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s04-p1-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "小林", "C_part": null, "C_subj": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s04-p1-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "中村", "C_part": null, "C_subj": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s04-p2-o0-q_ni-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": "渡辺", "C_subj": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s04-p2-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": null, "C_subj": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s04-p2-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "渡辺", "C_part": null, "C_subj": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s04-p2-o1-q_ni-sentence", "predictions": {"C_sem": "渡辺", "C_part": "伊藤", "C_subj": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s04-p2-o1-q_ga_give-sentence", "predictions": {"C_sem": "渡辺", "C_part": null, "C_subj": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s04-p2-o1-q_ga_recv-sentence", "predictions": {"C_sem": "伊藤", "C_part": null, "C_subj": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s04-p3-o0-q_ni-sentence", "predictions": {"C_sem": "斉藤", "C_part": "木村", "C_subj": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s04-p3-o0-q_ga_give-sentence", "predictions": {"C_sem": "斉藤", "C_part": null, "C_subj": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s04-p3-o0-q_ga_recv-sentence", "predictions": {"C_sem": "木村", "C_part": null, "C_subj": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s04-p3-o1-q_ni-name_or_unk", "predictions": {"C_sem": "木村", "C_part": "斉藤", "C_subj": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s04-p3-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "木村", "C_part": null, "C_subj": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s04-p3-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "斉藤", "C_part": null, "C_subj": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s05-p0-o0-q_ni-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": "佐藤", "C_subj": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s05-p0-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": null, "C_subj": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s05-p0-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "佐藤", "C_part": null, "C_subj": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s05-p0-o1-q_ni-sentence", "predictions": {"C_sem": "佐藤", "C_part": "高橋", "C_subj": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s05-p0-o1-q_ga_give-sentence", "predictions": {"C_sem": "佐藤", "C_part": null, "C_subj": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s05-p0-o1-q_ga_recv-sentence", "predictions": {"C_sem": "高橋", "C_part": null, "C_subj": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s05-p1-o0-q_ni-sentence", "predictions": {"C_sem": "中村", "C_part": "小林", "C_subj": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s05-p1-o0-q_ga_give-sentence", "predictions": {"C_sem": "中村", "C_part": null, "C_subj": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s05-p1-o0-q_ga_recv-sentence", "predictions": {"C_sem": "小林", "C_part": null, "C_subj": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s05-p1-o1-q_ni-name_or_unk", "predictions": {"C_sem": "小林", "C_part": "中村", "C_subj": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s05-p1-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "小林", "C_part": null, "C_subj": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s05-p1-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "中村", "C_part": null, "C_subj": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s05-p2-o0-q_ni-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": "渡辺", "C_subj": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s05-p2-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": null, "C_subj": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s05-p2-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "渡辺", "C_part": null, "C_subj": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s05-p2-o1-q_ni-sentence", "predictions": {"C_sem": "渡辺", "C_part": "伊藤", "C_subj": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s05-p2-o1-q_ga_give-sentence", "predictions": {"C_sem": "渡辺", "C_part": null, "C_subj": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s05-p2-o1-q_ga_recv-sentence", "predictions": {"C_sem": "伊藤", "C_part": null, "C_subj": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s05-p3-o0-q_ni-sentence", "predictions": {"C_sem": "斉藤", "C_part": "木村", "C_subj": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s05-p3-o0-q_ga_give-sentence", "predictions": {"C_sem": "斉藤", "C_part": null, "C_subj": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s05-p3-o0-q_ga_recv-sentence", "predictions": {"C_sem": "木村", "C_part": null, "C_subj": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s05-p3-o1-q_ni-name_or_unk", "predictions": {"C_sem": "木村", "C_part": "斉藤", "C_subj": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s05-p3-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "木村", "C_part": null, "C_subj": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s05-p3-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "斉藤", "C_part": null, "C_subj": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s06-p0-o0-q_ni-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": "佐藤", "C_subj": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s06-p0-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": null, "C_subj": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s06-p0-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "佐藤", "C_part": null, "C_subj": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s06-p0-o1-q_ni-sentence", "predictions": {"C_sem": "佐藤", "C_part": "高橋", "C_subj": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s06-p0-o1-q_ga_give-sentence", "predictions": {"C_sem": "佐藤", "C_part": null, "C_subj": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s06-p0-o1-q_ga_recv-sentence", "predictions": {"C_sem": "高橋", "C_part": null, "C_subj": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s06-p1-o0-q_ni-sentence", "predictions": {"C_sem": "中村", "C_part": "小林", "C_subj": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s06-p1-o0-q_ga_give-sentence", "predictions": {"C_sem": "中村", "C_part": null, "C_subj": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s06-p1-o0-q_ga_recv-sentence", "predictions": {"C_sem": "小林", "C_part": null, "C_subj": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s06-p1-o1-q_ni-name_or_unk", "predictions": {"C_sem": "小林", "C_part": "中村", "C_subj": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s06-p1-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "小林", "C_part": null, "C_subj": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s06-p1-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "中村", "C_part": null, "C_subj": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s06-p2-o0-q_ni-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": "渡辺", "C_subj": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s06-p2-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": null, "C_subj": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s06-p2-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "渡辺", "C_part": null, "C_subj": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s06-p2-o1-q_ni-sentence", "predictions": {"C_sem": "渡辺", "C_part": "伊藤", "C_subj": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s06-p2-o1-q_ga_give-sentence", "predictions": {"C_sem": "渡辺", "C_part": null, "C_subj": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s06-p2-o1-q_ga_recv-sentence", "predictions": {"C_sem": "伊藤", "C_part": null, "C_subj": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s06-p3-o0-q_ni-sentence", "predictions": {"C_sem": "斉藤", "C_part": "木村", "C_subj": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s06-p3-o0-q_ga_give-sentence", "predictions": {"C_sem": "斉藤", "C_part": null, "C_subj": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s06-p3-o0-q_ga_recv-sentence", "predictions": {"C_sem": "木村", "C_part": null, "C_subj": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s06-p3-o1-q_ni-name_or_unk", "predictions": {"C_sem": "木村", "C_part": "斉藤", "C_subj": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s06-p3-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "木村", "C_part": null, "C_subj": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s06-p3-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "斉藤", "C_part": null, "C_subj": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s07-p0-o0-q_ni-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": "佐藤", "C_subj": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s07-p0-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": null, "C_subj": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s07-p0-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "佐藤", "C_part": null, "C_subj": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s07-p0-o1-q_ni-sentence", "predictions": {"C_sem": "佐藤", "C_part": "高橋", "C_subj": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s07-p0-o1-q_ga_give-sentence", "predictions": {"C_sem": "佐藤", "C_part": null, "C_subj": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s07-p0-o1-q_ga_recv-sentence", "predictions": {"C_sem": "高橋", "C_part": null, "C_subj": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s07-p1-o0-q_ni-sentence", "predictions": {"C_sem": "中村", "C_part": "小林", "C_subj": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s07-p1-o0-q_ga_give-sentence", "predictions": {"C_sem": "中村", "C_part": null, "C_subj": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s07-p1-o0-q_ga_recv-sentence", "predictions": {"C_sem": "小林", "C_part": null, "C_subj": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s07-p1-o1-q_ni-name_or_unk", "predictions": {"C_sem": "小林", "C_part": "中村", "C_subj": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s07-p1-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "小林", "C_part": null, "C_subj": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s07-p1-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "中村", "C_part": null, "C_subj": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s07-p2-o0-q_ni-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": "渡辺", "C_subj": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s07-p2-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": null, "C_subj": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s07-p2-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "渡辺", "C_part": null, "C_subj": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s07-p2-o1-q_ni-sentence", "predictions": {"C_sem": "渡辺", "C_part": "伊藤", "C_subj": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s07-p2-o1-q_ga_give-sentence", "predictions": {"C_sem": "渡辺", "C_part": null, "C_subj": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s07-p2-o1-q_ga_recv-sentence", "predictions": {"C_sem": "伊藤", "C_part": null, "C_subj": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s07-p3-o0-q_ni-sentence", "predictions": {"C_sem": "斉藤", "C_part": "木村", "C_subj": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s07-p3-o0-q_ga_give-sentence", "predictions": {"C_sem": "斉藤", "C_part": null, "C_subj": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s07-p3-o0-q_ga_recv-sentence", "predictions": {"C_sem": "木村", "C_part": null, "C_subj": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s07-p3-o1-q_ni-name_or_unk", "predictions": {"C_sem": "木村", "C_part": "斉藤", "C_subj": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s07-p3-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "木村", "C_part": null, "C_subj": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s07-p3-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "斉藤", "C_part": null, "C_subj": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s08-p0-o0-q_ni-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": "佐藤", "C_subj": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s08-p0-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": null, "C_subj": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s08-p0-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "佐藤", "C_part": null, "C_subj": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s08-p0-o1-q_ni-sentence", "predictions": {"C_sem": "佐藤", "C_part": "高橋", "C_subj": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s08-p0-o1-q_ga_give-sentence", "predictions": {"C_sem": "佐藤", "C_part": null, "C_subj": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s08-p0-o1-q_ga_recv-sentence", "predictions": {"C_sem": "高橋", "C_part": null, "C_subj": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s08-p1-o0-q_ni-sentence", "predictions": {"C_sem": "中村", "C_part": "小林", "C_subj": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s08-p1-o0-q_ga_give-sentence", "predictions": {"C_sem": "中村", "C_part": null, "C_subj": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s08-p1-o0-q_ga_recv-sentence", "predictions": {"C_sem": "小林", "C_part": null, "C_subj": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s08-p1-o1-q_ni-name_or_unk", "predictions": {"C_sem": "小林", "C_part": "中村", "C_subj": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s08-p1-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "小林", "C_part": null, "C_subj": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s08-p1-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "中村", "C_part": null, "C_subj": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s08-p2-o0-q_ni-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": "渡辺", "C_subj": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s08-p2-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": null, "C_subj": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s08-p2-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "渡辺", "C_part": null, "C_subj": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s08-p2-o1-q_ni-sentence", "predictions": {"C_sem": "渡辺", "C_part": "伊藤", "C_subj": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s08-p2-o1-q_ga_give-sentence", "predictions": {"C_sem": "渡辺", "C_part": null, "C_subj": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s08-p2-o1-q_ga_recv-sentence", "predictions": {"C_sem": "伊藤", "C_part": null, "C_subj": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s08-p3-o0-q_ni-sentence", "predictions": {"C_sem": "斉藤", "C_part": "木村", "C_subj": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s08-p3-o0-q_ga_give-sentence", "predictions": {"C_sem": "斉藤", "C_part": null, "C_subj": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s08-p3-o0-q_ga_recv-sentence", "predictions": {"C_sem": "木村", "C_part": null, "C_subj": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s08-p3-o1-q_ni-name_or_unk", "predictions": {"C_sem": "木村", "C_part": "斉藤", "C_subj": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s08-p3-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "木村", "C_part": null, "C_subj": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s08-p3-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "斉藤", "C_part": null, "C_subj": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s09-p0-o0-q_ni-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": "佐藤", "C_subj": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s09-p0-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": null, "C_subj": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s09-p0-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "佐藤", "C_part": null, "C_subj": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s09-p0-o1-q_ni-sentence", "predictions": {"C_sem": "佐藤", "C_part": "高橋", "C_subj": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s09-p0-o1-q_ga_give-sentence", "predictions": {"C_sem": "佐藤", "C_part": null, "C_subj": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s09-p0-o1-q_ga_recv-sentence", "predictions": {"C_sem": "高橋", "C_part": null, "C_subj": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s09-p1-o0-q_ni-sentence", "predictions": {"C_sem": "中村", "C_part": "小林", "C_subj": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s09-p1-o0-q_ga_give-sentence", "predictions": {"C_sem": "中村", "C_part": null, "C_subj": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s09-p1-o0-q_ga_recv-sentence", "predictions": {"C_sem": "小林", "C_part": null, "C_subj": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s09-p1-o1-q_ni-name_or_unk", "predictions": {"C_sem": "小林", "C_part": "中村", "C_subj": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s09-p1-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "小林", "C_part": null, "C_subj": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s09-p1-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "中村", "C_part": null, "C_subj": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s09-p2-o0-q_ni-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": "渡辺", "C_subj": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s09-p2-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": null, "C_subj": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s09-p2-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "渡辺", "C_part": null, "C_subj": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s09-p2-o1-q_ni-sentence", "predictions": {"C_sem": "渡辺", "C_part": "伊藤", "C_subj": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s09-p2-o1-q_ga_give-sentence", "predictions": {"C_sem": "渡辺", "C_part": null, "C_subj": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s09-p2-o1-q_ga_recv-sentence", "predictions": {"C_sem": "伊藤", "C_part": null, "C_subj": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s09-p3-o0-q_ni-sentence", "predictions": {"C_sem": "斉藤", "C_part": "木村", "C_subj": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s09-p3-o0-q_ga_give-sentence", "predictions": {"C_sem": "斉藤", "C_part": null, "C_subj": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s09-p3-o0-q_ga_recv-sentence", "predictions": {"C_sem": "木村", "C_part": null, "C_subj": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s09-p3-o1-q_ni-name_or_unk", "predictions": {"C_sem": "木村", "C_part": "斉藤", "C_subj": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s09-p3-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "木村", "C_part": null, "C_subj": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s09-p3-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "斉藤", "C_part": null, "C_subj": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s10-p0-o0-q_ni-name_or_unk", "predictions": {"C_sem": "佐藤", "C_part": "佐藤", "C_subj": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s10-p0-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": null, "C_subj": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s10-p0-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "佐藤", "C_part": null, "C_subj": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s10-p0-o1-q_ni-sentence", "predictions": {"C_sem": "高橋", "C_part": "高橋", "C_subj": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s10-p0-o1-q_ga_give-sentence", "predictions": {"C_sem": "佐藤", "C_part": null, "C_subj": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s10-p0-o1-q_ga_recv-sentence", "predictions": {"C_sem": "高橋", "C_part": null, "C_subj": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s10-p1-o0-q_ni-sentence", "predictions": {"C_sem": "小林", "C_part": "小林", "C_subj": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s10-p1-o0-q_ga_give-sentence", "predictions": {"C_sem": "中村", "C_part": null, "C_subj": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s10-p1-o0-q_ga_recv-sentence", "predictions": {"C_sem": "小林", "C_part": null, "C_subj": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s10-p1-o1-q_ni-name_or_unk", "predictions": {"C_sem": "中村", "C_part": "中村", "C_subj": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s10-p1-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "小林", "C_part": null, "C_subj": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s10-p1-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "中村", "C_part": null, "C_subj": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s10-p2-o0-q_ni-name_or_unk", "predictions": {"C_sem": "渡辺", "C_part": "渡辺", "C_subj": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s10-p2-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": null, "C_subj": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s10-p2-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "渡辺", "C_part": null, "C_subj": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s10-p2-o1-q_ni-sentence", "predictions": {"C_sem": "伊藤", "C_part": "伊藤", "C_subj": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s10-p2-o1-q_ga_give-sentence", "predictions": {"C_sem": "渡辺", "C_part": null, "C_subj": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s10-p2-o1-q_ga_recv-sentence", "predictions": {"C_sem": "伊藤", "C_part": null, "C_subj": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s10-p3-o0-q_ni-sentence", "predictions": {"C_sem": "木村", "C_part": "木村", "C_subj": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s10-p3-o0-q_ga_give-sentence", "predictions": {"C_sem": "斉藤", "C_part": null, "C_subj": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s10-p3-o0-q_ga_recv-sentence", "predictions": {"C_sem": "木村", "C_part": null, "C_subj": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s10-p3-o1-q_ni-name_or_unk", "predictions": {"C_sem": "斉藤", "C_part": "斉藤", "C_subj": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s10-p3-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "木村", "C_part": null, "C_subj": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s10-p3-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "斉藤", "C_part": null, "C_subj": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s11-p0-o0-q_ni-name_or_unk", "predictions": {"C_sem": "佐藤", "C_part": "佐藤", "C_subj": "高橋", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s11-p0-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": null, "C_subj": "高橋", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s11-p0-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "佐藤", "C_part": null, "C_subj": "高橋", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s11-p0-o1-q_ni-sentence", "predictions": {"C_sem": "高橋", "C_part": "高橋", "C_subj": "佐藤", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s11-p0-o1-q_ga_give-sentence", "predictions": {"C_sem": "佐藤", "C_part": null, "C_subj": "佐藤", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s11-p0-o1-q_ga_recv-sentence", "predictions": {"C_sem": "高橋", "C_part": null, "C_subj": "佐藤", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s11-p1-o0-q_ni-sentence", "predictions": {"C_sem": "小林", "C_part": "小林", "C_subj": "中村", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s11-p1-o0-q_ga_give-sentence", "predictions": {"C_sem": "中村", "C_part": null, "C_subj": "中村", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s11-p1-o0-q_ga_recv-sentence", "predictions": {"C_sem": "小林", "C_part": null, "C_subj": "中村", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s11-p1-o1-q_ni-name_or_unk", "predictions": {"C_sem": "中村", "C_part": "中村", "C_subj": "小林", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s11-p1-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "小林", "C_part": null, "C_subj": "小林", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s11-p1-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "中村", "C_part": null, "C_subj": "小林", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s11-p2-o0-q_ni-name_or_unk", "predictions": {"C_sem": "渡辺", "C_part": "渡辺", "C_subj": "伊藤", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s11-p2-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": null, "C_subj": "伊藤", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s11-p2-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "渡辺", "C_part": null, "C_subj": "伊藤", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s11-p2-o1-q_ni-sentence", "predictions": {"C_sem": "伊藤", "C_part": "伊藤", "C_subj": "渡辺", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s11-p2-o1-q_ga_give-sentence", "predictions": {"C_sem": "渡辺", "C_part": null, "C_subj": "渡辺", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s11-p2-o1-q_ga_recv-sentence", "predictions": {"C_sem": "伊藤", "C_part": null, "C_subj": "渡辺", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s11-p3-o0-q_ni-sentence", "predictions": {"C_sem": "木村", "C_part": "木村", "C_subj": "斉藤", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s11-p3-o0-q_ga_give-sentence", "predictions": {"C_sem": "斉藤", "C_part": null, "C_subj": "斉藤", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s11-p3-o0-q_ga_recv-sentence", "predictions": {"C_sem": "木村", "C_part": null, "C_subj": "斉藤", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s11-p3-o1-q_ni-name_or_unk", "predictions": {"C_sem": "斉藤", "C_part": "斉藤", "C_subj": "木村", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s11-p3-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "木村", "C_part": null, "C_subj": "木村", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s11-p3-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "斉藤", "C_part": null, "C_subj": "木村", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s12-p0-o0-q_ni-name_or_unk", "predictions": {"C_sem": "佐藤", "C_part": "佐藤", "C_subj": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s12-p0-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": null, "C_subj": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s12-p0-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "佐藤", "C_part": null, "C_subj": "高橋", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s12-p0-o1-q_ni-sentence", "predictions": {"C_sem": "高橋", "C_part": "高橋", "C_subj": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s12-p0-o1-q_ga_give-sentence", "predictions": {"C_sem": "佐藤", "C_part": null, "C_subj": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s12-p0-o1-q_ga_recv-sentence", "predictions": {"C_sem": "高橋", "C_part": null, "C_subj": "佐藤", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s12-p1-o0-q_ni-sentence", "predictions": {"C_sem": "小林", "C_part": "小林", "C_subj": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s12-p1-o0-q_ga_give-sentence", "predictions": {"C_sem": "中村", "C_part": null, "C_subj": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s12-p1-o0-q_ga_recv-sentence", "predictions": {"C_sem": "小林", "C_part": null, "C_subj": "中村", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s12-p1-o1-q_ni-name_or_unk", "predictions": {"C_sem": "中村", "C_part": "中村", "C_subj": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s12-p1-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "小林", "C_part": null, "C_subj": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s12-p1-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "中村", "C_part": null, "C_subj": "小林", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s12-p2-o0-q_ni-name_or_unk", "predictions": {"C_sem": "渡辺", "C_part": "渡辺", "C_subj": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s12-p2-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": null, "C_subj": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s12-p2-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "渡辺", "C_part": null, "C_subj": "伊藤", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s12-p2-o1-q_ni-sentence", "predictions": {"C_sem": "伊藤", "C_part": "伊藤", "C_subj": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s12-p2-o1-q_ga_give-sentence", "predictions": {"C_sem": "渡辺", "C_part": null, "C_subj": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s12-p2-o1-q_ga_recv-sentence", "predictions": {"C_sem": "伊藤", "C_part": null, "C_subj": "渡辺", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s12-p3-o0-q_ni-sentence", "predictions": {"C_sem": "木村", "C_part": "木村", "C_subj": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s12-p3-o0-q_ga_give-sentence", "predictions": {"C_sem": "斉藤", "C_part": null, "C_subj": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s12-p3-o0-q_ga_recv-sentence", "predictions": {"C_sem": "木村", "C_part": null, "C_subj": "斉藤", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s12-p3-o1-q_ni-name_or_unk", "predictions": {"C_sem": "斉藤", "C_part": "斉藤", "C_subj": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s12-p3-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "木村", "C_part": null, "C_subj": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s12-p3-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "斉藤", "C_part": null, "C_subj": "木村", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s13-p0-o0-q_ni-name_or_unk", "predictions": {"C_sem": "佐藤", "C_part": "佐藤", "C_subj": "高橋", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s13-p0-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "高橋", "C_part": null, "C_subj": "高橋", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s13-p0-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "佐藤", "C_part": null, "C_subj": "高橋", "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s13-p0-o1-q_ni-sentence", "predictions": {"C_sem": "高橋", "C_part": "高橋", "C_subj": "佐藤", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s13-p0-o1-q_ga_give-sentence", "predictions": {"C_sem": "佐藤", "C_part": null, "C_subj": "佐藤", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s13-p0-o1-q_ga_recv-sentence", "predictions": {"C_sem": "高橋", "C_part": null, "C_subj": "佐藤", "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s13-p1-o0-q_ni-sentence", "predictions": {"C_sem": "小林", "C_part": "小林", "C_subj": "中村", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s13-p1-o0-q_ga_give-sentence", "predictions": {"C_sem": "中村", "C_part": null, "C_subj": "中村", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s13-p1-o0-q_ga_recv-sentence", "predictions": {"C_sem": "小林", "C_part": null, "C_subj": "中村", "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s13-p1-o1-q_ni-name_or_unk", "predictions": {"C_sem": "中村", "C_part": "中村", "C_subj": "小林", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s13-p1-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "小林", "C_part": null, "C_subj": "小林", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s13-p1-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "中村", "C_part": null, "C_subj": "小林", "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s13-p2-o0-q_ni-name_or_unk", "predictions": {"C_sem": "渡辺", "C_part": "渡辺", "C_subj": "伊藤", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s13-p2-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "伊藤", "C_part": null, "C_subj": "伊藤", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s13-p2-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "渡辺", "C_part": null, "C_subj": "伊藤", "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s13-p2-o1-q_ni-sentence", "predictions": {"C_sem": "伊藤", "C_part": "伊藤", "C_subj": "渡辺", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s13-p2-o1-q_ga_give-sentence", "predictions": {"C_sem": "渡辺", "C_part": null, "C_subj": "渡辺", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s13-p2-o1-q_ga_recv-sentence", "predictions": {"C_sem": "伊藤", "C_part": null, "C_subj": "渡辺", "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s13-p3-o0-q_ni-sentence", "predictions": {"C_sem": "木村", "C_part": "木村", "C_subj": "斉藤", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s13-p3-o0-q_ga_give-sentence", "predictions": {"C_sem": "斉藤", "C_part": null, "C_subj": "斉藤", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s13-p3-o0-q_ga_recv-sentence", "predictions": {"C_sem": "木村", "C_part": null, "C_subj": "斉藤", "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s13-p3-o1-q_ni-name_or_unk", "predictions": {"C_sem": "斉藤", "C_part": "斉藤", "C_subj": "木村", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s13-p3-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "木村", "C_part": null, "C_subj": "木村", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s13-p3-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "斉藤", "C_part": null, "C_subj": "木村", "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s14-p0-o0-q_ni-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s14-p0-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s14-p0-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s14-p0-o1-q_ni-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s14-p0-o1-q_ga_give-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s14-p0-o1-q_ga_recv-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s14-p1-o0-q_ni-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s14-p1-o0-q_ga_give-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s14-p1-o0-q_ga_recv-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s14-p1-o1-q_ni-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s14-p1-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s14-p1-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s14-p2-o0-q_ni-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s14-p2-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s14-p2-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s14-p2-o1-q_ni-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s14-p2-o1-q_ga_give-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s14-p2-o1-q_ga_recv-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s14-p3-o0-q_ni-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s14-p3-o0-q_ga_give-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s14-p3-o0-q_ga_recv-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s14-p3-o1-q_ni-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s14-p3-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s14-p3-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s15-p0-o0-q_ni-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s15-p0-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s15-p0-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "高橋", "C_last_mention": "佐藤"}}
+{"id": "nat-s15-p0-o1-q_ni-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s15-p0-o1-q_ga_give-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s15-p0-o1-q_ga_recv-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "佐藤", "C_last_mention": "高橋"}}
+{"id": "nat-s15-p1-o0-q_ni-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s15-p1-o0-q_ga_give-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s15-p1-o0-q_ga_recv-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "中村", "C_last_mention": "小林"}}
+{"id": "nat-s15-p1-o1-q_ni-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s15-p1-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s15-p1-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "小林", "C_last_mention": "中村"}}
+{"id": "nat-s15-p2-o0-q_ni-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s15-p2-o0-q_ga_give-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s15-p2-o0-q_ga_recv-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "伊藤", "C_last_mention": "渡辺"}}
+{"id": "nat-s15-p2-o1-q_ni-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s15-p2-o1-q_ga_give-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s15-p2-o1-q_ga_recv-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "渡辺", "C_last_mention": "伊藤"}}
+{"id": "nat-s15-p3-o0-q_ni-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s15-p3-o0-q_ga_give-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s15-p3-o0-q_ga_recv-sentence", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "斉藤", "C_last_mention": "木村"}}
+{"id": "nat-s15-p3-o1-q_ni-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s15-p3-o1-q_ga_give-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}
+{"id": "nat-s15-p3-o1-q_ga_recv-name_or_unk", "predictions": {"C_sem": "unknown", "C_part": null, "C_subj": null, "C_first_mention": "木村", "C_last_mention": "斉藤"}}

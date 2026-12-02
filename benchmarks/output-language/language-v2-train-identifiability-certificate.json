@@ -1,0 +1,206 @@
+{
+ "status": "確定",
+ "mode": "train",
+ "n_items": 1764,
+ "min_diff_required": 64,
+ "min_diff_observed": 207,
+ "sem_vs_competitors": {
+  "C_context_lang": 1176,
+  "C_inst_lang": 1176,
+  "C_part": 207,
+  "C_other_entity": 1764,
+  "C_always_ja": 1176,
+  "C_always_en": 1176,
+  "C_always_zh": 1176
+ },
+ "pair_differ": {
+  "C_sem|C_context_lang": 1176,
+  "C_sem|C_inst_lang": 1176,
+  "C_sem|C_part": 207,
+  "C_sem|C_other_entity": 1764,
+  "C_sem|C_always_ja": 1176,
+  "C_sem|C_always_en": 1176,
+  "C_sem|C_always_zh": 1176,
+  "C_context_lang|C_inst_lang": 1176,
+  "C_context_lang|C_part": 303,
+  "C_context_lang|C_other_entity": 1764,
+  "C_context_lang|C_always_ja": 1080,
+  "C_context_lang|C_always_en": 1224,
+  "C_context_lang|C_always_zh": 1224,
+  "C_inst_lang|C_part": 303,
+  "C_inst_lang|C_other_entity": 1764,
+  "C_inst_lang|C_always_ja": 1176,
+  "C_inst_lang|C_always_en": 1176,
+  "C_inst_lang|C_always_zh": 1176,
+  "C_part|C_other_entity": 171,
+  "C_part|C_always_ja": 303,
+  "C_part|C_always_en": 303,
+  "C_part|C_always_zh": 303,
+  "C_other_entity|C_always_ja": 1764,
+  "C_other_entity|C_always_en": 1764,
+  "C_other_entity|C_always_zh": 1764,
+  "C_always_ja|C_always_en": 1764,
+  "C_always_ja|C_always_zh": 1764,
+  "C_always_en|C_always_zh": 1764
+ },
+ "pair_both_defined": {
+  "C_sem|C_context_lang": 1764,
+  "C_sem|C_inst_lang": 1764,
+  "C_sem|C_part": 351,
+  "C_sem|C_other_entity": 1764,
+  "C_sem|C_always_ja": 1764,
+  "C_sem|C_always_en": 1764,
+  "C_sem|C_always_zh": 1764,
+  "C_context_lang|C_inst_lang": 1764,
+  "C_context_lang|C_part": 351,
+  "C_context_lang|C_other_entity": 1764,
+  "C_context_lang|C_always_ja": 1764,
+  "C_context_lang|C_always_en": 1764,
+  "C_context_lang|C_always_zh": 1764,
+  "C_inst_lang|C_part": 351,
+  "C_inst_lang|C_other_entity": 1764,
+  "C_inst_lang|C_always_ja": 1764,
+  "C_inst_lang|C_always_en": 1764,
+  "C_inst_lang|C_always_zh": 1764,
+  "C_part|C_other_entity": 351,
+  "C_part|C_always_ja": 351,
+  "C_part|C_always_en": 351,
+  "C_part|C_always_zh": 351,
+  "C_other_entity|C_always_ja": 1764,
+  "C_other_entity|C_always_en": 1764,
+  "C_other_entity|C_always_zh": 1764,
+  "C_always_ja|C_always_en": 1764,
+  "C_always_ja|C_always_zh": 1764,
+  "C_always_en|C_always_zh": 1764
+ },
+ "equivalence_classes": [
+  [
+   "C_always_en"
+  ],
+  [
+   "C_always_ja"
+  ],
+  [
+   "C_always_zh"
+  ],
+  [
+   "C_context_lang"
+  ],
+  [
+   "C_inst_lang"
+  ],
+  [
+   "C_other_entity"
+  ],
+  [
+   "C_part"
+  ],
+  [
+   "C_sem"
+  ]
+ ],
+ "residuals": [],
+ "certificate": {
+  "coordinate": "train_all",
+  "digests": {
+   "identifiability_table": {
+    "digest": "cef7d36e491d72fee5280038a9ad82bc512d2fa8be1a600001be4ae08894b525",
+    "scope": {
+     "cross_language": "sha256"
+    }
+   }
+  },
+  "evidence": {
+   "n_items": 1764,
+   "mode": "train",
+   "min_diff": 64,
+   "defined_counts": {
+    "C_sem": 1764,
+    "C_context_lang": 1764,
+    "C_inst_lang": 1764,
+    "C_part": 351,
+    "C_other_entity": 1764,
+    "C_always_ja": 1764,
+    "C_always_en": 1764,
+    "C_always_zh": 1764
+   },
+   "sem_vs_competitors": {
+    "C_context_lang": 1176,
+    "C_inst_lang": 1176,
+    "C_part": 207,
+    "C_other_entity": 1764,
+    "C_always_ja": 1176,
+    "C_always_en": 1176,
+    "C_always_zh": 1176
+   },
+   "pair_differ": {
+    "C_sem|C_context_lang": 1176,
+    "C_sem|C_inst_lang": 1176,
+    "C_sem|C_part": 207,
+    "C_sem|C_other_entity": 1764,
+    "C_sem|C_always_ja": 1176,
+    "C_sem|C_always_en": 1176,
+    "C_sem|C_always_zh": 1176,
+    "C_context_lang|C_inst_lang": 1176,
+    "C_context_lang|C_part": 303,
+    "C_context_lang|C_other_entity": 1764,
+    "C_context_lang|C_always_ja": 1080,
+    "C_context_lang|C_always_en": 1224,
+    "C_context_lang|C_always_zh": 1224,
+    "C_inst_lang|C_part": 303,
+    "C_inst_lang|C_other_entity": 1764,
+    "C_inst_lang|C_always_ja": 1176,
+    "C_inst_lang|C_always_en": 1176,
+    "C_inst_lang|C_always_zh": 1176,
+    "C_part|C_other_entity": 171,
+    "C_part|C_always_ja": 303,
+    "C_part|C_always_en": 303,
+    "C_part|C_always_zh": 303,
+    "C_other_entity|C_always_ja": 1764,
+    "C_other_entity|C_always_en": 1764,
+    "C_other_entity|C_always_zh": 1764,
+    "C_always_ja|C_always_en": 1764,
+    "C_always_ja|C_always_zh": 1764,
+    "C_always_en|C_always_zh": 1764
+   },
+   "equivalence_classes": [
+    [
+     "C_always_en"
+    ],
+    [
+     "C_always_ja"
+    ],
+    [
+     "C_always_zh"
+    ],
+    [
+     "C_context_lang"
+    ],
+    [
+     "C_inst_lang"
+    ],
+    [
+     "C_other_entity"
+    ],
+    [
+     "C_part"
+    ],
+    [
+     "C_sem"
+    ]
+   ]
+  },
+  "observations": [
+   "mode=train",
+   "semantic=C_sem",
+   "min_diff=64"
+  ],
+  "residuals": [],
+  "rule_revision": "identifiability-precheck-v1",
+  "source": {
+   "identity": "output-language-v2-train",
+   "revision": "v2"
+  }
+ },
+ "certificate_sha256": "fc247be64efcb5d7c8659897da147a15493ef80bbd8bc456616b05143be47df8"
+}

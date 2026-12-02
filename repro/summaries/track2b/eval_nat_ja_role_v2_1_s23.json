@@ -1,0 +1,180 @@
+{
+  "model": "Qwen/Qwen3-4B@1cfa9a7208912126459214e8b04321603b3df60c",
+  "adapter": "qwen3-4b-role-v2_1-s23/adapter",
+  "n_items": 384,
+  "overall_acc": 0.9479,
+  "limit_hits": 0,
+  "unresolved": 3,
+  "by_suite": {
+    "N1_ni_giver_active": {
+      "n": 96,
+      "acc": 0.9062,
+      "unresolved": 0,
+      "limit_hits": 0,
+      "ni_only_acc": 0.7188
+    },
+    "N2_ni_agent_passive": {
+      "n": 144,
+      "acc": 0.9514,
+      "unresolved": 3,
+      "limit_hits": 0,
+      "ni_only_acc": 0.8542
+    },
+    "N3_wa_ga_scrambling": {
+      "n": 96,
+      "acc": 0.9583,
+      "unresolved": 0,
+      "limit_hits": 0,
+      "ni_only_acc": 0.9688
+    },
+    "N4_abstention": {
+      "n": 48,
+      "acc": 1.0,
+      "unresolved": 0,
+      "limit_hits": 0,
+      "ni_only_acc": 1.0
+    }
+  },
+  "by_format": {
+    "name_or_unk": {
+      "n": 192,
+      "acc": 0.974,
+      "unresolved": 0,
+      "sentence_like_rate": 0.0
+    },
+    "sentence": {
+      "n": 192,
+      "acc": 0.9219,
+      "unresolved": 3,
+      "sentence_like_rate": 1.0
+    }
+  },
+  "ledger": {
+    "status": "確定",
+    "epistemic_update": "Supported",
+    "n_items": 384,
+    "unresolved": 3,
+    "no_candidate_match": 4,
+    "limit_hits": 0,
+    "remaining": [
+      "C_sem"
+    ],
+    "candidate_accuracy": {
+      "C_sem": 0.9479,
+      "C_part": 0.3929,
+      "C_subj": 0.375,
+      "C_first_mention": 0.362,
+      "C_last_mention": 0.5026
+    },
+    "candidate_matches": {
+      "C_sem": 364,
+      "C_part": 44,
+      "C_subj": 126,
+      "C_first_mention": 139,
+      "C_last_mention": 193
+    },
+    "candidate_defined": {
+      "C_sem": 384,
+      "C_part": 112,
+      "C_subj": 336,
+      "C_first_mention": 384,
+      "C_last_mention": 384
+    },
+    "pairs": {
+      "C_sem|C_part": {
+        "differ": 80,
+        "C_sem": 64,
+        "C_part": 13,
+        "neither": 3,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+      },
+      "C_sem|C_subj": {
+        "differ": 224,
+        "C_sem": 205,
+        "C_subj": 15,
+        "neither": 4,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+      },
+      "C_sem|C_first_mention": {
+        "differ": 256,
+        "C_sem": 239,
+        "C_first_mention": 14,
+        "neither": 3,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+      },
+      "C_sem|C_last_mention": {
+        "differ": 176,
+        "C_sem": 173,
+        "C_last_mention": 2,
+        "neither": 1,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+      },
+      "C_part|C_subj": {
+        "differ": 32,
+        "C_part": 31,
+        "C_subj": 1,
+        "neither": 0,
+        "sign_test_p": 0.0,
+        "a_beats_b": true,
+        "b_beats_a": false
+      },
+      "C_part|C_first_mention": {
+        "differ": 16,
+        "C_part": 16,
+        "C_first_mention": 0,
+        "neither": 0,
+        "sign_test_p": 3.1e-05,
+        "a_beats_b": true,
+        "b_beats_a": false
+      },
+      "C_part|C_last_mention": {
+        "differ": 96,
+        "C_part": 28,
+        "C_last_mention": 65,
+        "neither": 3,
+        "sign_test_p": 0.000158,
+        "a_beats_b": false,
+        "b_beats_a": false
+      },
+      "C_subj|C_first_mention": {
+        "differ": 48,
+        "C_subj": 17,
+        "C_first_mention": 30,
+        "neither": 1,
+        "sign_test_p": 0.078941,
+        "a_beats_b": false,
+        "b_beats_a": false
+      },
+      "C_subj|C_last_mention": {
+        "differ": 288,
+        "C_subj": 109,
+        "C_last_mention": 176,
+        "neither": 3,
+        "sign_test_p": 8.6e-05,
+        "a_beats_b": false,
+        "b_beats_a": false
+      },
+      "C_first_mention|C_last_mention": {
+        "differ": 384,
+        "C_first_mention": 139,
+        "C_last_mention": 193,
+        "neither": 52,
+        "sign_test_p": 0.003565,
+        "a_beats_b": false,
+        "b_beats_a": false
+      }
+    },
+    "residuals": [
+      "unresolved_answers:3"
+    ]
+  },
+  "seconds": 16.1
+}

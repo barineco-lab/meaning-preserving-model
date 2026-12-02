@@ -16,7 +16,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[1]
-DEFAULT_INPUT_DIR = REPO_ROOT / "benchmarks" / "anchor-and-counterfactual"
+DEFAULT_INPUT_DIR = REPO_ROOT / "benchmarks" / "anchor-and-counterfactual" / "v2"
 sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(HERE))
 
@@ -38,6 +38,11 @@ from train_role_v2 import (  # noqa: E402
 def train_anchor(args) -> None:
     in_dir = args.input_dir
     gates = json.loads((in_dir / "s3_identifiability_gates.json").read_text())
+    for key in ("train_anchor", "train_cf", "train_fp", "train_tone"):
+        if key in gates:
+            assert gates[key]["status"] == STATUS_CONFIRMED, f"Gate {key} failed: {gates[key].get('residuals')}"
+            eq = gates[key].get("equivalence_classes", [])
+            assert eq and all(len(c) == 1 for c in eq), f"Degenerate equivalence classes for {key}: {eq}"
     assert gates["train_anchor"]["status"] == STATUS_CONFIRMED
     random.seed(args.seed)
     torch.manual_seed(args.seed)
