@@ -1,4 +1,4 @@
-"""Mechanical adapter card generator from verified residual ledgers and SHA-256 hashes."""
+"""Generate Markdown Adapter Cards from residual ledgers and SHA-256 digests."""
 from __future__ import annotations
 
 import hashlib
@@ -34,7 +34,7 @@ def render_adapter_card(
     weight_hashes: dict[str, str],
     extra_notes: list[str] | None = None,
 ) -> str:
-    """Render a Markdown adapter card directly from verified JSON artifacts."""
+    """Render a Markdown Adapter Card from residual ledger and digest data."""
     dist = multi_seed_ledger.get("sem_acc_distribution") or {}
     per_seed_acc = multi_seed_ledger.get("per_seed_sem_acc") or {}
     per_seed_rem = multi_seed_ledger.get("per_seed_remaining") or {}
@@ -45,7 +45,7 @@ def render_adapter_card(
     lines = [
         f"# Adapter Card: {name}",
         "",
-        "この文書は、実行結果の残余記録と重みファイルの SHA-256 ダイジェストから機械的に生成した公開用の記録です。",
+        "実行結果の残余記録と重みファイルの SHA-256 ダイジェストをまとめた Adapter Card です。",
         "",
         "## 基本構成",
         "",
@@ -74,15 +74,17 @@ def render_adapter_card(
         "",
         "## 棄却された表層候補と開いている残余",
         "",
-        "棄却された表層候補の一覧は次のとおりです。",
+        "### 棄却された表層候補",
         "",
         "```text",
         ", ".join(eliminated_rules) if eliminated_rules else "なし",
         "```",
         "",
+        "### 開いている残余",
+        "",
         "- 開いている残余: " + (", ".join(open_residuals) if open_residuals else "なし"),
         "",
-        "## 配布ファイルの SHA-256",
+        "## 収録ファイルの SHA-256",
         "",
         "| ファイル名 | SHA-256 |",
         "|---|---|",
