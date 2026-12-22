@@ -123,12 +123,15 @@ def derive_theta(pc_runs: list[dict], nc_runs: list[dict], U: int, cmp: dict) ->
 
 
 def acquired(v: dict, th: dict) -> bool:
-    ok = v["O1"] < th["theta1"]
-    if not th["theta2_empty"]:
-        ok = ok and v["O2"] > th["theta2"]
-    if not th["theta3_empty"]:
-        ok = ok and v["O3"] > th["theta3"]
-    return bool(ok)
+    if th.get("theta1_empty") or th.get("theta2_empty") or th.get("theta3_empty"):
+        return False
+    for key in ("O1", "O2", "O3"):
+        if not math.isfinite(v[key]):
+            return False
+    for key in ("theta1", "theta2", "theta3"):
+        if not math.isfinite(th[key]):
+            return False
+    return bool(v["O1"] < th["theta1"] and v["O2"] > th["theta2"] and v["O3"] > th["theta3"])
 
 
 def pc_hold_runs(pc_runs: list[dict], th: dict, U: int) -> list[int]:
@@ -148,7 +151,16 @@ def derivation_hold(pc_runs: list[dict], theta: dict, U: int) -> dict:
     for t, y in TARGETS:
         th = theta[target_key(t, y)]
         bad = pc_hold_runs(pc_runs, th, U)
-        out[target_key(t, y)] = dict(hold=bool(bad or th["theta1_empty"]), pc_below_runs=bad, theta1_empty=th["theta1_empty"])
+        t1e = bool(th["theta1_empty"])
+        t2e = bool(th["theta2_empty"])
+        t3e = bool(th["theta3_empty"])
+        out[target_key(t, y)] = dict(
+            hold=bool(bad or t1e or t2e or t3e),
+            pc_below_runs=bad,
+            theta1_empty=t1e,
+            theta2_empty=t2e,
+            theta3_empty=t3e,
+        )
     return out
 
 
@@ -188,6 +200,8 @@ def m1_state(flags: list[dict]) -> dict:
 
 
 def m0_state(flags: list[dict]) -> dict:
+    if not flags:
+        return dict(state="入力が空", n_satisfied=0, transitions=False, false_transition_upper=None)
     n = sum(f["transition"] for f in flags)
     state = "A" if n == len(flags) else ("P" if n >= 1 else "N")
     upper = 1 - 0.05 ** (1 / len(flags)) if n == 0 else None

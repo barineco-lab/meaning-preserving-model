@@ -207,8 +207,12 @@ def run_one(cfg: RunConfig, data: dict | None = None, scorer=None) -> dict:
     # 評価用の問いへの出力 ( 正解は読まない )
     if cfg.eval_prefix_path and info["status"] == "complete":
         with ph.phase("predict"):
-            with open(cfg.eval_prefix_path) as f:
-                pf = json.load(f)
+            if token is not None:
+                prefix_name = f"prefix_g{cfg.gen_seed}"
+                pf = token.bound_json(prefix_name, expected_path=cfg.eval_prefix_path)
+            else:
+                with open(cfg.eval_prefix_path) as f:
+                    pf = json.load(f)
             out = PR.predict_prefixes(model, pf["prefixes"])
             out_path = os.path.join(cfg.work_dir, "outputs", f"{cfg.run_id()}.json")
             os.makedirs(os.path.dirname(out_path), exist_ok=True)

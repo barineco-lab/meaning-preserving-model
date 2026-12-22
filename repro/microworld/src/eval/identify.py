@@ -46,7 +46,7 @@ def criteria(task: str, res: dict, fe, members: dict, s2: dict | None, sem_ok: f
     c = 1 / K
     cnt = collections.Counter(it.ans for it in marked)
     modal = max(cnt.values()) / n
-    g0 = RD.G0[task] if not (task == "excl" and False) else 1 / 4
+    g0 = RD.G0[task]
     out = dict(n=n, n_groups=ng, K=K, chance=c, modal_rate=modal, modal_limit=c + RD.wbin(c, n), g0=g0)
     out["non_degenerate"] = bool(modal <= out["modal_limit"])
     lim_m = 0.5 + RD.wbin(0.5, n)
@@ -56,8 +56,9 @@ def criteria(task: str, res: dict, fe, members: dict, s2: dict | None, sem_ok: f
     for k in ("B0", "B1"):
         bound[k] = dict(m=res[k]["m"], g=res[k]["g"], ok=bool(res[k]["m"] <= lim_m and res[k]["g"] <= lim_g))
     if "B1X" in res:
-        ex = res["B1X"]["m"] > lim_m or res["B1X"]["g"] > lim_g
-        bound["B1X"] = dict(m=res["B1X"]["m"], g=res["B1X"]["g"], exempt=bool(ex), ok=bool(ex or (res["B1X"]["m"] <= lim_m and res["B1X"]["g"] <= lim_g)))
+        within = bool(res["B1X"]["m"] <= lim_m and res["B1X"]["g"] <= lim_g)
+        exempt = bool(b1x_exempt)
+        bound["B1X"] = dict(m=res["B1X"]["m"], g=res["B1X"]["g"], exempt=exempt, ok=bool(exempt or within))
     if s2 is not None:
         lim_s2 = c + RD.wbin(c, n)
         bound["S2"] = dict(m=s2["best_m"], g=s2["best_g"], limit_m=lim_s2, ok=bool(s2["best_m"] <= lim_s2 and s2["best_g"] <= lim_g))

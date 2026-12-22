@@ -51,6 +51,7 @@ from .distributions import (
     ANS_TO_ID,
     TASKS,
     TASK_TO_ID,
+    compute_testbed_eval_sha256,
     meaning_network_answer_id,
     sample_item_v2,
     semantic_state,
@@ -63,8 +64,24 @@ if str(REPO_ROOT) not in sys.path:
 
 from toolkit.identifiability import (  # noqa: E402
     Certificate,
-    canonical_json_bytes,
+    Checked,
+    CrossLanguage,
+    DEFAULT_RULE_TABLE,
+    Expected,
+    Mismatch,
+    ProjectionDigest,
+    ResidualSet,
+    SourceRef,
+    admit_certificate,
+    canonical_residuals,
+    certificate_to_wire,
+    format_mismatch,
+    from_json_value,
     sha256_canonical,
+    stringify_evidence,
+    to_json_value,
+    verify_certificate_file,
+    write_certificate_file,
 )
 
 ANS_TOKEN_IDS = [V.ID[a] for a in ANS_LIST]
@@ -135,7 +152,11 @@ def _doc_and_meta(rng: random.Random, task: str, stage: str) -> tuple[list[int],
     st = semantic_state(it)
     doc_ids = [V.ID[V.BOS]] + V.encode(it.doc()) + [V.ID[V.EOS]]
     q_end_idx = it.case.q_end + 1  # +1 for BOS; logits at q_end_idx predict answer token at q_end_idx + 1
-    assert doc_ids[q_end_idx + 1] == ANS_TOKEN_IDS[st["answer_id"]]
+    if doc_ids[q_end_idx + 1] != ANS_TOKEN_IDS[st["answer_id"]]:
+        raise ValueError(
+            f"Document answer token mismatch at {q_end_idx + 1}: "
+            f"got {doc_ids[q_end_idx + 1]}, expected {ANS_TOKEN_IDS[st['answer_id']]}"
+        )
     return doc_ids, q_end_idx, st
 
 
@@ -233,7 +254,8 @@ def train_localized_model(
     ans_weight: float = 1.0,
 ) -> tuple[LocalizedDepthLM, dict[str, Any]]:
     """Train `LocalizedDepthLM` under `lm_only`, `probe_aux`, or `causal_loc`."""
-    assert arm in ("lm_only", "probe_aux", "causal_loc")
+    if arm not in ("lm_only", "probe_aux", "causal_loc"):
+        raise ValueError(f"Unsupported localization training arm: {arm!r}")
     set_default_device(device)
     model = LocalizedDepthLM(n_layers=5, d=D, seed=seed).to(device)
     opt = torch.optim.Adam(model.parameters(), lr=lr, betas=(0.9, 0.98), eps=1e-8)
@@ -524,19 +546,6 @@ def eval_linear_probes_vs_surface(
     return {k: round(float(v), 4) for k, v in out.items()}
 
 
-def _stringify_tree(obj: Any) -> Any:
-    """Convert all ints/floats to canonical strings for Rust `neco-quotient-encoding` parity."""
-    if obj is None or isinstance(obj, bool) or isinstance(obj, str):
-        return obj
-    if isinstance(obj, (int, float)):
-        return str(obj)
-    if isinstance(obj, (list, tuple)):
-        return [_stringify_tree(v) for v in obj]
-    if isinstance(obj, dict):
-        return {str(k): _stringify_tree(v) for k, v in obj.items()}
-    return str(obj)
-
-
 def emit_neco_quotient_certificate(
     rule_revision: str,
     source_identity: str,
@@ -547,27 +556,50 @@ def emit_neco_quotient_certificate(
     residuals: list[str],
     out_path: Path,
 ) -> tuple[dict[str, Any], str]:
-    """Write a canonical zero-whitespace CertificateWire JSON verified identically in Python & Rust."""
-    ev_str = _stringify_tree(evidence)
-    ev_sha = sha256_canonical(ev_str)
+    """Write a canonical zero-whitespace CertificateWire JSON verified via neco-quotient admit."""
+    ev_str = stringify_evidence(evidence)
+    ev_val = to_json_value(ev_str)
+    ev_sha = sha256_canonical(ev_val)
+    obs_tuple = tuple(observations)
+    res_tuple = tuple(canonical_residuals(residuals))
+    source_ref = SourceRef(identity=source_identity, revision=source_revision)
     cert = Certificate(
         rule_revision=rule_revision,
-        source={"identity": source_identity, "revision": source_revision},
+        source=source_ref,
         coordinate=coordinate,
-        observations=observations,
+        observations=obs_tuple,
         digests={
-            "evidence": {
-                "digest": ev_sha,
-                "scope": {"cross_language": "sha256"},
-            }
+            "evidence": ProjectionDigest(
+                digest=ev_sha,
+                scope=CrossLanguage("sha256"),
+            )
         },
-        residuals=residuals,
-        evidence=ev_str,
+        residuals=ResidualSet(res_tuple),
+        evidence=ev_val,
     )
-    wire_bytes = canonical_json_bytes(cert.normalized())
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_bytes(wire_bytes)
-    return cert.normalized(), cert.sha256()
+    expected = Expected(
+        rule_revision=rule_revision,
+        source=source_ref,
+        coordinate=coordinate,
+        observations=obs_tuple,
+        residuals=ResidualSet(res_tuple),
+    )
+    admitted = admit_certificate(cert, expected, provenance=str(out_path), table=DEFAULT_RULE_TABLE)
+    if isinstance(admitted, Mismatch):
+        raise RuntimeError(format_mismatch(admitted))
+    if not isinstance(admitted, Checked):
+        raise RuntimeError(f"Unexpected admission result: {admitted!r}")
+
+    cert_sha = write_certificate_file(cert, out_path)
+    verified, disk_sha = verify_certificate_file(out_path, expected, table=DEFAULT_RULE_TABLE)
+    if isinstance(verified, Mismatch):
+        raise RuntimeError(format_mismatch(verified))
+    if disk_sha != cert_sha:
+        raise RuntimeError(f"Certificate SHA-256 mismatch on disk: {disk_sha} != {cert_sha}")
+
+    wire_val = certificate_to_wire(cert).to_value()
+    wire_dict = from_json_value(wire_val.value)
+    return wire_dict, cert_sha
 
 
 def _h1_word_worker(args_tuple: tuple) -> dict[str, Any]:
@@ -865,6 +897,7 @@ def run_h2_ablation(
         if agg_iia["do_operator"]["delta_iia"]["mean"] <= 0.10:
             residuals.append(f"weak_causal_localization_op:{arm}")
 
+        recomputed_eval_sha = compute_testbed_eval_sha256(testbed)
         cert_path = out_dir / f"h2_{arm}_certificate.json"
         _, cert_sha = emit_neco_quotient_certificate(
             rule_revision="microworld-equivalence-v1",
@@ -875,7 +908,7 @@ def run_h2_ablation(
             evidence={
                 "arm": arm,
                 "convergence_rate": round(conv_rate, 4),
-                "eval_sha256": testbed["eval_sha256"],
+                "eval_sha256": recomputed_eval_sha,
                 "interventions": agg_iia,
                 "probes": agg_probes,
                 "splits": agg_splits,

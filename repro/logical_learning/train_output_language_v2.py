@@ -23,7 +23,7 @@ DEFAULT_BENCHMARK_DIR = REPO_ROOT / "benchmarks" / "output-language"
 sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(HERE))
 
-from toolkit.identifiability import STATUS_CONFIRMED  # noqa: E402
+from toolkit.identifiability import verify_training_certificate  # noqa: E402
 from train_role_v2 import (  # noqa: E402
     DEFAULT_MODEL,
     DEVICE,
@@ -42,6 +42,11 @@ def main() -> None:
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--data", type=Path, default=DEFAULT_BENCHMARK_DIR / "language-v2-train.jsonl")
     parser.add_argument(
+        "--predictions",
+        type=Path,
+        default=DEFAULT_BENCHMARK_DIR / "language-v2-train-predictions.jsonl",
+    )
+    parser.add_argument(
         "--cert",
         type=Path,
         default=DEFAULT_BENCHMARK_DIR / "language-v2-train-identifiability-certificate.json",
@@ -59,14 +64,25 @@ def main() -> None:
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
 
-    # Mandatory pre-training identifiability gate enforcement
-    cert = json.loads(args.cert.read_text())
-    assert cert.get("status") == STATUS_CONFIRMED, (
-        f"Refusing to train: identifiability check status is {cert.get('status')}"
-    )
-    eq_classes = cert.get("equivalence_classes", [])
-    assert eq_classes and all(len(cls) == 1 for cls in eq_classes), (
-        f"Refusing to train: non-singleton equivalence classes {eq_classes}"
+    _, cert_sha256 = verify_training_certificate(
+        args.cert,
+        args.data,
+        args.predictions,
+        candidates=(
+            "C_sem",
+            "C_context_lang",
+            "C_inst_lang",
+            "C_part",
+            "C_other_entity",
+            "C_always_ja",
+            "C_always_en",
+            "C_always_zh",
+        ),
+        semantic_candidate="C_sem",
+        min_diff=64,
+        source_id="output-language-v2-train",
+        source_rev="v2",
+        coordinate="train_all",
     )
 
     random.seed(args.seed)
@@ -143,7 +159,7 @@ def main() -> None:
                 **{k: str(v) for k, v in vars(args).items()},
                 "device": DEVICE,
                 "rows": len(rows),
-                "cert_sha256": cert.get("certificate_sha256"),
+                "cert_sha256": cert_sha256,
                 "total_seconds": round(time.time() - t_start, 1),
             },
             ensure_ascii=False,

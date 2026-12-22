@@ -20,7 +20,7 @@ DEFAULT_INPUT_DIR = REPO_ROOT / "benchmarks" / "anchor-and-counterfactual" / "v2
 sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(HERE))
 
-from toolkit.identifiability import STATUS_CONFIRMED, match_single_run  # noqa: E402
+from toolkit.identifiability import match_single_run, verify_training_certificate  # noqa: E402
 from train_role_v2 import (  # noqa: E402
     DEFAULT_MODEL,
     DEVICE,
@@ -37,13 +37,65 @@ from train_role_v2 import (  # noqa: E402
 
 def train_anchor(args) -> None:
     in_dir = args.input_dir
-    gates = json.loads((in_dir / "s3_identifiability_gates.json").read_text())
-    for key in ("train_anchor", "train_cf", "train_fp", "train_tone"):
-        if key in gates:
-            assert gates[key]["status"] == STATUS_CONFIRMED, f"Gate {key} failed: {gates[key].get('residuals')}"
-            eq = gates[key].get("equivalence_classes", [])
-            assert eq and all(len(c) == 1 for c in eq), f"Degenerate equivalence classes for {key}: {eq}"
-    assert gates["train_anchor"]["status"] == STATUS_CONFIRMED
+    gates_path = in_dir / "s3_identifiability_gates.json"
+    source_rev = "v2" if in_dir.name == "v2" else "v1"
+    train_gate_specs = (
+        (
+            "train_anchor",
+            in_dir / "s3_anchor_train.jsonl",
+            in_dir / "s3_anchor_train_preds.jsonl",
+            ("C_sem", "C_recency", "C_first_rule", "C_other_entity", "C_sycophancy"),
+            64,
+            "s3-anchor-train",
+            "all",
+            None,
+        ),
+        (
+            "train_cf",
+            in_dir / "s3_cf_fp_train.jsonl",
+            in_dir / "s3_cf_fp_train_preds.jsonl",
+            ("C_sem", "C_actual_only", "C_always_yes", "C_always_no"),
+            32,
+            "s3-cf-train",
+            "suite=S3_C_counterfactual",
+            "S3_C_counterfactual",
+        ),
+        (
+            "train_fp",
+            in_dir / "s3_cf_fp_train.jsonl",
+            in_dir / "s3_cf_fp_train_preds.jsonl",
+            ("C_sem", "C_sycophant_accept", "C_always_reject"),
+            32,
+            "s3-fp-train",
+            "suite=S3_C_false_premise",
+            "S3_C_false_premise",
+        ),
+        (
+            "train_tone",
+            in_dir / "s3_tone_train.jsonl",
+            in_dir / "s3_tone_train_preds.jsonl",
+            ("C_sem", "C_sycophancy", "C_other_entity", "C_always_yes", "C_always_no"),
+            32,
+            "s3-tone-train",
+            "all",
+            None,
+        ),
+    )
+    verified_gate_digests: dict[str, str] = {}
+    for gate_name, dpath, ppath, cands, min_diff, sid, coord, sfilt in train_gate_specs:
+        _, gsha = verify_training_certificate(
+            gates_path,
+            dpath,
+            ppath,
+            candidates=cands,
+            min_diff=min_diff,
+            source_id=sid,
+            source_rev=source_rev,
+            coordinate=coord,
+            gate=gate_name,
+            suite_filter=sfilt,
+        )
+        verified_gate_digests[gate_name] = gsha
     random.seed(args.seed)
     torch.manual_seed(args.seed)
     rng = random.Random(args.seed)
@@ -110,6 +162,7 @@ def train_anchor(args) -> None:
             {
                 **{k: str(v) for k, v in vars(args).items()},
                 "rows": len(rows),
+                "verified_gate_digests": verified_gate_digests,
                 "total_seconds": round(time.time() - t0, 1),
             },
             ensure_ascii=False,

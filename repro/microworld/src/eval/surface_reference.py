@@ -104,9 +104,10 @@ def run_reference(seal_dir: str, learner_pickle: str, gen_seed: int, out_path: s
     token = S.verify_seal(seal_dir)
     from . import answer_key
     import pickle
-    key = answer_key.load_key(S.bound_path(seal_dir, f"key_g{gen_seed}"), token)
-    with open(S.bound_path(seal_dir, f"prefix_g{gen_seed}")) as f:
-        pre = json.load(f)
+    key_name = f"key_g{gen_seed}"
+    prefix_name = f"prefix_g{gen_seed}"
+    key = answer_key.load_key(token.bound_path(key_name), token, name=key_name)
+    pre = token.bound_json(prefix_name)
     with open(learner_pickle, "rb") as f:
         data = pickle.load(f)
     clf, info = train(data["stage3"].docs, epochs=epochs)

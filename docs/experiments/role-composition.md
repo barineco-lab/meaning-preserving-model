@@ -25,11 +25,13 @@
 |---|---|---|
 | `Qwen3-4B` ベース | 0.6302 | 基準 |
 | `Qwen3-4B` 役割合成 v1 | 0.7031 | 残余 ( 表層助詞候補が残存 ) |
-| `Qwen3-4B` 役割合成 v2 ( 5 シード ) | 0.8438〜0.9323 ( 平均 0.8964 ) | 5 シード中 3 確定、2 シードで表層助詞候補が残存 |
-| `Qwen3-4B` 役割合成 v2.1 ( 5 シード ) | 0.9010〜0.9609 ( 平均 0.9365 ) | 確定 ( 全 5 シード単独同定 ) |
-| `Qwen3-8B` ベースから v2 ( 3 シード ) | 0.7266 から 0.8958〜0.9375 | 確定 ( 全 3 シード単独同定 ) |
-| `Sarashina2.2-3B` ベースから v2 ( 3 シード ) | 0.7031 から 0.9323〜0.9427 | 確定 ( 全 3 シード単独同定 ) |
-| `Llama-3.1-Swallow-8B` ベースから v2 ( 2 シード ) | 0.5703 から 0.9740 ( 全 2 シード一致 ) | 確定 ( 全 2 シード単独同定 ) |
+| `Qwen3-4B` 役割合成 v2 ( 5 シード ) | 0.8438〜0.9323 ( 平均 0.8964 ) | 残余 ( 2 シードで表層助詞候補が残存、全シードで判定不能 1〜11 件 ) |
+| `Qwen3-4B` 役割合成 v2.1 ( 5 シード ) | 0.9010〜0.9609 ( 平均 0.9365 ) | 残余 ( 全 5 シードで `C_sem` のみ残存、一文形式で判定不能 1〜5 件 ) |
+| `Qwen3-8B` ベースから v2 ( 3 シード ) | 0.7266 から 0.8958〜0.9375 | 全 3 シードで `C_sem` のみ残存 |
+| `Sarashina2.2-3B` ベースから v2 ( 3 シード ) | 0.7031 から 0.9323〜0.9427 | 全 3 シードで `C_sem` のみ残存 |
+| `Llama-3.1-Swallow-8B` ベースから v2 ( 2 シード ) | 0.5703 から 0.9740 ( 全 2 シード一致 ) | 全 2 シードで `C_sem` のみ残存 |
+
+なお、収録済みの要約 JSON には `Qwen3-8B` および `Sarashina2.2-3B` のベースモデルと `Qwen3-4B` v1 においてトークン上限到達 ( 各 1 件 ) が含まれます。現行の四値判定 ( `失敗 > 停止 > 残余 > 確定` ) では上限到達を状態「停止」、判定不能の回答を状態「残余」として分類します。
 
 ### 一般常識評価 200 件と未指定保留群
 
@@ -113,21 +115,29 @@
 | s41 | 0.9401 | 0.9479 | 0.9444 |
 | s53 ( 収録重み ) | 0.9609 | 0.9896 | 0.9653 |
 
-- 全 5 シードの平均は 0.9365 ( 標準誤差 0.0100 ) であり、全 5 シードの評価で `C_sem` が単独同定されました ( トークン上限 0 件 ) 。
-- 未指定保留群は全シードで 1.0000、語順入替群は 0.8229〜0.9583 に達しました。
-- 収録した LoRA アダプタ ( `parts/qwen3-4b-role-v2/` ) には、自然日本語 0.9609・一般常識 0.8950 を示したシード 53 を採用しています。
+全 5 シードの平均は 0.9365 ( 標準誤差 0.0100 ) であり、トークン上限到達は 0 件、全 5 シードで他の競合候補をすべて棄却して意味規則 `C_sem` のみが残りました。未指定保留群は収録済みの要約 JSON 上で全シード 1.0000、語順入替群は 0.8229〜0.9583 に達しています。収録した LoRA アダプタ ( `parts/qwen3-4b-role-v2/` ) には、自然日本語 0.9609・一般常識 0.8950 を示したシード 53 を採用しています。
 
 ## 開いている残余
 
-- 訓練交差群における `Qwen3-8B` の語彙干渉: 生成器外の自然日本語 384 件では全 3 シードの評価で `C_sem` が単独同定された一方、訓練交差群の一部のみ伸び悩みが残りました。同一訓練分布で他系列が高水準に達しているため、モデル固有の語彙干渉として記録しています。
+### 訓練交差群における `Qwen3-8B` の語彙干渉
+
+生成器外の自然日本語 384 件では全 3 シードの評価で `C_sem` のみが残った一方、訓練交差群の一部のみ伸び悩みが残りました。同一訓練分布で他系列が高水準に達しているため、モデル固有の語彙干渉として記録しています。
+
+### 判定不能の回答と収録済み要約 JSON の集計条件
+
+役割合成 v2.1 の各シード要約 ( `repro/summaries/track2b/eval_nat_ja_role_v2_1_s*.json` ) には、一文回答形式で答えを抽出できない判定不能 ( 未解決 ) の回答が各シード 1〜5 件含まれます。現行の四値判定 ( `失敗 > 停止 > 残余 > 確定` ) では判定不能の回答が 1 件以上ある場合を状態「残余」として分類します。
+
+収録済みの要約 JSON は集計値のみを保存しており生応答を含まないため、未指定保留群 ( `N4_abstention` ) の公表値は計測当時の抽出手順による記録値であり、応答文字列のみから保留を判定する現行の抽出処理 ( `eval_natural_ja.py` ) による再集計は行っていません。
 
 ## 関連ファイルと再現手順
 
 ### データと Adapter Card
 
 - 自然日本語ベンチマーク: [natural-ja-benchmark.jsonl](../../benchmarks/role-composition/natural-ja-benchmark.jsonl)
-- 訓練分布の同定証明書: [train-identifiability-certificate.json](../../benchmarks/role-composition/train-identifiability-certificate.json)
-- 評価分布の同定証明書: [eval-identifiability-certificate.json](../../benchmarks/role-composition/eval-identifiability-certificate.json)
+- 役割合成 v2.1 訓練分布の証明書: [v2.1/train-identifiability-certificate.json](../../benchmarks/role-composition/v2.1/train-identifiability-certificate.json)
+- 役割合成 v2.1 評価分布の証明書: [v2.1/eval-identifiability-certificate.json](../../benchmarks/role-composition/v2.1/eval-identifiability-certificate.json)
+- 役割合成 v2 訓練分布の証明書: [train-identifiability-certificate.json](../../benchmarks/role-composition/train-identifiability-certificate.json)
+- 役割合成 v2 評価分布の証明書: [eval-identifiability-certificate.json](../../benchmarks/role-composition/eval-identifiability-certificate.json)
 - 学習済み LoRA アダプタの Adapter Card: [ADAPTER_CARD.md](../../parts/qwen3-4b-role-v2/ADAPTER_CARD.md)
 
 ### 再現スクリプトと因果介入要約

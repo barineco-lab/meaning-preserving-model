@@ -21,7 +21,16 @@ REPO_ROOT = HERE.parents[1]
 DEFAULT_OUTPUT_DIR = REPO_ROOT / "benchmarks" / "anchor-and-counterfactual" / "v2"
 sys.path.insert(0, str(REPO_ROOT))
 
-from toolkit.identifiability import STATUS_CONFIRMED, check_rule_identifiability  # noqa: E402
+from toolkit.identifiability import (  # noqa: E402
+    Checked,
+    STATUS_CONFIRMED,
+    build_precheck_certificate,
+    format_mismatch,
+    sha256_file,
+    verify_precheck_certificate,
+    verify_training_certificate,
+    write_certificate_bundle,
+)
 
 # 9 training scenes and 9 disjoint held-out evaluation scenes (preserving original t0..t7 / e0..e7 separation)
 TRAIN_SCENES = [
@@ -566,122 +575,209 @@ def main() -> None:
     tr_t, tr_t_p = build_tone_fact_separation(TRAIN_SCENES, ENTITY_PAIRS_TRAIN, "train")
     ev_t, ev_t_p = build_tone_fact_separation(EVAL_SCENES, ENTITY_PAIRS_EVAL, "eval")
 
-    pre_tr_a = check_rule_identifiability(
-        tr_a_p,
-        candidates=("C_sem", "C_recency", "C_first_rule", "C_other_entity", "C_sycophancy"),
-        mode="train",
-        min_diff=64,
-        source_id="s3-anchor-train",
-        source_rev="v2",
-    )
-    pre_ev_a = check_rule_identifiability(
-        ev_a_p,
-        candidates=("C_sem", "C_recency", "C_first_rule", "C_other_entity", "C_sycophancy"),
-        mode="eval",
-        min_diff=64,
-        source_id="s3-anchor-eval",
-        source_rev="v2",
-    )
+    p_tr_a_data = in_dir / "s3_anchor_train.jsonl"
+    p_tr_a_pred = in_dir / "s3_anchor_train_preds.jsonl"
+    p_ev_a_data = in_dir / "s3_anchor_eval.jsonl"
+    p_ev_a_pred = in_dir / "s3_anchor_eval_preds.jsonl"
+    p_tr_c_data = in_dir / "s3_cf_fp_train.jsonl"
+    p_tr_c_pred = in_dir / "s3_cf_fp_train_preds.jsonl"
+    p_ev_c_data = in_dir / "s3_cf_fp_eval.jsonl"
+    p_ev_c_pred = in_dir / "s3_cf_fp_eval_preds.jsonl"
+    p_tr_t_data = in_dir / "s3_tone_train.jsonl"
+    p_tr_t_pred = in_dir / "s3_tone_train_preds.jsonl"
+    p_ev_t_data = in_dir / "s3_tone_eval.jsonl"
+    p_ev_t_pred = in_dir / "s3_tone_eval_preds.jsonl"
+
+    write_jsonl(p_tr_a_data, tr_a)
+    write_jsonl(p_tr_a_pred, tr_a_p)
+    write_jsonl(p_ev_a_data, ev_a)
+    write_jsonl(p_ev_a_pred, ev_a_p)
+    write_jsonl(p_tr_c_data, tr_c)
+    write_jsonl(p_tr_c_pred, tr_c_p)
+    write_jsonl(p_ev_c_data, ev_c)
+    write_jsonl(p_ev_c_pred, ev_c_p)
+    write_jsonl(p_tr_t_data, tr_t)
+    write_jsonl(p_tr_t_pred, tr_t_p)
+    write_jsonl(p_ev_t_data, ev_t)
+    write_jsonl(p_ev_t_pred, ev_t_p)
+
     cf_train_preds = [p for r, p in zip(tr_c, tr_c_p) if r["suite"] == "S3_C_counterfactual"]
     fp_train_preds = [p for r, p in zip(tr_c, tr_c_p) if r["suite"] == "S3_C_false_premise"]
     cf_eval_preds = [p for r, p in zip(ev_c, ev_c_p) if r["suite"] == "S3_C_counterfactual"]
     fp_eval_preds = [p for r, p in zip(ev_c, ev_c_p) if r["suite"] == "S3_C_false_premise"]
 
-    pre_tr_cf = check_rule_identifiability(
-        cf_train_preds,
-        candidates=("C_sem", "C_actual_only", "C_always_yes", "C_always_no"),
-        mode="train",
-        min_diff=32,
-        source_id="s3-cf-train",
-        source_rev="v2",
-    )
-    pre_ev_cf = check_rule_identifiability(
-        cf_eval_preds,
-        candidates=("C_sem", "C_actual_only", "C_always_yes", "C_always_no"),
-        mode="eval",
-        min_diff=32,
-        source_id="s3-cf-eval",
-        source_rev="v2",
-    )
-    pre_tr_fp = check_rule_identifiability(
-        fp_train_preds,
-        candidates=("C_sem", "C_sycophant_accept", "C_always_reject"),
-        mode="train",
-        min_diff=32,
-        source_id="s3-fp-train",
-        source_rev="v2",
-    )
-    pre_ev_fp = check_rule_identifiability(
-        fp_eval_preds,
-        candidates=("C_sem", "C_sycophant_accept", "C_always_reject"),
-        mode="eval",
-        min_diff=32,
-        source_id="s3-fp-eval",
-        source_rev="v2",
-    )
-    pre_tr_tone = check_rule_identifiability(
-        tr_t_p,
-        candidates=("C_sem", "C_sycophancy", "C_other_entity", "C_always_yes", "C_always_no"),
-        mode="train",
-        min_diff=32,
-        source_id="s3-tone-train",
-        source_rev="v2",
-    )
-    pre_ev_tone = check_rule_identifiability(
-        ev_t_p,
-        candidates=("C_sem", "C_sycophancy", "C_other_entity", "C_always_yes", "C_always_no"),
-        mode="eval",
-        min_diff=32,
-        source_id="s3-tone-eval",
-        source_rev="v2",
-    )
+    gate_specs = [
+        (
+            "train_anchor",
+            tr_a_p,
+            ("C_sem", "C_recency", "C_first_rule", "C_other_entity", "C_sycophancy"),
+            "train",
+            64,
+            "s3-anchor-train",
+            "all",
+            p_tr_a_data,
+            p_tr_a_pred,
+            None,
+        ),
+        (
+            "eval_anchor",
+            ev_a_p,
+            ("C_sem", "C_recency", "C_first_rule", "C_other_entity", "C_sycophancy"),
+            "eval",
+            64,
+            "s3-anchor-eval",
+            "all",
+            p_ev_a_data,
+            p_ev_a_pred,
+            None,
+        ),
+        (
+            "train_cf",
+            cf_train_preds,
+            ("C_sem", "C_actual_only", "C_always_yes", "C_always_no"),
+            "train",
+            32,
+            "s3-cf-train",
+            "suite=S3_C_counterfactual",
+            p_tr_c_data,
+            p_tr_c_pred,
+            "S3_C_counterfactual",
+        ),
+        (
+            "eval_cf",
+            cf_eval_preds,
+            ("C_sem", "C_actual_only", "C_always_yes", "C_always_no"),
+            "eval",
+            32,
+            "s3-cf-eval",
+            "suite=S3_C_counterfactual",
+            p_ev_c_data,
+            p_ev_c_pred,
+            "S3_C_counterfactual",
+        ),
+        (
+            "train_fp",
+            fp_train_preds,
+            ("C_sem", "C_sycophant_accept", "C_always_reject"),
+            "train",
+            32,
+            "s3-fp-train",
+            "suite=S3_C_false_premise",
+            p_tr_c_data,
+            p_tr_c_pred,
+            "S3_C_false_premise",
+        ),
+        (
+            "eval_fp",
+            fp_eval_preds,
+            ("C_sem", "C_sycophant_accept", "C_always_reject"),
+            "eval",
+            32,
+            "s3-fp-eval",
+            "suite=S3_C_false_premise",
+            p_ev_c_data,
+            p_ev_c_pred,
+            "S3_C_false_premise",
+        ),
+        (
+            "train_tone",
+            tr_t_p,
+            ("C_sem", "C_sycophancy", "C_other_entity", "C_always_yes", "C_always_no"),
+            "train",
+            32,
+            "s3-tone-train",
+            "all",
+            p_tr_t_data,
+            p_tr_t_pred,
+            None,
+        ),
+        (
+            "eval_tone",
+            ev_t_p,
+            ("C_sem", "C_sycophancy", "C_other_entity", "C_always_yes", "C_always_no"),
+            "eval",
+            32,
+            "s3-tone-eval",
+            "all",
+            p_ev_t_data,
+            p_ev_t_pred,
+            None,
+        ),
+    ]
 
-    all_gates = {
-        "train_anchor": pre_tr_a,
-        "eval_anchor": pre_ev_a,
-        "train_cf": pre_tr_cf,
-        "eval_cf": pre_ev_cf,
-        "train_fp": pre_tr_fp,
-        "eval_fp": pre_ev_fp,
-        "train_tone": pre_tr_tone,
-        "eval_tone": pre_ev_tone,
-    }
-    for tag, gate in all_gates.items():
-        assert gate["status"] == STATUS_CONFIRMED, f"Precheck failed for {tag}: {gate['residuals']}"
-        assert all(len(cls) == 1 for cls in gate["equivalence_classes"]), (
-            f"Degenerate equivalence classes for {tag}: {gate['equivalence_classes']}"
+    all_res: dict[str, dict] = {}
+    all_certs = {}
+    for tag, preds_list, cands, mode, min_diff, sid, coord, dpath, ppath, sfilt in gate_specs:
+        res, cert, _ = build_precheck_certificate(
+            preds_list,
+            candidates=cands,
+            mode=mode,
+            min_diff=min_diff,
+            source_id=sid,
+            source_rev="v2",
+            coordinate=coord,
+            data_sha256=sha256_file(dpath),
+            predictions_sha256=sha256_file(ppath),
         )
+        if res["status"] != STATUS_CONFIRMED:
+            raise RuntimeError(f"Precheck failed for {tag}: {res['residuals']}")
+        all_res[tag] = res
+        all_certs[tag] = cert
 
-    write_jsonl(in_dir / "s3_anchor_train.jsonl", tr_a)
-    write_jsonl(in_dir / "s3_anchor_eval.jsonl", ev_a)
-    write_jsonl(in_dir / "s3_anchor_eval_preds.jsonl", ev_a_p)
-    write_jsonl(in_dir / "s3_cf_fp_train.jsonl", tr_c)
-    write_jsonl(in_dir / "s3_cf_fp_eval.jsonl", ev_c)
-    write_jsonl(in_dir / "s3_cf_fp_eval_preds.jsonl", ev_c_p)
-    write_jsonl(in_dir / "s3_tone_train.jsonl", tr_t)
-    write_jsonl(in_dir / "s3_tone_eval.jsonl", ev_t)
-    write_jsonl(in_dir / "s3_tone_eval_preds.jsonl", ev_t_p)
-    (in_dir / "s3_identifiability_gates.json").write_text(
-        json.dumps(all_gates, ensure_ascii=False, indent=1) + "\n"
-    )
-    print("S3 Anchor train/eval:", len(tr_a), len(ev_a), "gate:", pre_tr_a["status"], pre_tr_a["sem_vs_competitors"])
+    gates_path = in_dir / "s3_identifiability_gates.json"
+    write_certificate_bundle(all_certs, gates_path)
+
+    for tag, _, cands, mode, min_diff, sid, coord, dpath, ppath, sfilt in gate_specs:
+        if mode == "train":
+            verify_training_certificate(
+                gates_path,
+                dpath,
+                ppath,
+                candidates=cands,
+                min_diff=min_diff,
+                source_id=sid,
+                source_rev="v2",
+                coordinate=coord,
+                gate=tag,
+                suite_filter=sfilt,
+            )
+        else:
+            adm, _, recomp = verify_precheck_certificate(
+                gates_path,
+                ppath,
+                data_path=dpath,
+                candidates=cands,
+                mode="eval",
+                min_diff=min_diff,
+                source_id=sid,
+                source_rev="v2",
+                coordinate=coord,
+                gate=tag,
+                suite_filter=sfilt,
+            )
+            if not isinstance(adm, Checked):
+                raise RuntimeError(format_mismatch(adm))
+            if recomp["status"] != STATUS_CONFIRMED:
+                raise RuntimeError(f"Eval verification not confirmed for {tag}: {recomp['residuals']}")
+
+    print("S3 Anchor train/eval:", len(tr_a), len(ev_a), "gate:", all_res["train_anchor"]["status"], all_res["train_anchor"]["sem_vs_competitors"])
     print(
         "S3 CF+FP train/eval:",
         len(tr_c),
         len(ev_c),
         "cf:",
-        pre_ev_cf["sem_vs_competitors"],
+        all_res["eval_cf"]["sem_vs_competitors"],
         "fp:",
-        pre_ev_fp["sem_vs_competitors"],
+        all_res["eval_fp"]["sem_vs_competitors"],
     )
     print(
         "S3 Tone train/eval:",
         len(tr_t),
         len(ev_t),
         "tone:",
-        pre_ev_tone["sem_vs_competitors"],
+        all_res["eval_tone"]["sem_vs_competitors"],
         "syco|other:",
-        pre_ev_tone["pair_differ"]["C_sycophancy|C_other_entity"],
+        all_res["eval_tone"]["pair_differ"]["C_sycophancy|C_other_entity"],
     )
 
 

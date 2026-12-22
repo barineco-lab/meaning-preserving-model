@@ -21,13 +21,16 @@
   - 全スイート合成評価: `eval_suite_all.py`
   - 実機 MPS 計測および量子化耐性検証: `benchmark_apple_silicon.py` と `eval_quantization.py`
 - 参照マイクロワールド ( `microworld/` ) :
-  - ゼロから学習する論理判断モデルと文字単位モデルの再現コード
-  - 連続モデルの局在化実験と明示商の経路間照合モジュール ( 単体試験 217 件 )
+  - 論理判断モデルと文字単位モデルの再現コード: `src/` 配下
+  - 因果局在化実験の実行: `src/localization/experiment.py`
+  - 分割の重複を排除した `v2` テストベッド生成: `src/localization/distributions.py`
+  - マイクロワールドの観測特徴抽出: `src/localization/microworld_features.py`
+  - `neco-morph` ( `quotient-space-solver` ) との比較照合: `src/localization/compare_pathways.py`
 
-## 参照マイクロワールドの単体試験と経路間照合
+## 参照マイクロワールドの単体試験と比較照合
 
 ```bash
 cd repro/microworld && python3 -m pytest tests -q
 python3 -m src.localization.experiment --mode h2 --seeds 101 202 303 404 505 --device cpu --workers 12
-python3 -m src.localization.compare_pathways --solver-bin /path/to/microworld-quotient-solver
+python3 -m src.localization.compare_pathways --solver-bin /path/to/quotient-space-solver
 ```

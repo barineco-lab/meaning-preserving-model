@@ -252,7 +252,7 @@ def build() -> str:
     ]
     L += block(pair_table(d))
     L += block(const_table(d))
-    L += ["群の件数と文書の列の要約は、対の要約のファイルに記録しました。複合の範囲の対は既定の手順で作ったものです。中間の範囲の対は記録用の追加であり、Sm の鍵を除いた内容から作り中間の段の範囲の内側に収めています。保存した答えの文書の列が正本で、その SHA-256 を記録しています。", ""]
+    L += ["群の件数と文書の列の要約は、対の要約のファイルに記録しました。複合の範囲の対は既定の手順で作ったものです。中間の範囲の対は記録用の追加であり、Sm の鍵を除いた内容から作り中間の段の範囲の内側に収めています。保存した答えの文書列を基準データとし、その SHA-256 を記録しています。", ""]
     L += ["## 限界", ""]
     L += [
         "- 校正のシード 1 本の観測です。実行ごとの揺らぎを束ねる 6 実行の過半は、この記録の外にあります",
@@ -274,7 +274,7 @@ def build() -> str:
         "併合の下限 t      python -m src.r1.register t",
         "最小の対         python -m src.r1.register pairs ( 複合の範囲 )、pairs-roles ( 基底の役割の付与 )",
         "再生             python -m src.r1.launch A2R <U_m> ( 決定的な再生。母数の SHA-256 が A2 と一致することが条件 )",
-        "中間の範囲の対    build_pairs(課題, Sm の問い, check_split=False, 全域 zen_other_max=3, 参照 ref_events=(2, 5)) の結果を pairs.pkl に zen_mid と ref_mid として追加 ( 参照は集合の走査順の差で再作成の文書が変わりうる。保存した文書の列が正本 )",
+        "中間の範囲の対    build_pairs(課題, Sm の問い, check_split=False, 全域 zen_other_max=3, 参照 ref_events=(2, 5)) の結果を pairs.pkl に zen_mid と ref_mid として追加 ( 参照は集合の走査順の差で再作成の文書が変わりうるため、保存した文書列を基準とする )",
         "残余の集計       python -m src.r1.a2res、python -m src.r1.a2readme",
         "KD5              python -m src.r1.kd kd5 ( 定数 4 種を含む )",
     ])

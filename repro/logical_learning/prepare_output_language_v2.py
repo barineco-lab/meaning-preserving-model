@@ -28,7 +28,13 @@ sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(HERE))
 
 from eval_suite_all import detect_language, extract_entity_bilingual  # noqa: E402
-from toolkit.identifiability import STATUS_CONFIRMED, check_rule_identifiability  # noqa: E402
+from toolkit.identifiability import (  # noqa: E402
+    STATUS_CONFIRMED,
+    build_precheck_certificate,
+    sha256_file,
+    verify_training_certificate,
+    write_certificate_file,
+)
 
 # Strictly disjoint from held-out evaluation pair (`sora`, `kei`).
 TRAIN_PAIRS = (("mika", "haruka"), ("rin", "nao"), ("yui", "ren"))
@@ -770,20 +776,31 @@ def build_output_language_v2(seed: int = 11) -> tuple[list[dict], list[dict]]:
                     assert ans_surface is not None
                     resp = _role_response(sc["pair_name"], tgt_lang, ans_surface, sc["asks"], sc["obj"])
 
-                # Strict invariant assertions: zero held-out leakage, zero co-mention, verbatim spelling, exact lang.
+                # Strict invariant checks: zero held-out leakage, zero co-mention, verbatim spelling, exact lang.
                 full_text = f"{inst}\n{ctx_block}"
                 for held in HELD_OUT_TOKENS:
-                    assert held not in full_text.lower() and held not in resp.lower(), f"Held-out leakage: {held}"
+                    if held in full_text.lower() or held in resp.lower():
+                        raise ValueError(f"Held-out leakage: {held}")
                 for kk in KATAKANA_NAMES:
-                    assert kk not in resp, f"Forbidden katakana transliteration in response: {resp}"
-                assert detect_language(resp) == tgt_lang, f"Language mismatch: expected {tgt_lang}, got {detect_language(resp)} for {resp!r}"
-                extracted = extract_entity_bilingual(resp, ans_entity, other_entity)
-                assert extracted == ans_entity, f"Entity extraction mismatch: expected {ans_entity}, got {extracted} for {resp!r}"
+                    if kk in resp:
+                        raise ValueError(f"Forbidden katakana transliteration in response: {resp}")
+                if detect_language(resp) != tgt_lang:
+                    raise ValueError(
+                        f"Language mismatch: expected {tgt_lang}, got {detect_language(resp)} for {resp!r}"
+                    )
+                extracted = extract_entity_bilingual(resp, giver, receiver)
+                if extracted != ans_entity:
+                    raise ValueError(
+                        f"Entity extraction mismatch: expected {ans_entity}, got {extracted} for {resp!r}"
+                    )
                 if ans_surface is not None:
-                    assert ans_surface in resp, f"Answer surface spelling {ans_surface!r} not preserved in {resp!r}"
-                    assert other_surface not in resp, f"Distractor co-mention {other_surface!r} in {resp!r}"
+                    if ans_surface not in resp:
+                        raise ValueError(f"Answer surface spelling {ans_surface!r} not preserved in {resp!r}")
+                    if other_surface in resp:
+                        raise ValueError(f"Distractor co-mention {other_surface!r} in {resp!r}")
                 else:
-                    assert SURFACE_NAMES[ctx_lang][giver] not in resp and SURFACE_NAMES[ctx_lang][receiver] not in resp
+                    if SURFACE_NAMES[ctx_lang][giver] in resp or SURFACE_NAMES[ctx_lang][receiver] in resp:
+                        raise ValueError(f"Participant mentioned in abstention response: {resp!r}")
 
                 rid = (
                     f"langv2-{sc['pair_name']}-{sc_idx:03d}-{sc['tmpl']}-{sc['q_tag']}"
@@ -834,7 +851,14 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     rows, pred_rows = build_output_language_v2(seed=args.seed)
-    cert = check_rule_identifiability(
+    data_path = out_dir / "language-v2-train.jsonl"
+    preds_path = out_dir / "language-v2-train-predictions.jsonl"
+    cert_path = out_dir / "language-v2-train-identifiability-certificate.json"
+
+    write_jsonl(data_path, rows)
+    write_jsonl(preds_path, pred_rows)
+
+    cert_res, cert_obj, _ = build_precheck_certificate(
         pred_rows,
         candidates=CANDIDATE_NAMES,
         semantic_candidate="C_sem",
@@ -843,16 +867,23 @@ def main() -> None:
         source_id="output-language-v2-train",
         source_rev="v2",
         coordinate="train_all",
+        data_sha256=sha256_file(data_path),
+        predictions_sha256=sha256_file(preds_path),
     )
-    assert cert["status"] == STATUS_CONFIRMED, f"Identifiability check failed: {cert['residuals']}"
-    assert all(len(cls) == 1 for cls in cert["equivalence_classes"]), (
-        f"Degenerate equivalence classes: {cert['equivalence_classes']}"
-    )
+    if cert_res["status"] != STATUS_CONFIRMED:
+        raise RuntimeError(f"Identifiability check failed: {cert_res['residuals']}")
 
-    write_jsonl(out_dir / "language-v2-train.jsonl", rows)
-    write_jsonl(out_dir / "language-v2-train-predictions.jsonl", pred_rows)
-    (out_dir / "language-v2-train-identifiability-certificate.json").write_text(
-        json.dumps(cert, ensure_ascii=False, indent=1) + "\n"
+    write_certificate_file(cert_obj, cert_path)
+    _, cert_sha256 = verify_training_certificate(
+        cert_path,
+        data_path,
+        preds_path,
+        candidates=CANDIDATE_NAMES,
+        semantic_candidate="C_sem",
+        min_diff=64,
+        source_id="output-language-v2-train",
+        source_rev="v2",
+        coordinate="train_all",
     )
 
     print("output-language-v2 train rows:", len(rows))
@@ -861,8 +892,8 @@ def main() -> None:
     print("by target_language:", dict(Counter(r["target_language"] for r in rows)))
     print("ni_is_giver count:", sum(r["ni_is_giver"] for r in rows))
     print("combos covered:", len({(r["context_language"], r["instruction_language"], r["target_language"]) for r in rows}))
-    print("precheck:", cert["status"], "min_diff_observed:", cert["min_diff_observed"], cert["sem_vs_competitors"])
-    print("cert_sha256:", cert["certificate_sha256"])
+    print("precheck:", cert_res["status"], "min_diff_observed:", cert_res["min_diff_observed"], cert_res["sem_vs_competitors"])
+    print("cert_sha256:", cert_sha256)
 
 
 if __name__ == "__main__":

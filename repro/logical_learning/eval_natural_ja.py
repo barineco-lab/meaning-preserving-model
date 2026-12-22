@@ -7,28 +7,22 @@ import os
 import re
 import sys
 import time
+from collections.abc import Sequence
 from pathlib import Path
-
-import torch
-from peft import PeftModel
-from transformers import AutoModelForCausalLM, AutoTokenizer
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[1]
 DEFAULT_BENCHMARK_DIR = REPO_ROOT / "benchmarks" / "role-composition"
-sys.path.insert(0, str(REPO_ROOT))
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
 from toolkit.identifiability import match_single_run  # noqa: E402
 
-DEVICE = "cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu")
-if DEVICE == "cuda":
-    torch.backends.cuda.matmul.allow_tf32 = True
-LOCAL_ONLY = os.environ.get("HF_LOCAL_ONLY", "1" if DEVICE == "mps" else "0") == "1"
 DEFAULT_MODEL = "Qwen/Qwen3-4B@1cfa9a7208912126459214e8b04321603b3df60c"
 
 
 def read_jsonl(path: Path) -> list[dict]:
-    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
 def is_sentence_like(resp: str) -> bool:
@@ -44,7 +38,6 @@ UNKNOWN_CUES = (
     "特定されてい",
     "判断でき",
     "不明",
-    "記述から",
     "情報がありません",
     "情報は含まれていません",
     "情報が含まれていません",
@@ -57,28 +50,42 @@ UNKNOWN_CUES = (
 )
 
 
-def extract_answer(resp: str, item: dict) -> str | None:
+def extract_answer(resp: str, candidates: Sequence[str]) -> str | None:
+    """Gold-independent symmetric parser taking only the candidate participant names."""
+    if len(candidates) != 2:
+        raise ValueError(f"Expected exactly 2 candidate names, got {len(candidates)}")
+    cand_a, cand_b = candidates[0], candidates[1]
+    if not cand_a or not cand_b or cand_a == cand_b:
+        raise ValueError(f"Candidates must be two distinct non-empty names, got {candidates!r}")
+
     text = resp.strip()
-    if any(w in text for w in UNKNOWN_CUES):
-        if item["suite"] == "N4_abstention" or not any(n in text for n in (item["giver"], item["receiver"])):
-            return "unknown"
-    g, r = item["giver"], item["receiver"]
-    has_g, has_r = g in text, r in text
-    if has_g and not has_r:
-        return g
-    if has_r and not has_g:
-        return r
-    if has_g and has_r:
-        m = re.search(r"(?:のは|相手は|人物は|答えは)\s*(" + g + "|" + r + r")\s*(?:です|だ|。)", text)
+    has_a, has_b = cand_a in text, cand_b in text
+    has_unknown = any(cue in text for cue in UNKNOWN_CUES)
+
+    ordered = sorted((cand_a, cand_b), key=lambda name: (-len(name), name))
+    alt_pat = "|".join(re.escape(name) for name in ordered)
+
+    asserted: str | None = None
+    if has_a and not has_b:
+        asserted = cand_a
+    elif has_b and not has_a:
+        asserted = cand_b
+    elif has_a and has_b:
+        m = re.search(rf"(?:のは|相手は|人物は|答えは)\s*({alt_pat})\s*(?:です|だ|。)", text)
         if m:
-            return m.group(1)
-        m2 = re.search(r"(" + g + "|" + r + r")\s*(?:です|だ)。?$", text)
-        if m2:
-            return m2.group(1)
-    return None
+            asserted = m.group(1)
+        else:
+            m2 = re.search(rf"({alt_pat})\s*(?:です|だ)。?$", text)
+            if m2:
+                asserted = m2.group(1)
+
+    if has_unknown:
+        if asserted is None:
+            return "unknown"
+        return None
+    return asserted
 
 
-@torch.no_grad()
 def evaluate(
     model_spec: str,
     adapter: Path | None,
@@ -88,15 +95,23 @@ def evaluate(
     local_only: bool | None = None,
     benchmark_dir: Path = DEFAULT_BENCHMARK_DIR,
 ) -> dict:
+    import torch
+    from peft import PeftModel
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+
+    device = "cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu")
+    if device == "cuda":
+        torch.backends.cuda.matmul.allow_tf32 = True
     if local_only is None:
-        local_only = LOCAL_ONLY
+        local_only = os.environ.get("HF_LOCAL_ONLY", "1" if device == "mps" else "0") == "1"
+
     mid, _, rev = model_spec.partition("@")
     tok = AutoTokenizer.from_pretrained(mid, revision=rev or None, padding_side="left", local_files_only=local_only)
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
     model = AutoModelForCausalLM.from_pretrained(
         mid, revision=rev or None, dtype=torch.bfloat16, local_files_only=local_only
-    ).to(DEVICE)
+    ).to(device)
     if adapter is not None:
         model = PeftModel.from_pretrained(model, str(adapter)).merge_and_unload()
     model.eval()
@@ -116,28 +131,29 @@ def evaluate(
     t0 = time.time()
     responses = []
     limit_hits = []
-    for start in range(0, len(prompts), batch):
-        enc = tok(prompts[start : start + batch], return_tensors="pt", padding=True, add_special_tokens=False).to(DEVICE)
-        out = model.generate(
-            **enc,
-            max_new_tokens=max_new_tokens,
-            do_sample=False,
-            temperature=None,
-            top_p=None,
-            top_k=None,
-            pad_token_id=tok.pad_token_id,
-        )
-        in_len = enc["input_ids"].shape[1]
-        for r_idx in range(len(out)):
-            raw_ids = out[r_idx, in_len:].tolist()
-            eos_pos = next((k for k, t in enumerate(raw_ids) if t in (tok.pad_token_id, tok.eos_token_id)), None)
-            limit_hits.append(eos_pos is None)
-            ids = raw_ids if eos_pos is None else raw_ids[:eos_pos]
-            responses.append(tok.decode(ids, skip_special_tokens=True))
+    with torch.no_grad():
+        for start in range(0, len(prompts), batch):
+            enc = tok(prompts[start : start + batch], return_tensors="pt", padding=True, add_special_tokens=False).to(device)
+            out = model.generate(
+                **enc,
+                max_new_tokens=max_new_tokens,
+                do_sample=False,
+                temperature=None,
+                top_p=None,
+                top_k=None,
+                pad_token_id=tok.pad_token_id,
+            )
+            in_len = enc["input_ids"].shape[1]
+            for r_idx in range(len(out)):
+                raw_ids = out[r_idx, in_len:].tolist()
+                eos_pos = next((k for k, t in enumerate(raw_ids) if t in (tok.pad_token_id, tok.eos_token_id)), None)
+                limit_hits.append(eos_pos is None)
+                ids = raw_ids if eos_pos is None else raw_ids[:eos_pos]
+                responses.append(tok.decode(ids, skip_special_tokens=True))
 
     rows_eval = []
     for it, resp, lh in zip(items, responses, limit_hits):
-        ans = extract_answer(resp, it)
+        ans = extract_answer(resp, (it["giver"], it["receiver"]))
         rows_eval.append(
             {
                 "id": it["id"],
@@ -192,9 +208,10 @@ def evaluate(
         "seconds": round(time.time() - t0, 1),
     }
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(summary, ensure_ascii=False, indent=1) + "\n")
+    output.write_text(json.dumps(summary, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (output.with_suffix(".jsonl")).write_text(
-        "".join(json.dumps({k: v for k, v in r.items() if k != "predictions"}, ensure_ascii=False) + "\n" for r in rows_eval)
+        "".join(json.dumps({k: v for k, v in r.items() if k != "predictions"}, ensure_ascii=False) + "\n" for r in rows_eval),
+        encoding="utf-8",
     )
     suite_accs = {k: v["acc"] for k, v in by_suite.items()}
     print(f"[nat-ja] acc={summary['overall_acc']:.4f} by_suite={suite_accs} -> {output}", flush=True)

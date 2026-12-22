@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import copy
+import math
 import random
 from dataclasses import dataclass, field
 from typing import Callable
@@ -100,23 +101,43 @@ class AcceptanceCycle:
         st = self.st
         st.bundles_total += 1
         self._fill_window()
+        info = dict(active=False, a_L=None, a_ref=None, min_distinct=None, min_agree=None)
+        prev_listed_len = len(st.listed)
         d_w, a_w = self._scores(st.window)
+        if st.window and (not torch.isfinite(d_w).all() or not torch.isfinite(a_w).all()):
+            st.nonfinite += 1
+            return False, "非有限のスコア", info
         for k, i in enumerate(list(st.window)):
-            ok = bool(d_w[k] >= ENTRY_DIST and a_w[k] >= ENTRY_AGREE)
+            dv = float(d_w[k])
+            av = float(a_w[k])
+            if not math.isfinite(dv) or not math.isfinite(av):
+                st.nonfinite += 1
+                return False, "非有限のスコア", info
+            ok = bool(dv >= ENTRY_DIST and av >= ENTRY_AGREE)
             st.streak[i] = st.streak.get(i, 0) + 1 if ok else 0
             st.tries[i] = st.tries.get(i, 0) + 1
             if st.streak[i] >= ENTRY_STREAK and len(st.listed) < LIST_MAX:
-                st.listed.append(i); st.ema[i] = float(a_w[k]); st.window.remove(i)
+                st.listed.append(i); st.ema[i] = av; st.window.remove(i)
             elif st.tries[i] >= MAX_TRIES:
                 st.window.remove(i)
-        info = dict(active=False, a_L=None, a_ref=None, min_distinct=None, min_agree=None)
         if len(st.listed) >= START_AFTER:
             if st.u8 is None:
                 st.u8 = self.t.step_i
             st.bundles_active += 1
             d, a = self._scores(st.listed)
-            aL = float(a.mean())
-            aref = sum(st.ema[i] for i in st.listed) / len(st.listed)
+            if not torch.isfinite(d).all() or not torch.isfinite(a).all():
+                st.nonfinite += 1
+                info["active"] = True
+                return False, "非有限のスコア", info
+            # Measure speed-limit drift on previously listed pairs so newly promoted items
+            # (whose initial EMA equals their current score) cannot dilute an existing drop.
+            speed_n = prev_listed_len if prev_listed_len >= START_AFTER else len(st.listed)
+            aL = float(a[:speed_n].mean())
+            aref = sum(st.ema[i] for i in st.listed[:speed_n]) / speed_n
+            if not math.isfinite(aL) or not math.isfinite(aref):
+                st.nonfinite += 1
+                info["active"] = True
+                return False, "非有限のスコア", info
             info.update(active=True, a_L=aL, a_ref=aref, min_distinct=float(d.min()), min_agree=float(a.min()))
             if bool((d < FLOOR_DIST).any()) or bool((a < FLOOR_AGREE).any()):
                 return False, "絶対の下限", info
@@ -126,18 +147,54 @@ class AcceptanceCycle:
                 st.ema[i] = EMA_DECAY * st.ema[i] + (1 - EMA_DECAY) * float(a[k])
         return True, "受理", info
 
+    def _state_snapshot(self) -> tuple:
+        st = self.st
+        return (
+            list(st.listed),
+            dict(st.ema),
+            dict(st.streak),
+            dict(st.tries),
+            list(st.window),
+            list(self.queue),
+            st.u8,
+        )
+
+    def _restore_state_snapshot(self, state_snap: tuple) -> None:
+        st = self.st
+        listed, ema, streak, tries, window, queue, u8 = state_snap
+        st.listed = list(listed)
+        st.ema = dict(ema)
+        st.streak = dict(streak)
+        st.tries = dict(tries)
+        st.window = list(window)
+        self.queue = list(queue)
+        st.u8 = u8
+
     def run_bundle(self, pre_hook: Callable[[], None] | None = None, post_hook: Callable[[], None] | None = None) -> str:
         """pre_hook は、束の更新の前に呼ぶ ( 陽性対照 P5、P6 の注入 )。post_hook は、更新の後、検査の前に呼ぶ。"""
         st = self.st
+        state_snap = self._state_snapshot()
         if pre_hook is not None:
             pre_hook()
+        bundle_nonfinite = False
         for _ in range(BUNDLE):
             gn = self.t.update(self.t.loss())
-            if not (gn == gn and abs(gn) != float("inf")):
+            if not (isinstance(gn, (int, float)) and math.isfinite(gn)):
                 st.nonfinite += 1
+                bundle_nonfinite = True
         if post_hook is not None:
             post_hook()
-        ok, why, info = self.check()
+        if not all(torch.isfinite(p).all() for p in self.t.model.parameters()):
+            st.nonfinite += 1
+            bundle_nonfinite = True
+        if bundle_nonfinite:
+            st.bundles_total += 1
+            active = len(st.listed) >= START_AFTER
+            if active:
+                st.bundles_active += 1
+            ok, why, info = False, "非有限の更新", dict(active=active, a_L=None, a_ref=None, min_distinct=None, min_agree=None)
+        else:
+            ok, why, info = self.check()
         rec = BundleRecord(st.bundles_total, self.t.step_i, len(st.listed), info.get("active", False), "accept" if ok else "reject", why,
                            info.get("a_L"), info.get("a_ref"), info.get("min_distinct"), info.get("min_agree"), self.enforce)
         st.records.append(rec)
@@ -149,6 +206,7 @@ class AcceptanceCycle:
             st.consecutive_reject = 0
             return "accept" if ok else "observed_reject"
         self.t.restore(self.snap)
+        self._restore_state_snapshot(state_snap)
         st.rejected += 1
         st.consecutive_reject += 1
         st.dropped_docs += BUNDLE * DOCS_PER_UPDATE

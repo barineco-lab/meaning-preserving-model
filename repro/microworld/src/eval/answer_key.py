@@ -7,7 +7,7 @@ import random
 
 from ..checks import k7
 from ..reader import reference_reader as R
-from ..run.seal import SealError, SealToken, sha256_file
+from ..run.seal import SealError, SealToken
 from ..world import evalset as E
 from ..world import gen as G
 from ..world import vocab as V
@@ -42,12 +42,16 @@ def generate(gen_seed: int, out_dir: str, co: Corpus, scale: float = 1.0) -> dic
     return dict(prefix=pre_path, key=key_path, n_items=len(items), n_excluded=sum(r["excluded"] for r in rows), k7_pass=bool(k7r.get("pass")))
 
 
-def load_key(path: str, token: SealToken) -> dict:
-    """封印の検証が発行した token と、封印に束ねた SHA-256 に一致するファイルだけを読む。"""
+def load_key(path: str | None, token: SealToken, *, name: str | None = None) -> dict:
+    """封印の検証が発行した token の検証済みバイト列から該当キーの正解を読む ( ディスク再読込をしない )。"""
     if not isinstance(token, SealToken) or not token.valid():
-        raise SealError("load_key", path, "verify_seal が発行した token が要る", type(token).__name__)
-    h = sha256_file(path)
-    if h not in {v for _, v in token.bound}:
-        raise SealError("load_key", path, "封印に束ねたファイルであること", h)
-    with open(path) as f:
-        return json.load(f)
+        raise SealError("load_key", str(path), "verify_seal が発行した token が要る", type(token).__name__)
+    if name is not None:
+        return token.bound_json(name, expected_path=path)
+    if path is None:
+        raise SealError("load_key", "", "束ねた名前またはパスが要る", None)
+    target = os.path.abspath(path)
+    for bname in token.bound_names():
+        if token.bound_path(bname) == target:
+            return token.bound_json(bname, expected_path=target)
+    raise SealError("load_key", path, "封印に束ねたファイルであること", target)

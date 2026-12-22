@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "meaning-preserving-model-toolkit"
+version = "0.3.0"
+description = "学習前同定検査、残余記録、正規証明書検証ツールキット"
+readme = "toolkit/README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "neco-quotient-encoding @ git+https://github.com/barineco/neco-quotient.git@v0.4.2#subdirectory=encoding/python",
+    "neco-quotient-certificate @ git+https://github.com/barineco/neco-quotient.git@v0.4.2#subdirectory=python",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+mpm-identifiability = "toolkit.identifiability.cli:main"
+
+[tool.setuptools]
+packages = ["toolkit", "toolkit.identifiability"]

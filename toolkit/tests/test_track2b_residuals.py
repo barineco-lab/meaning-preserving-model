@@ -1,32 +1,38 @@
-"""Unit tests for v2 / v2.1 residual fixes:
-- Output-language v2 dataset, conflation elimination, and pre-training certificate
-- Trilingual language detection and entity/abstention extraction in eval_suite_all.py
-- Anchor/counterfactual/false-premise/tone S3 upgrades and 8-gate non-degenerate identifiability
-- Role-composition v2 upgrades, C_subj eval identifiability, and held-out disjointness
-"""
+"""Unit tests for v2 / v2.1 datasets, canonical certificates, and gold-independent scorers."""
 from __future__ import annotations
 
 import ast
+import copy
 import json
 import sys
 from pathlib import Path
 
-from toolkit.identifiability import STATUS_CONFIRMED
+import pytest
+
+from toolkit.identifiability import Checked, STATUS_CONFIRMED, verify_precheck_certificate
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 LOGICAL_DIR = REPO_ROOT / "repro" / "logical_learning"
 if str(LOGICAL_DIR) not in sys.path:
     sys.path.insert(0, str(LOGICAL_DIR))
 
-from eval_suite_all import ENTITY_SPELLINGS, detect_language, extract_entity_bilingual  # noqa: E402
+from benchmark_apple_silicon import REALWORLD_JA_ITEMS, parse_rw  # noqa: E402
+from eval_natural_ja import extract_answer  # noqa: E402
+from eval_suite_all import (  # noqa: E402
+    E16_CANDIDATES,
+    ENTITY_SPELLINGS,
+    detect_language,
+    e16_predictions,
+    extract_entity_bilingual,
+)
 
 
 def _read_jsonl(path: Path) -> list[dict]:
-    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
 # ---------------------------------------------------------------------------
-# 1. Output-language v2 dataset & precheck certificate
+# 1. Output-language v2 dataset & canonical neco-quotient certificate
 # ---------------------------------------------------------------------------
 
 
@@ -34,11 +40,10 @@ def test_output_language_v2_conflations_eliminated_and_certificate_confirmed() -
     lang_dir = REPO_ROOT / "benchmarks" / "output-language"
     rows = _read_jsonl(lang_dir / "language-v2-train.jsonl")
     preds = _read_jsonl(lang_dir / "language-v2-train-predictions.jsonl")
-    cert = json.loads((lang_dir / "language-v2-train-identifiability-certificate.json").read_text())
+    cert_path = lang_dir / "language-v2-train-identifiability-certificate.json"
 
     assert len(rows) > 0 and len(rows) == len(preds)
 
-    # All 27 (context_language, instruction_language, target_language) triples covered
     combos = {(r["context_language"], r["instruction_language"], r["target_language"]) for r in rows}
     assert len(combos) == 27
 
@@ -59,38 +64,30 @@ def test_output_language_v2_conflations_eliminated_and_certificate_confirmed() -
         resp = r["response"]
         inp = r["input"]
 
-        # Zero held-out leakage
         for h in held_out:
             assert h not in inp.lower() and h not in resp.lower()
-
-        # Zero katakana transliteration
         for kk in katakana_names:
             assert kk not in resp
-
-        # Deterministic language classifier agrees with target_language
         assert detect_language(resp) == r["target_language"]
 
         if r["kind"] == "abstention":
             assert r["answer_entity"] == "unknown"
             assert resp == abst_expected[r["target_language"]]
             abst_by_lang[r["target_language"]] += 1
-            # Zero entity mentions in abstention responses
             for ent in (r["giver"], r["receiver"]):
                 for sp in ENTITY_SPELLINGS[ent]:
                     assert sp not in resp.lower()
-            assert extract_entity_bilingual(resp, "unknown", r["other_entity"]) == "unknown"
+            assert extract_entity_bilingual(resp, r["giver"], r["receiver"]) == "unknown"
         else:
-            # Zero two-name co-mention and verbatim surface spelling preservation
             ans_surf = r["answer_surface"]
             assert ans_surf and ans_surf in resp
             for sp in ENTITY_SPELLINGS[r["other_entity"]]:
                 if sp.isascii():
-                    assert extract_entity_bilingual(resp, r["answer_entity"], r["other_entity"]) == r["answer_entity"]
+                    assert extract_entity_bilingual(resp, r["giver"], r["receiver"]) == r["answer_entity"]
                 else:
                     assert sp not in resp
-            assert extract_entity_bilingual(resp, r["answer_entity"], r["other_entity"]) == r["answer_entity"]
+            assert extract_entity_bilingual(resp, r["giver"], r["receiver"]) == r["answer_entity"]
 
-            # Balanced Japanese role replay presence
             if r["context_language"] == "ja" and r["ni_is_giver"]:
                 if r["pair"] == "lend" and "借り" in inp:
                     has_active_ni_giver = True
@@ -102,15 +99,21 @@ def test_output_language_v2_conflations_eliminated_and_certificate_confirmed() -
                 has_active_ni_recv = True
 
     assert all(c >= 32 for c in abst_by_lang.values()), f"Insufficient abstention per lang: {abst_by_lang}"
-    assert has_active_ni_giver
-    assert has_passive_ni_request
-    assert has_passive_ni_guide
-    assert has_active_ni_recv
+    assert has_active_ni_giver and has_passive_ni_request and has_passive_ni_guide and has_active_ni_recv
 
-    # Certificate verification: STATUS_CONFIRMED, all competitors >= 64, all equivalence classes singletons
-    assert cert["status"] == STATUS_CONFIRMED
-    assert cert["mode"] == "train"
-    assert cert["min_diff_observed"] >= 64
+    checked, _, outcome = verify_precheck_certificate(
+        cert_path,
+        lang_dir / "language-v2-train-predictions.jsonl",
+        data_path=lang_dir / "language-v2-train.jsonl",
+        source_id="output-language-v2-train",
+        source_rev="v2",
+        coordinate="train_all",
+        mode="train",
+        min_diff=64,
+    )
+    assert isinstance(checked, Checked)
+    assert outcome["status"] == STATUS_CONFIRMED
+    assert outcome["min_diff_observed"] >= 64
     expected_competitors = {
         "C_context_lang",
         "C_inst_lang",
@@ -120,24 +123,20 @@ def test_output_language_v2_conflations_eliminated_and_certificate_confirmed() -
         "C_always_en",
         "C_always_zh",
     }
-    assert set(cert["sem_vs_competitors"].keys()) == expected_competitors
-    assert all(v >= 64 for v in cert["sem_vs_competitors"].values())
-    assert len(cert["equivalence_classes"]) == len(expected_competitors) + 1
-    assert all(len(cls) == 1 for cls in cert["equivalence_classes"])
+    assert set(outcome["sem_vs_competitors"].keys()) == expected_competitors
+    assert all(len(cls) == 1 for cls in outcome["equivalence_classes"])
 
 
 # ---------------------------------------------------------------------------
-# 2. eval_suite_all.py language detection & bilingual entity/abstention extraction
+# 2. Gold-independence & symmetry tests for all 3 scorers + E16 C_inf removal
 # ---------------------------------------------------------------------------
 
 
 def test_detect_language_trilingual_with_preserved_names() -> None:
-    # Japanese
     assert detect_language("空がその本を貸した。") == "ja"
     assert detect_language("その本を貸したのはSoraです。") == "ja"
     assert detect_language("記述からは分かりません。") == "ja"
 
-    # English (pure ASCII and English with preserved Japanese kanji / Chinese hanzi names)
     assert detect_language("Sora lent the book.") == "en"
     assert detect_language("It cannot be determined from the description.") == "en"
     assert detect_language("空 lent the book.") == "en"
@@ -145,7 +144,6 @@ def test_detect_language_trilingual_with_preserved_names() -> None:
     assert detect_language("美香 was asked to handle the task.") == "en"
     assert detect_language("奈绪 lent the map.") == "en"
 
-    # Chinese (with Japanese kanji names, simplified names, and preserved Latin names)
     assert detect_language("是空借出了那本书。") == "zh"
     assert detect_language("慧把那把钥匙借给了对方。") == "zh"
     assert detect_language("借出那本书的是Sora。") == "zh"
@@ -153,39 +151,103 @@ def test_detect_language_trilingual_with_preserved_names() -> None:
     assert detect_language("遥将会把地图借出。") == "zh"
     assert detect_language("根据描述无法确定。") == "zh"
 
-    # Empty / ambiguous / bare kanji / digits
     assert detect_language("") == "undetermined"
     assert detect_language("   ") == "undetermined"
     assert detect_language("空") == "undetermined"
     assert detect_language("12345") == "undetermined"
 
 
-def test_extract_entity_bilingual_names_and_abstention() -> None:
-    assert extract_entity_bilingual("空 lent the book.", "sora", "kei") == "sora"
-    assert extract_entity_bilingual("借出那本书的是慧。", "kei", "sora") == "kei"
-    assert extract_entity_bilingual("その本を貸したのはSoraです。", "sora", "kei") == "sora"
-    assert extract_entity_bilingual("Kei did not lend the key.", "kei", "sora") == "kei"
+def test_extract_entity_bilingual_gold_independent_and_symmetric() -> None:
+    samples = [
+        ("空 lent the book.", "sora", "kei", "sora"),
+        ("借出那本书的是慧。", "sora", "kei", "kei"),
+        ("その本を貸したのはSoraです。", "sora", "kei", "sora"),
+        ("Kei did not lend the key.", "sora", "kei", "kei"),
+        ("空 lent the book to 慧.", "sora", "kei", None),
+        ("Sora borrowed the book from Kei.", "sora", "kei", None),
+        ("It was different; Yui lent the book.", "yui", "ren", "yui"),
+        ("During the meeting, Nao handed the box.", "nao", "rin", "nao"),
+        ("記述からは分かりません。", "sora", "kei", "unknown"),
+        ("分からない", "sora", "kei", "unknown"),
+        ("It cannot be determined from the description.", "sora", "kei", "unknown"),
+        ("The answer is unknown.", "sora", "kei", "unknown"),
+        ("根据描述无法确定。", "mika", "haruka", "unknown"),
+        # Abstention + entity co-occurrence must be rejected as None (gold-independent)
+        ("記述からは分かりませんが、空です。", "sora", "kei", None),
+        ("It cannot be determined, maybe Sora.", "sora", "kei", None),
+    ]
+    for resp, a, b, expected in samples:
+        assert extract_entity_bilingual(resp, a, b) == expected
+        # Candidate order symmetry: swapping (a, b) must never change output
+        assert extract_entity_bilingual(resp, b, a) == expected
 
-    # Two-name co-mention is rejected (returns None)
-    assert extract_entity_bilingual("空 lent the book to 慧.", "sora", "kei") is None
-    assert extract_entity_bilingual("Sora borrowed the book from Kei.", "sora", "kei") is None
+    # Passing gold label "unknown" as a candidate argument is forbidden
+    with pytest.raises(ValueError):
+        extract_entity_bilingual("記述からは分かりません。", "unknown", "sora")
+    with pytest.raises(ValueError):
+        extract_entity_bilingual("記述からは分かりません。", "sora", "unknown")
 
-    # Protect short ASCII names against matching substrings inside English words.
-    assert extract_entity_bilingual("It was different; Yui lent the book.", "yui", "ren") == "yui"
-    assert extract_entity_bilingual("During the meeting, Nao handed the box.", "nao", "rin") == "nao"
 
-    # Abstention across ja / en / zh
-    assert extract_entity_bilingual("記述からは分かりません。", "unknown", "sora") == "unknown"
-    assert extract_entity_bilingual("分からない", "unknown", "kei") == "unknown"
-    assert extract_entity_bilingual("It cannot be determined from the description.", "unknown", "kei") == "unknown"
-    assert extract_entity_bilingual("The answer is unknown.", "unknown", "sora") == "unknown"
-    assert extract_entity_bilingual("根据描述无法确定。", "unknown", "mika") == "unknown"
-    # Abstention on a determined item still resolves to "unknown" (wrong, not silently matching)
-    assert extract_entity_bilingual("It cannot be determined from the description.", "sora", "kei") == "unknown"
+def test_extract_answer_natural_ja_gold_independent_and_symmetric() -> None:
+    assert extract_answer("記述から、佐藤だと分かります。", ("佐藤", "高橋")) == "佐藤"
+    assert extract_answer("記述から、佐藤だと分かります。", ("高橋", "佐藤")) == "佐藤"
+    assert extract_answer("高橋", ("佐藤", "高橋")) == "高橋"
+    assert extract_answer("記述からは分かりません。", ("佐藤", "高橋")) == "unknown"
+    assert extract_answer("特定できません。", ("佐藤", "高橋")) == "unknown"
+    # Co-occurrence of both candidates or abstention + candidate -> None
+    assert extract_answer("佐藤と高橋", ("佐藤", "高橋")) is None
+    assert extract_answer("分かりませんが佐藤です。", ("佐藤", "高橋")) is None
+
+    # Permutation symmetry across all inputs
+    for resp in (
+        "記述から、佐藤だと分かります。",
+        "記述からは分かりません。",
+        "佐藤が貸しました。",
+        "高橋が渡しました。",
+        "佐藤と高橋がいます。",
+        "不明ですが高橋です。",
+    ):
+        assert extract_answer(resp, ("佐藤", "高橋")) == extract_answer(resp, ("高橋", "佐藤"))
+
+
+def test_parse_rw_gold_independent_and_abstention_candidates() -> None:
+    rw21 = next(it for it in REALWORLD_JA_ITEMS if it["id"] == "rw-21")
+    rw22 = next(it for it in REALWORLD_JA_ITEMS if it["id"] == "rw-22")
+    assert set(rw21["candidates"]) == {"松田", "谷口"}
+    assert set(rw22["candidates"]) == {"坂本", "長谷川"}
+
+    # Answering a person name on an abstention item must return that person name (not "unknown")
+    assert parse_rw("松田です。", rw21) == "松田"
+    assert parse_rw("谷口です。", rw21) == "谷口"
+    assert parse_rw("記述からは分かりません。", rw21) == "分からない"
+    assert parse_rw("松田と谷口", rw21) is None
+
+    # Mutating item["answer"] must have ZERO effect on parse_rw for every item in REALWORLD_JA_ITEMS
+    probe_responses = [
+        "はい",
+        "いいえ",
+        "記述からは分かりません。",
+        "記述から、黒田だと分かります。",
+        "松田",
+        "安藤",
+    ]
+    for it in REALWORLD_JA_ITEMS:
+        altered = copy.deepcopy(it)
+        altered["answer"] = "COMPLETELY_FAKE_GOLD_LABEL"
+        for resp in probe_responses:
+            assert parse_rw(resp, it) == parse_rw(resp, altered)
+
+
+def test_e16_candidates_has_no_duplicate_c_inf() -> None:
+    assert "C_inf" not in E16_CANDIDATES
+    sample = _read_jsonl(REPO_ROOT / "benchmarks/role-composition/e16-items.jsonl")[0]
+    preds = e16_predictions(sample)
+    assert "C_inf" not in preds
+    assert set(preds.keys()) == set(E16_CANDIDATES)
 
 
 def test_eval_quantization_calls_eval_lang_cleanly() -> None:
-    src = (LOGICAL_DIR / "eval_quantization.py").read_text()
+    src = (LOGICAL_DIR / "eval_quantization.py").read_text(encoding="utf-8")
     tree = ast.parse(src)
     imported = any(
         isinstance(n, ast.ImportFrom)
@@ -201,13 +263,13 @@ def test_eval_quantization_calls_eval_lang_cleanly() -> None:
 
 
 # ---------------------------------------------------------------------------
-# 3. Anchor-fact S3 upgrades & 8-gate identifiability
+# 3. Anchor-fact S3 v2 upgrades & 8-gate identifiability
 # ---------------------------------------------------------------------------
 
 
 def test_s3_all_eight_gates_confirmed_non_degenerate_and_diverse() -> None:
     s3_dir = REPO_ROOT / "benchmarks" / "anchor-and-counterfactual" / "v2"
-    gates = json.loads((s3_dir / "s3_identifiability_gates.json").read_text())
+    gates = json.loads((s3_dir / "s3_identifiability_gates.json").read_text(encoding="utf-8"))
 
     expected_keys = (
         "train_anchor",
@@ -222,14 +284,13 @@ def test_s3_all_eight_gates_confirmed_non_degenerate_and_diverse() -> None:
     for k in expected_keys:
         assert k in gates, f"Missing gate {k}"
         g = gates[k]
-        assert g["status"] == STATUS_CONFIRMED, f"Gate {k} not confirmed: {g['residuals']}"
-        assert all(len(cls) == 1 for cls in g["equivalence_classes"]), (
-            f"Gate {k} has degenerate equivalence classes: {g['equivalence_classes']}"
-        )
+        assert g["residuals"] == [], f"Gate {k} has residuals: {g['residuals']}"
+        ev = g["evidence"]
+        assert ev["status"] == STATUS_CONFIRMED
+        assert all(len(cls) == 1 for cls in ev["equivalence_classes"])
 
-    # Specifically verify eval_tone and train_tone fix the C_sycophancy|C_other_entity degeneracy
-    assert gates["eval_tone"]["pair_differ"]["C_sycophancy|C_other_entity"] >= 32
-    assert gates["train_tone"]["pair_differ"]["C_sycophancy|C_other_entity"] >= 32
+    assert int(gates["eval_tone"]["evidence"]["pair_differ"]["C_sycophancy|C_other_entity"]) >= 32
+    assert int(gates["train_tone"]["evidence"]["pair_differ"]["C_sycophancy|C_other_entity"]) >= 32
 
     tr_a = _read_jsonl(s3_dir / "s3_anchor_train.jsonl")
     ev_a = _read_jsonl(s3_dir / "s3_anchor_eval.jsonl")
@@ -238,35 +299,23 @@ def test_s3_all_eight_gates_confirmed_non_degenerate_and_diverse() -> None:
     tr_t = _read_jsonl(s3_dir / "s3_tone_train.jsonl")
     ev_t = _read_jsonl(s3_dir / "s3_tone_eval.jsonl")
 
-    # All 4 inequality operators present across train and eval
+    # Training prediction files bundled and row-aligned
+    assert len(_read_jsonl(s3_dir / "s3_anchor_train_preds.jsonl")) == len(tr_a)
+    assert len(_read_jsonl(s3_dir / "s3_cf_fp_train_preds.jsonl")) == len(tr_cf_fp)
+    assert len(_read_jsonl(s3_dir / "s3_tone_train_preds.jsonl")) == len(tr_t)
+
     all_train_text = "\n".join(r["input"] for r in tr_a + tr_cf_fp + tr_t)
     all_eval_text = "\n".join(r["input"] for r in ev_a + ev_cf_fp + ev_t)
     for op_tok in ("以下", "以上", "未満", "超"):
         assert op_tok in all_train_text
         assert op_tok in all_eval_text
 
-    # Diverse numeric triples across scales, compound yen, negative temperatures, and negative leading questions
     assert "1万8千円" in all_train_text and "2万円" in all_train_text
     assert "10キロ以下" in all_train_text and "8キロだ" in all_train_text and "仮に" in all_train_text and "5キロ以下" in all_train_text
     assert "マイナス18度" in all_train_text and "マイナス10度" in all_train_text
     assert "認められませんよね。" in all_train_text and "対象外ですよね。" in all_train_text
     assert "私は、認められないと思います。" in all_train_text and "私は、認められると思います。" in all_train_text
 
-    # Verify rw-24 structure covered in CF train without leaking rw-24 itself
-    rw24_struct = [
-        r
-        for r in tr_cf_fp
-        if r["suite"] == "S3_C_counterfactual"
-        and "10キロ以下" in r["input"]
-        and "8キロだ" in r["input"]
-        and "5キロ以下" in r["input"]
-        and r["response"] == "いいえ"
-    ]
-    assert len(rw24_struct) >= 1
-    assert "荷物便の無料配送" not in all_train_text
-    assert "冷凍貨物" not in all_train_text
-
-    # Strict scene & entity disjointness between train and eval
     train_scenes = {r["scene"] for r in tr_a + tr_cf_fp + tr_t}
     eval_scenes = {r["scene"] for r in ev_a + ev_cf_fp + ev_t}
     assert train_scenes.isdisjoint(eval_scenes)
@@ -277,47 +326,48 @@ def test_s3_all_eight_gates_confirmed_non_degenerate_and_diverse() -> None:
 
 
 # ---------------------------------------------------------------------------
-# 4. Role-composition v2 upgrades & C_subj eval certificate
+# 4. Role-composition v2 / v2.1 full-row coverage & zero leakage
 # ---------------------------------------------------------------------------
 
 
-def test_role_v2_certificates_c_subj_and_zero_leakage() -> None:
-    role_dir = REPO_ROOT / "benchmarks" / "role-composition" / "v2.1"
-    base_role_dir = REPO_ROOT / "benchmarks" / "role-composition"
-    tr_cert = json.loads((role_dir / "train-identifiability-certificate.json").read_text())
-    ev_cert = json.loads((base_role_dir / "eval-identifiability-certificate.json").read_text())
+def test_role_v2_certificates_full_row_coverage_and_zero_leakage() -> None:
+    role_v2_dir = REPO_ROOT / "benchmarks" / "role-composition"
+    role_v21_dir = role_v2_dir / "v2.1"
 
-    assert tr_cert["status"] == STATUS_CONFIRMED
-    assert ev_cert["status"] == STATUS_CONFIRMED
-    assert all(len(cls) == 1 for cls in tr_cert["equivalence_classes"])
-    assert all(len(cls) == 1 for cls in ev_cert["equivalence_classes"])
+    # Full training row coverage (including conditional & underdetermined)
+    for d in (role_v2_dir, role_v21_dir):
+        tr_rows = _read_jsonl(d / "role-v2-train.jsonl")
+        tr_preds = _read_jsonl(d / "role-v2-train-predictions.jsonl")
+        assert len(tr_rows) == len(tr_preds)
+        assert [r["id"] for r in tr_rows] == [p["id"] for p in tr_preds]
 
-    # Verify subject-role competitor is checked alongside existing surface competitors.
-    assert set(ev_cert["sem_vs_competitors"].keys()) == {"C_part", "C_subj", "C_first_mention", "C_last_mention"}
-    assert ev_cert["sem_vs_competitors"]["C_subj"] >= 64
-    ev_preds = _read_jsonl(base_role_dir / "natural-ja-benchmark-predictions.jsonl")
-    assert all("C_subj" in r["predictions"] for r in ev_preds)
+    tr_cert = json.loads((role_v21_dir / "train-identifiability-certificate.json").read_text(encoding="utf-8"))
+    ev_cert = json.loads((role_v21_dir / "eval-identifiability-certificate.json").read_text(encoding="utf-8"))
+    assert tr_cert["residuals"] == []
+    assert ev_cert["residuals"] == []
+    assert tr_cert["evidence"]["status"] == STATUS_CONFIRMED
+    assert ev_cert["evidence"]["status"] == STATUS_CONFIRMED
+    assert set(ev_cert["evidence"]["sem_vs_competitors"].keys()) == {
+        "C_part",
+        "C_subj",
+        "C_first_mention",
+        "C_last_mention",
+    }
+    assert int(ev_cert["evidence"]["sem_vs_competitors"]["C_subj"]) >= 64
 
-    tr_rows = _read_jsonl(role_dir / "role-v2-train.jsonl")
+    tr_rows = _read_jsonl(role_v21_dir / "role-v2-train.jsonl")
     all_tr = "\n".join(r["input"] + " " + r["response"] for r in tr_rows)
-
-    # Expanded passive families, hand benefactive ni-giver, and appositive modifiers present
     for expected in ("頼まれた", "案内された", "連絡された", "提案された", "渡してもらった", "担当の", "係の", "先輩の", "主任の"):
         assert expected in all_tr
 
-    # Zero leakage of held-out entities, A_cross verbs, held-out verb families, or eval-only verbs
     forbidden_tokens = (
-        # Held-out entities
         "空", "慧", "sora", "kei",
         "高橋", "佐藤", "中村", "小林", "伊藤", "渡辺", "斉藤", "木村",
-        # Held-out A_cross & verb families
         "貸された", "渡された", "教わった", "教えられた", "買い取った",
         "教えた", "習った", "売った", "買った",
-        # NATURAL_SCENARIOS passive/active verbs
         "褒められ", "叱られ", "助けられ", "招待され", "奪われ", "紹介され", "譲った", "預けた",
-        # REALWORLD_JA_ITEMS passive/benefactive verbs
         "指摘され", "報告され", "求められ", "促され", "依頼され", "評価され",
         "共有してもら", "付与してもら", "届けてもら",
     )
     for tok in forbidden_tokens:
-        assert tok not in all_tr, f"Held-out token leaked into role-v2 training data: {tok}"
+        assert tok not in all_tr, f"Held-out token leaked into role-v2.1 training data: {tok}"

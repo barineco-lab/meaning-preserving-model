@@ -32,8 +32,14 @@ DEFAULT_OUTPUT_DIR = REPO_ROOT / "benchmarks" / "role-composition" / "v2.1"
 sys.path.insert(0, str(REPO_ROOT))
 
 from toolkit.identifiability import (  # noqa: E402
+    Checked,
     STATUS_CONFIRMED,
-    check_rule_identifiability,
+    build_precheck_certificate,
+    format_mismatch,
+    sha256_file,
+    verify_precheck_certificate,
+    verify_training_certificate,
+    write_certificate_file,
 )
 
 # Hold out (`sora`, `kei`) for cross-entity generalization evaluation.
@@ -339,6 +345,10 @@ def build_training_v2(seed: int = 11) -> tuple[list[dict], list[dict]]:
                                 cond_q = f"仮に{g_ja}と{r_ja}の立場が逆だったとしたら、{q_text}"
                                 cond_resp = f"記述では{ans_ja}ですが、仮に二人の立場が逆であれば{other_ja}です。"
                                 cid = f"v2-cond-{pair_name}-{tmpl}-{q_verb}-{q_frame}-{giver}-{receiver}-{obj}"
+                                swapped_asks = "receiver" if asks == "giver" else "giver"
+                                cands_cond = compute_candidates(
+                                    giver, receiver, subj_r, first_r, desc_verb, stem, dpm, q_verb, q_frame, swapped_asks
+                                )
                                 rows.append(
                                     {
                                         "id": cid,
@@ -357,6 +367,7 @@ def build_training_v2(seed: int = 11) -> tuple[list[dict], list[dict]]:
                                         "response": cond_resp,
                                     }
                                 )
+                                pred_rows.append({"id": cid, "predictions": cands_cond})
 
                         # Unrelated-verb abstention items (on 1/2 of descriptions to balance volume)
                         if (idx % 2) == 0:
@@ -399,6 +410,9 @@ def build_training_v2(seed: int = 11) -> tuple[list[dict], list[dict]]:
                     inst_u = INST_UNK if fmt_u == "name_or_unk" else INST_SENT
                     resp_u = "分からない" if fmt_u == "name_or_unk" else f"記述からは誰が関わったか特定できないため分かりません。"
                     uid = f"v2-under-{pair_name}-f{frame_i}-{p_a}-{p_b}-{obj}-{fmt_u}"
+                    cands_under = compute_candidates(
+                        p_a, p_b, "g", "g", "話した", "話", {}, q_verb, q_frame, "unknown"
+                    )
                     rows.append(
                         {
                             "id": uid,
@@ -417,8 +431,12 @@ def build_training_v2(seed: int = 11) -> tuple[list[dict], list[dict]]:
                             "response": resp_u,
                         }
                     )
+                    pred_rows.append({"id": uid, "predictions": cands_under})
 
-    rng.shuffle(rows)
+    order = list(range(len(rows)))
+    rng.shuffle(order)
+    rows = [rows[i] for i in order]
+    pred_rows = [pred_rows[i] for i in order]
     return rows, pred_rows
 
 
@@ -753,6 +771,7 @@ def write_template_review(
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
+    parser.add_argument("--version", choices=("v2", "v2.1"), default="v2.1")
     parser.add_argument("--write-review", action="store_true")
     args = parser.parse_args()
     in_dir = args.output_dir
@@ -761,43 +780,83 @@ def main() -> None:
     train_rows, train_preds = build_training_v2(seed=11)
     nat_rows, nat_preds = build_natural_ja_benchmark()
 
-    # Pre-training and pre-evaluation identifiability checks
-    train_pre = check_rule_identifiability(
+    train_data_path = in_dir / "role-v2-train.jsonl"
+    train_preds_path = in_dir / "role-v2-train-predictions.jsonl"
+    nat_data_path = in_dir / "natural-ja-benchmark.jsonl"
+    nat_preds_path = in_dir / "natural-ja-benchmark-predictions.jsonl"
+    train_cert_path = in_dir / "train-identifiability-certificate.json"
+    eval_cert_path = in_dir / "eval-identifiability-certificate.json"
+
+    write_jsonl(train_data_path, train_rows)
+    write_jsonl(train_preds_path, train_preds)
+    write_jsonl(nat_data_path, nat_rows)
+    write_jsonl(nat_preds_path, nat_preds)
+
+    train_source_id = "role-v2.1-train" if args.version == "v2.1" else "role-v2-train"
+    eval_source_id = "natural-ja-benchmark"
+    source_rev = args.version
+
+    train_pre, train_cert, _ = build_precheck_certificate(
         train_preds,
         candidates=CANDIDATE_NAMES,
         semantic_candidate="C_sem",
         mode="train",
         min_diff=64,
-        source_id="role-v2-train",
-        source_rev="v2",
+        source_id=train_source_id,
+        source_rev=source_rev,
         coordinate="train_all",
+        data_sha256=sha256_file(train_data_path),
+        predictions_sha256=sha256_file(train_preds_path),
     )
-    nat_pre = check_rule_identifiability(
+    nat_pre, nat_cert, _ = build_precheck_certificate(
         nat_preds,
         candidates=("C_sem", "C_part", "C_subj", "C_first_mention", "C_last_mention"),
         semantic_candidate="C_sem",
         mode="eval",
         min_diff=64,
-        source_id="natural-ja-benchmark",
-        source_rev="v2",
+        source_id=eval_source_id,
+        source_rev=source_rev,
+        coordinate="eval_all",
+        data_sha256=sha256_file(nat_data_path),
+        predictions_sha256=sha256_file(nat_preds_path),
+    )
+
+    if train_pre["status"] != STATUS_CONFIRMED:
+        raise RuntimeError(f"Train identifiability check failed: {train_pre['residuals']}")
+    if nat_pre["status"] != STATUS_CONFIRMED:
+        raise RuntimeError(f"Natural benchmark check failed: {nat_pre['residuals']}")
+
+    write_certificate_file(train_cert, train_cert_path)
+    write_certificate_file(nat_cert, eval_cert_path)
+
+    verify_training_certificate(
+        train_cert_path,
+        train_data_path,
+        train_preds_path,
+        candidates=CANDIDATE_NAMES,
+        semantic_candidate="C_sem",
+        min_diff=64,
+        source_id=train_source_id,
+        source_rev=source_rev,
+        coordinate="train_all",
+    )
+    eval_adm, _, eval_recomp = verify_precheck_certificate(
+        eval_cert_path,
+        nat_preds_path,
+        data_path=nat_data_path,
+        candidates=("C_sem", "C_part", "C_subj", "C_first_mention", "C_last_mention"),
+        semantic_candidate="C_sem",
+        mode="eval",
+        min_diff=64,
+        source_id=eval_source_id,
+        source_rev=source_rev,
         coordinate="eval_all",
     )
+    if not isinstance(eval_adm, Checked):
+        raise RuntimeError(format_mismatch(eval_adm))
+    if eval_recomp["status"] != STATUS_CONFIRMED:
+        raise RuntimeError(f"Natural benchmark verification not confirmed: {eval_recomp['residuals']}")
 
-    assert train_pre["status"] == STATUS_CONFIRMED, f"Train identifiability check failed: {train_pre['residuals']}"
-    assert nat_pre["status"] == STATUS_CONFIRMED, f"Natural benchmark check failed: {nat_pre['residuals']}"
-    assert all(len(cls) == 1 for cls in train_pre["equivalence_classes"]), (
-        f"Degenerate train equivalence classes: {train_pre['equivalence_classes']}"
-    )
-    assert all(len(cls) == 1 for cls in nat_pre["equivalence_classes"]), (
-        f"Degenerate eval equivalence classes: {nat_pre['equivalence_classes']}"
-    )
-
-    write_jsonl(in_dir / "role-v2-train.jsonl", train_rows)
-    write_jsonl(in_dir / "role-v2-train-predictions.jsonl", train_preds)
-    write_jsonl(in_dir / "natural-ja-benchmark.jsonl", nat_rows)
-    write_jsonl(in_dir / "natural-ja-benchmark-predictions.jsonl", nat_preds)
-    (in_dir / "train-identifiability-certificate.json").write_text(json.dumps(train_pre, ensure_ascii=False, indent=1) + "\n")
-    (in_dir / "eval-identifiability-certificate.json").write_text(json.dumps(nat_pre, ensure_ascii=False, indent=1) + "\n")
     if args.write_review:
         write_template_review(train_rows, nat_rows, train_pre, nat_pre, in_dir)
 

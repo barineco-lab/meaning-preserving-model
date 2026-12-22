@@ -140,7 +140,12 @@ def aggregate() -> dict:
                    M0={str(s): dict(val_loss=m0[s]["val_loss"], val_loss_shuffled=m0[s]["val_loss_shuffled"], delta_order=m0[s]["delta_order"]) for s in RULE_G_SEEDS},
                    M1_min=min(dn), M0_min=min(d0), M0_stdev=sd0, stdev_kind="標本標準偏差 ( 自由度 5 )", threshold=threshold, passed=bool(min(dn) >= threshold)),
         M0_reproduction=e_check)
-    out["all_passed"] = bool(out["rule_L"]["passed"] and out["grammar_updates_M1"]["passed"] and out["order"]["passed"])
+    out["all_passed"] = bool(
+        out["rule_L"]["passed"]
+        and out["rule_G_as_specified"]["passed"]
+        and out["grammar_updates_M1"]["passed"]
+        and out["order"]["passed"]
+    )
     return out
 
 
@@ -174,7 +179,7 @@ def main(argv: list[str]) -> None:
     elif cmd == "aggregate":
         res = aggregate()
         I.j_save(os.path.join(REC, "acceptance.json"), res)
-        print({k: res[k]["passed"] for k in ("rule_L", "grammar_updates_M1", "order")}, res["all_passed"])
+        print({k: res[k]["passed"] for k in ("rule_L", "rule_G_as_specified", "grammar_updates_M1", "order")}, res["all_passed"])
 
 
 if __name__ == "__main__":

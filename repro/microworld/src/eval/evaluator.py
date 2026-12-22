@@ -112,7 +112,8 @@ def evaluate(seal_dir: str, run_records: list[dict], outputs_dir: str, calibrati
     from . import answer_key                                        # 封印の検証の後にだけ import する
     keys: dict[int, dict] = {}
     for g in sorted({r["config"]["gen_seed"] for r in run_records}):
-        keys[g] = answer_key.load_key(S.bound_path(seal_dir, f"key_g{g}"), token)
+        key_name = f"key_g{g}"
+        keys[g] = answer_key.load_key(token.bound_path(key_name), token, name=key_name)
     outputs = {r["run_id"]: load_run_outputs(r["outputs_path"], token) for r in run_records
                if r.get("status") == "complete" and r.get("outputs_path")}
     agg = evaluate_runs(run_records, token, keys, outputs)
@@ -168,7 +169,8 @@ def k6_dose_record(seal_dir: str, run_records: list[dict], out_path: str | None 
             continue
         g = c["gen_seed"]
         if g not in keys:
-            keys[g] = answer_key.load_key(S.bound_path(seal_dir, f"key_g{g}"), token)
+            key_name = f"key_g{g}"
+            keys[g] = answer_key.load_key(token.bound_path(key_name), token, name=key_name)
         count = c["data"].get("freq_per_set")
         count = 250 if count is None else count
         out = load_run_outputs(r["outputs_path"], token)
@@ -210,7 +212,8 @@ def level1_switch_rates(seal_dir: str, run_records: list[dict], gen_seed: int = 
         if r.get("seal") is None or r["seal"]["manifest_sha256"] != token.manifest_sha256:
             raise S.SealError("level1_switch_rates", r.get("run_id"), "実行が、検証した封印の後に始まったこと", (r.get("seal") or {}).get("manifest_sha256"))
     from . import answer_key
-    key = answer_key.load_key(S.bound_path(seal_dir, f"key_g{gen_seed}"), token)
+    key_name = f"key_g{gen_seed}"
+    key = answer_key.load_key(token.bound_path(key_name), token, name=key_name)
     out = {}
     for r in run_records:
         if r.get("status") != "complete" or not r.get("outputs_path") or r["config"]["gen_seed"] != gen_seed:

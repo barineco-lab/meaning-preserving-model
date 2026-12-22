@@ -44,6 +44,7 @@ def _manifest_hash(m: dict) -> str:
 
 
 _ISSUED: set[int] = set()
+_BOUND_CACHE: dict[int, dict[str, tuple[str, str, bytes]]] = {}
 
 
 @dataclass(frozen=True)
@@ -59,7 +60,38 @@ class SealToken:
                     bound={k: v for k, v in self.bound})
 
     def valid(self) -> bool:
-        return self._nonce in _ISSUED
+        return self._nonce in _ISSUED and self._nonce in _BOUND_CACHE
+
+    def _require_entry(self, name: str) -> tuple[str, str, bytes]:
+        if not self.valid():
+            raise SealError("SealToken", self.seal_dir, "verify_seal が発行した有効な token が要る", self._nonce)
+        entries = _BOUND_CACHE[self._nonce]
+        if name not in entries:
+            raise SealError("SealToken", self.seal_dir, "封印に束ねた名前であること", name)
+        return entries[name]
+
+    def bound_names(self) -> tuple[str, ...]:
+        if not self.valid():
+            raise SealError("SealToken", self.seal_dir, "verify_seal が発行した有効な token が要る", self._nonce)
+        return tuple(_BOUND_CACHE[self._nonce].keys())
+
+    def bound_path(self, name: str) -> str:
+        path, _, _ = self._require_entry(name)
+        return path
+
+    def bound_bytes(self, name: str, expected_path: str | None = None) -> bytes:
+        path, _, raw = self._require_entry(name)
+        if expected_path is not None and os.path.abspath(expected_path) != path:
+            raise SealError(
+                "SealToken.bound_bytes",
+                expected_path,
+                "束ねたファイルの場所が封印の該当キーと一致すること",
+                dict(name=name, sealed_path=path, given_path=os.path.abspath(expected_path)),
+            )
+        return raw
+
+    def bound_json(self, name: str, expected_path: str | None = None):
+        return json.loads(self.bound_bytes(name, expected_path=expected_path).decode("utf-8"))
 
 
 def seal(predictions: dict, seal_dir: str, bound_files: dict[str, str], meta: dict | None = None, base: str = ROOT) -> dict:
@@ -91,7 +123,7 @@ def _resolve(base: str, rel: str) -> str:
 
 
 def verify_seal(seal_dir: str, base: str = ROOT) -> SealToken:
-    """封印の検証。manifest の自己ハッシュ、予測の SHA-256、束ねたファイルの SHA-256 を再計算する。"""
+    """封印の検証。manifest、予測、束ねたファイルをそれぞれ一度だけ読み SHA-256 を検証し、検証済みバイト列を token に保持する。"""
     mpath = os.path.join(seal_dir, MANIFEST)
     ppath = os.path.join(seal_dir, PREDICTIONS)
     if not os.path.isfile(mpath) or not os.path.isfile(ppath):
@@ -102,24 +134,32 @@ def verify_seal(seal_dir: str, base: str = ROOT) -> SealToken:
         raise SealError("verify_seal", mpath, "形式が一致すること", m.get("format"))
     if _manifest_hash(m) != m.get("manifest_sha256"):
         raise SealError("verify_seal", mpath, "manifest の自己ハッシュが一致すること", m.get("manifest_sha256"))
-    if sha256_file(ppath) != m["predictions_sha256"]:
+    with open(ppath, "rb") as f:
+        pred_raw = f.read()
+    pred_sha = hashlib.sha256(pred_raw).hexdigest()
+    if pred_sha != m["predictions_sha256"]:
         raise SealError("verify_seal", ppath, "予測のファイルの SHA-256 が封印時と一致すること", m["predictions_sha256"])
     bound = []
+    verified_files: dict[str, tuple[str, str, bytes]] = {}
     for name, ent in sorted(m["bound"].items()):
-        path = _resolve(base, ent["path"])
+        path = os.path.abspath(_resolve(base, ent["path"]))
         if not os.path.isfile(path):
             raise SealError("verify_seal", ent["path"], "束ねたファイルが存在すること", name)
-        h = sha256_file(path)
+        with open(path, "rb") as f:
+            raw = f.read()
+        h = hashlib.sha256(raw).hexdigest()
         if h != ent["sha256"]:
             raise SealError("verify_seal", ent["path"], "束ねたファイルの SHA-256 が封印時と一致すること", dict(name=name, sealed=ent["sha256"], now=h))
         bound.append((name, h))
+        verified_files[name] = (path, h, raw)
     nonce = len(_ISSUED) + 1 + (id(m) & 0xFFFF) * 1000
     while nonce in _ISSUED:
         nonce += 1
     _ISSUED.add(nonce)
+    _BOUND_CACHE[nonce] = verified_files
     return SealToken(os.path.abspath(seal_dir), m["manifest_sha256"], m["predictions_sha256"], tuple(bound), nonce)
 
 
 def bound_path(seal_dir: str, name: str, base: str = ROOT) -> str:
     with open(os.path.join(seal_dir, MANIFEST), "rb") as f:
-        return _resolve(base, json.loads(f.read().decode("utf-8"))["bound"][name]["path"])
+        return os.path.abspath(_resolve(base, json.loads(f.read().decode("utf-8"))["bound"][name]["path"]))

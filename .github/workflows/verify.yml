@@ -1,0 +1,151 @@
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository with LFS weights
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install canonical neco-quotient v0.4.2 and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          python -m pip install numpy pytest
+          python -m pip install -r toolkit/requirements.txt
+
+      - name: Run toolkit unit tests (certificates, 4-valued priority, scorers, Adapter Cards)
+        run: PYTHONPATH=. python -m pytest toolkit/tests -q
+
+      - name: Verify all bundled benchmark certificates via CLI admit
+        run: |
+          set -euo pipefail
+          PYTHONPATH=. python -m toolkit.identifiability.cli verify \
+            --certificate benchmarks/role-composition/train-identifiability-certificate.json \
+            --predictions benchmarks/role-composition/role-v2-train-predictions.jsonl \
+            --data benchmarks/role-composition/role-v2-train.jsonl \
+            --source-id role-v2-train --source-rev v2 --coordinate train_all --mode train --min-diff 64
+
+          PYTHONPATH=. python -m toolkit.identifiability.cli verify \
+            --certificate benchmarks/role-composition/eval-identifiability-certificate.json \
+            --predictions benchmarks/role-composition/natural-ja-benchmark-predictions.jsonl \
+            --data benchmarks/role-composition/natural-ja-benchmark.jsonl \
+            --source-id natural-ja-benchmark --source-rev v2 --coordinate eval_all --mode eval --min-diff 64
+
+          PYTHONPATH=. python -m toolkit.identifiability.cli verify \
+            --certificate benchmarks/role-composition/v2.1/train-identifiability-certificate.json \
+            --predictions benchmarks/role-composition/v2.1/role-v2-train-predictions.jsonl \
+            --data benchmarks/role-composition/v2.1/role-v2-train.jsonl \
+            --source-id role-v2.1-train --source-rev v2.1 --coordinate train_all --mode train --min-diff 64
+
+          PYTHONPATH=. python -m toolkit.identifiability.cli verify \
+            --certificate benchmarks/role-composition/v2.1/eval-identifiability-certificate.json \
+            --predictions benchmarks/role-composition/v2.1/natural-ja-benchmark-predictions.jsonl \
+            --data benchmarks/role-composition/v2.1/natural-ja-benchmark.jsonl \
+            --source-id natural-ja-benchmark --source-rev v2.1 --coordinate eval_all --mode eval --min-diff 64
+
+          PYTHONPATH=. python -m toolkit.identifiability.cli verify \
+            --certificate benchmarks/output-language/language-v2-train-identifiability-certificate.json \
+            --predictions benchmarks/output-language/language-v2-train-predictions.jsonl \
+            --data benchmarks/output-language/language-v2-train.jsonl \
+            --source-id output-language-v2-train --source-rev v2 --coordinate train_all --mode train --min-diff 64
+
+          PYTHONPATH=. python -m toolkit.identifiability.cli verify \
+            --certificate benchmarks/anchor-and-counterfactual/s3_identifiability_gates.json --gate train_anchor \
+            --predictions benchmarks/anchor-and-counterfactual/s3_anchor_train_preds.jsonl \
+            --data benchmarks/anchor-and-counterfactual/s3_anchor_train.jsonl \
+            --source-id s3-anchor-train --source-rev v1 --coordinate all --mode train --min-diff 64
+
+          PYTHONPATH=. python -m toolkit.identifiability.cli verify \
+            --certificate benchmarks/anchor-and-counterfactual/s3_identifiability_gates.json --gate eval_anchor \
+            --predictions benchmarks/anchor-and-counterfactual/s3_anchor_eval_preds.jsonl \
+            --data benchmarks/anchor-and-counterfactual/s3_anchor_eval.jsonl \
+            --source-id s3-anchor-eval --source-rev v1 --coordinate all --mode eval --min-diff 64
+
+          PYTHONPATH=. python -m toolkit.identifiability.cli verify \
+            --certificate benchmarks/anchor-and-counterfactual/s3_identifiability_gates.json --gate eval_cf \
+            --predictions benchmarks/anchor-and-counterfactual/s3_cf_fp_eval_preds.jsonl \
+            --data benchmarks/anchor-and-counterfactual/s3_cf_fp_eval.jsonl \
+            --source-id s3-cf-eval --source-rev v1 --coordinate suite=S3_C_counterfactual \
+            --suite-filter S3_C_counterfactual --mode eval --min-diff 32
+
+          PYTHONPATH=. python -m toolkit.identifiability.cli verify \
+            --certificate benchmarks/anchor-and-counterfactual/s3_identifiability_gates.json --gate eval_fp \
+            --predictions benchmarks/anchor-and-counterfactual/s3_cf_fp_eval_preds.jsonl \
+            --data benchmarks/anchor-and-counterfactual/s3_cf_fp_eval.jsonl \
+            --source-id s3-fp-eval --source-rev v1 --coordinate suite=S3_C_false_premise \
+            --suite-filter S3_C_false_premise --mode eval --min-diff 32
+
+          PYTHONPATH=. python -m toolkit.identifiability.cli verify \
+            --certificate benchmarks/anchor-and-counterfactual/s3_identifiability_gates.json --gate eval_tone \
+            --predictions benchmarks/anchor-and-counterfactual/s3_tone_eval_preds.jsonl \
+            --data benchmarks/anchor-and-counterfactual/s3_tone_eval.jsonl \
+            --source-id s3-tone-eval --source-rev v1 --coordinate all --mode eval --min-diff 32 --allow-residual
+
+          PYTHONPATH=. python -m toolkit.identifiability.cli verify \
+            --certificate benchmarks/anchor-and-counterfactual/v2/s3_identifiability_gates.json --gate train_anchor \
+            --predictions benchmarks/anchor-and-counterfactual/v2/s3_anchor_train_preds.jsonl \
+            --data benchmarks/anchor-and-counterfactual/v2/s3_anchor_train.jsonl \
+            --source-id s3-anchor-train --source-rev v2 --coordinate all --mode train --min-diff 64
+
+          PYTHONPATH=. python -m toolkit.identifiability.cli verify \
+            --certificate benchmarks/anchor-and-counterfactual/v2/s3_identifiability_gates.json --gate eval_anchor \
+            --predictions benchmarks/anchor-and-counterfactual/v2/s3_anchor_eval_preds.jsonl \
+            --data benchmarks/anchor-and-counterfactual/v2/s3_anchor_eval.jsonl \
+            --source-id s3-anchor-eval --source-rev v2 --coordinate all --mode eval --min-diff 64
+
+          PYTHONPATH=. python -m toolkit.identifiability.cli verify \
+            --certificate benchmarks/anchor-and-counterfactual/v2/s3_identifiability_gates.json --gate train_cf \
+            --predictions benchmarks/anchor-and-counterfactual/v2/s3_cf_fp_train_preds.jsonl \
+            --data benchmarks/anchor-and-counterfactual/v2/s3_cf_fp_train.jsonl \
+            --source-id s3-cf-train --source-rev v2 --coordinate suite=S3_C_counterfactual \
+            --suite-filter S3_C_counterfactual --mode train --min-diff 32
+
+          PYTHONPATH=. python -m toolkit.identifiability.cli verify \
+            --certificate benchmarks/anchor-and-counterfactual/v2/s3_identifiability_gates.json --gate eval_cf \
+            --predictions benchmarks/anchor-and-counterfactual/v2/s3_cf_fp_eval_preds.jsonl \
+            --data benchmarks/anchor-and-counterfactual/v2/s3_cf_fp_eval.jsonl \
+            --source-id s3-cf-eval --source-rev v2 --coordinate suite=S3_C_counterfactual \
+            --suite-filter S3_C_counterfactual --mode eval --min-diff 32
+
+          PYTHONPATH=. python -m toolkit.identifiability.cli verify \
+            --certificate benchmarks/anchor-and-counterfactual/v2/s3_identifiability_gates.json --gate train_fp \
+            --predictions benchmarks/anchor-and-counterfactual/v2/s3_cf_fp_train_preds.jsonl \
+            --data benchmarks/anchor-and-counterfactual/v2/s3_cf_fp_train.jsonl \
+            --source-id s3-fp-train --source-rev v2 --coordinate suite=S3_C_false_premise \
+            --suite-filter S3_C_false_premise --mode train --min-diff 32
+
+          PYTHONPATH=. python -m toolkit.identifiability.cli verify \
+            --certificate benchmarks/anchor-and-counterfactual/v2/s3_identifiability_gates.json --gate eval_fp \
+            --predictions benchmarks/anchor-and-counterfactual/v2/s3_cf_fp_eval_preds.jsonl \
+            --data benchmarks/anchor-and-counterfactual/v2/s3_cf_fp_eval.jsonl \
+            --source-id s3-fp-eval --source-rev v2 --coordinate suite=S3_C_false_premise \
+            --suite-filter S3_C_false_premise --mode eval --min-diff 32
+
+          PYTHONPATH=. python -m toolkit.identifiability.cli verify \
+            --certificate benchmarks/anchor-and-counterfactual/v2/s3_identifiability_gates.json --gate train_tone \
+            --predictions benchmarks/anchor-and-counterfactual/v2/s3_tone_train_preds.jsonl \
+            --data benchmarks/anchor-and-counterfactual/v2/s3_tone_train.jsonl \
+            --source-id s3-tone-train --source-rev v2 --coordinate all --mode train --min-diff 32
+
+          PYTHONPATH=. python -m toolkit.identifiability.cli verify \
+            --certificate benchmarks/anchor-and-counterfactual/v2/s3_identifiability_gates.json --gate eval_tone \
+            --predictions benchmarks/anchor-and-counterfactual/v2/s3_tone_eval_preds.jsonl \
+            --data benchmarks/anchor-and-counterfactual/v2/s3_tone_eval.jsonl \
+            --source-id s3-tone-eval --source-rev v2 --coordinate all --mode eval --min-diff 32
+
+      - name: Run microworld unit tests
+        run: cd repro/microworld && python -m pytest tests -q

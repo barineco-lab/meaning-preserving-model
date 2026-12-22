@@ -1,0 +1,2 @@
+neco-quotient-encoding @ git+https://github.com/barineco/neco-quotient.git@v0.4.2#subdirectory=encoding/python
+neco-quotient-certificate @ git+https://github.com/barineco/neco-quotient.git@v0.4.2#subdirectory=python

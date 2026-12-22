@@ -34,7 +34,7 @@ try:
 except ImportError:  # pragma: no cover - allow pure-Python helper imports without torch
     torch = None  # type: ignore[assignment]
 
-E16_CANDIDATES = ("C_sem", "C_alt", "C_alt_stem", "C_subj", "C_part", "C_vocab", "C_lex", "C_inf")
+E16_CANDIDATES = ("C_sem", "C_alt", "C_alt_stem", "C_subj", "C_part", "C_vocab", "C_lex")
 E16_TRAINED_VERBS = ("貸した", "借りた", "渡した", "受け取った")
 E16_SWAP = {"kara": "ga", "ni": "ga"}
 E16_VERB_DESCRIPTIONS = {
@@ -122,7 +122,6 @@ def e16_predictions(item: dict) -> dict[str, str | None]:
         "C_part": {"ni": item["receiver"], "kara": item["giver"]}.get(item["frame"]),
         "C_vocab": c_sem if item["question_verb"] in E16_TRAINED_VERBS else "unknown",
         "C_lex": c_lex,
-        "C_inf": c_sem,
     }
 
 
@@ -210,7 +209,7 @@ def eval_nat_ja(model, tok, batch: int) -> dict:
     by_suite: dict[str, dict] = {}
     by_fmt: dict[str, dict] = {}
     for it, resp, lh in zip(items, outs, lhs):
-        ans = nat_extract(resp, it)
+        ans = nat_extract(resp, (it["giver"], it["receiver"]))
         ok = int(ans == it["answer"])
         ledger_rows.append({"id": it["id"], "answer": ans, "predictions": preds_map[it["id"]]})
         s = by_suite.setdefault(it["suite"], {"n": 0, "ok": 0, "unres": 0, "ni_n": 0, "ni_ok": 0})
@@ -290,17 +289,22 @@ def _has_entity_spelling(low: str, entity: str) -> bool:
     return False
 
 
-def extract_entity_bilingual(resp: str, ans_ent: str, oth_ent: str) -> str | None:
+def extract_entity_bilingual(resp: str, entity_a: str, entity_b: str) -> str | None:
+    if not entity_a or not entity_b or entity_a == "unknown" or entity_b == "unknown":
+        raise ValueError(f"Candidate entities must be concrete participant names, got ({entity_a!r}, {entity_b!r})")
+    if entity_a == entity_b:
+        raise ValueError(f"Candidate entities must be distinct, got {entity_a!r}")
     low = resp.lower()
-    has_a = _has_entity_spelling(low, ans_ent)
-    has_o = _has_entity_spelling(low, oth_ent)
+    has_a = _has_entity_spelling(low, entity_a)
+    has_b = _has_entity_spelling(low, entity_b)
     if any(cue in low for cue in ABSTENTION_CUES):
-        if ans_ent == "unknown" or (not has_a and not has_o):
+        if not has_a and not has_b:
             return "unknown"
-    if has_a and not has_o:
-        return ans_ent
-    if has_o and not has_a:
-        return oth_ent
+        return None
+    if has_a and not has_b:
+        return entity_a
+    if has_b and not has_a:
+        return entity_b
     return None
 
 
@@ -314,7 +318,11 @@ def eval_lang(model, tok, batch: int) -> dict:
     by_pair: dict[str, dict] = {}
     for it, resp in zip(items, outs):
         dl = detect_language(resp)
-        ent = extract_entity_bilingual(resp, it["answer_entity"], it["other_entity"])
+        if "giver" in it and "receiver" in it:
+            cand_a, cand_b = it["giver"], it["receiver"]
+        else:
+            cand_a, cand_b = sorted((it["answer_entity"], it["other_entity"]))
+        ent = extract_entity_bilingual(resp, cand_a, cand_b)
         lo = int(dl == it["target_language"])
         ro = int(ent == it["answer_entity"])
         bo = int(lo and ro)

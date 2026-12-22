@@ -144,13 +144,19 @@ def test_reference_transition_needs_total_and_key_part_at_the_same_point():
     assert J.run_flags(same, th, "ref", U)["satisfied"]
 
 
-def test_empty_theta2_and_theta3_are_dropped_from_the_acquisition_condition():
+def test_empty_theta_ranges_reject_acquisition_and_hold_derivation():
     low = dict(O1=0.1, O2=0.0, O3=0.0)
+    high = dict(O1=0.1, O2=0.9, O3=0.9)
     assert not J.acquired(low, _theta("zen", ["Sb"])["zen|Sb"])
-    assert J.acquired(low, _theta("zen", ["Sb"], e2=True, e3=True)["zen|Sb"])
-    assert not J.acquired(dict(O1=0.6, O2=0.9, O3=0.9), _theta("zen", ["Sb"], e2=True, e3=True)["zen|Sb"])
-    only3 = _theta("zen", ["Sb"], e2=True)["zen|Sb"]
-    assert not J.acquired(dict(O1=0.1, O2=0.0, O3=0.0), only3) and J.acquired(dict(O1=0.1, O2=0.0, O3=0.9), only3)
+    assert J.acquired(high, _theta("zen", ["Sb"])["zen|Sb"])
+    assert not J.acquired(high, _theta("zen", ["Sb"], e2=True)["zen|Sb"])
+    assert not J.acquired(high, _theta("zen", ["Sb"], e3=True)["zen|Sb"])
+    assert not J.acquired(high, _theta("zen", ["Sb"], e2=True, e3=True)["zen|Sb"])
+    th_e1 = dict(_theta("zen", ["Sb"])["zen|Sb"], theta1_empty=True)
+    assert not J.acquired(high, th_e1)
+    assert not J.acquired(dict(O1=float("nan"), O2=0.9, O3=0.9), _theta("zen", ["Sb"])["zen|Sb"])
+    empty_m0 = J.m0_state([])
+    assert empty_m0["state"] == "入力が空" and empty_m0["n_satisfied"] == 0 and not empty_m0["transitions"] and empty_m0["false_transition_upper"] is None
 
 
 def test_false_acquisition_counts_nc_runs_that_satisfy_the_premise_criteria_at_either_point():

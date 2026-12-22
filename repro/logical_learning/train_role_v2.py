@@ -24,7 +24,7 @@ REPO_ROOT = HERE.parents[1]
 DEFAULT_BENCHMARK_DIR = REPO_ROOT / "benchmarks" / "role-composition"
 sys.path.insert(0, str(REPO_ROOT))
 
-from toolkit.identifiability import STATUS_CONFIRMED  # noqa: E402
+from toolkit.identifiability import verify_training_certificate  # noqa: E402
 
 DEVICE = "cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu")
 if DEVICE == "cuda":
@@ -105,8 +105,12 @@ def neutral_kl(model, tok, texts: list[str]) -> torch.Tensor:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", default=DEFAULT_MODEL)
-    parser.add_argument("--data", type=Path, default=DEFAULT_BENCHMARK_DIR / "role-v2-train.jsonl")
-    parser.add_argument("--cert", type=Path, default=DEFAULT_BENCHMARK_DIR / "train-identifiability-certificate.json")
+    parser.add_argument("--data", type=Path, default=DEFAULT_BENCHMARK_DIR / "v2.1" / "role-v2-train.jsonl")
+    parser.add_argument("--predictions", type=Path)
+    parser.add_argument("--cert", type=Path, default=DEFAULT_BENCHMARK_DIR / "v2.1" / "train-identifiability-certificate.json")
+    parser.add_argument("--source-id")
+    parser.add_argument("--source-rev")
+    parser.add_argument("--coordinate", default="train_all")
     parser.add_argument("--layers", type=int, nargs=2, default=[0, 15], metavar=("FIRST", "LAST"))
     parser.add_argument("--rank", type=int, default=16)
     parser.add_argument("--steps", type=int, default=200)
@@ -120,9 +124,21 @@ def main() -> None:
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
 
-    # Pre-training identifiability enforcement
-    cert = json.loads(args.cert.read_text())
-    assert cert.get("status") == STATUS_CONFIRMED, f"Refusing to train: identifiability check status is {cert.get('status')}"
+    preds_path = args.predictions or args.data.with_name(f"{args.data.stem}-predictions.jsonl")
+    is_v21 = "v2.1" in args.data.parts
+    source_id = args.source_id or ("role-v2.1-train" if is_v21 else "role-v2-train")
+    source_rev = args.source_rev or ("v2.1" if is_v21 else "v2")
+    _, cert_sha256 = verify_training_certificate(
+        args.cert,
+        args.data,
+        preds_path,
+        candidates=("C_sem", "C_part", "C_subj", "C_alt", "C_alt_stem", "C_first_mention", "C_last_mention"),
+        semantic_candidate="C_sem",
+        min_diff=64,
+        source_id=source_id,
+        source_rev=source_rev,
+        coordinate=args.coordinate,
+    )
 
     random.seed(args.seed)
     torch.manual_seed(args.seed)
@@ -198,7 +214,7 @@ def main() -> None:
                 **{k: str(v) for k, v in vars(args).items()},
                 "device": DEVICE,
                 "rows": len(rows),
-                "cert_sha256": cert.get("certificate_sha256"),
+                "cert_sha256": cert_sha256,
                 "total_seconds": round(time.time() - t_start, 1),
             },
             ensure_ascii=False,

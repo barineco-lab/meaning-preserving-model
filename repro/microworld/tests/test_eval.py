@@ -294,12 +294,27 @@ def test_key_content_is_read_only_after_seal_manifest_verification(tmp_path, mon
     sd, recs, od = build_world(tmp_path)
     opened, _ = _spy(monkeypatch)
     EV.evaluate(sd, recs, od)
-    reads = _content_reads(opened)
+    # Key files are opened exactly once in binary mode during verify_seal, after reading manifest,
+    # with zero second disk read (no TOCTOU window).
+    assert not _content_reads(opened)
+    key_opens = [(i, f, m) for i, (f, m) in enumerate(opened) if "key_g" in os.path.basename(f)]
     manifest = min(i for i, (f, _) in enumerate(opened) if f.endswith(S.MANIFEST))
-    assert reads and manifest < min(reads)
-    for i in reads:
-        f = opened[i][0]
-        assert any(opened[j][0] == f and "b" in opened[j][1] for j in range(manifest, i))
+    assert len(key_opens) == 3
+    assert manifest < min(i for i, _, _ in key_opens)
+    assert all("b" in m for _, _, m in key_opens)
+    assert len({f for _, f, _ in key_opens}) == 3
+
+
+def test_toctou_tamper_after_verify_seal_cannot_alter_loaded_key_and_rejects_mismatched_key(tmp_path):
+    from src.eval import answer_key as AK
+    sd, man, bound = make_sealed(tmp_path, {0: synth_key(0, (5, 5, 5)), 1: synth_key(1, (5, 5, 5))})
+    tok = S.verify_seal(sd)
+    with open(bound["key_g0"], "w") as f:
+        f.write('{"gen_seed": 999, "tampered": true}')
+    loaded = AK.load_key(tok.bound_path("key_g0"), tok, name="key_g0")
+    assert loaded["gen_seed"] == 0 and "tampered" not in loaded
+    with pytest.raises(S.SealError):
+        AK.load_key(bound["key_g1"], tok, name="key_g0")
 
 
 def test_run_started_before_seal_is_rejected(tmp_path):

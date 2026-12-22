@@ -3,22 +3,48 @@ from __future__ import annotations
 
 import itertools
 import math
+from collections.abc import Mapping, Sequence
 from typing import Any
 
-from .certificate import Certificate, canonical_residuals, sha256_canonical
+from .certificate import (
+    Certificate,
+    CrossLanguage,
+    Ok,
+    ProjectionDigest,
+    RULE_LEDGER_V2,
+    ResidualSet,
+    SourceRef,
+    bind_source_revision,
+    canonical_residuals,
+    decode_canonical,
+    encode_certificate_bytes,
+    from_json_value,
+    sha256_canonical,
+    stringify_evidence,
+    to_json_value,
+)
 from .precheck import STATUS_CONFIRMED, STATUS_FAILED, STATUS_RESIDUAL, STATUS_STOPPED
 
 
+def _has_nonfinite(value: Any) -> bool:
+    if isinstance(value, float):
+        return not math.isfinite(value)
+    if isinstance(value, (list, tuple)):
+        return any(_has_nonfinite(v) for v in value)
+    if isinstance(value, Mapping):
+        return any(_has_nonfinite(v) for v in value.values())
+    return False
+
+
 def _binomial_two_sided_p(k: int, n: int) -> float:
-    """Exact two-sided binomial sign-test p-value for H0: p = 0.5."""
     if n <= 0:
         return 1.0
     m = min(k, n - k)
-    tail = sum(math.comb(n, i) for i in range(m + 1)) / (2 ** n)
+    tail = sum(math.comb(n, i) for i in range(m + 1)) / (2**n)
     return min(1.0, 2.0 * tail)
 
 
-def tally_pair(rows: list[dict[str, Any]], a: str, b: str) -> dict[str, Any]:
+def tally_pair(rows: Sequence[Mapping[str, Any]], a: str, b: str) -> dict[str, Any]:
     differ = 0
     a_hits = 0
     b_hits = 0
@@ -47,29 +73,79 @@ def tally_pair(rows: list[dict[str, Any]], a: str, b: str) -> dict[str, Any]:
     }
 
 
-def beats(count: dict[str, Any], a: str, b: str, ratio: float = 4.0, min_share: float = 0.5) -> bool:
+def beats(count: Mapping[str, Any], a: str, b: str, ratio: float = 4.0, min_share: float = 0.5) -> bool:
     differ = count["differ"]
     if differ <= 0:
         return False
     return count[a] >= ratio * count[b] and count[a] >= min_share * differ
 
 
+def _failed_ledger(reason: str, code: str) -> dict[str, Any]:
+    return {
+        "status": STATUS_FAILED,
+        "epistemic_update": "Failed",
+        "reason": reason,
+        "residuals": [f"failed:{code}"],
+    }
+
+
 def match_single_run(
-    rows: list[dict[str, Any]],
-    candidates: list[str] | tuple[str, ...],
+    rows: Sequence[Mapping[str, Any]],
+    candidates: Sequence[str],
     semantic_candidate: str = "C_sem",
     ratio: float = 4.0,
     min_share: float = 0.5,
     limit_hits: int | None = None,
     excluded_from_tournament: set[str] | None = None,
 ) -> dict[str, Any]:
-    """Match a single run's per-item answers against candidate predictions without scalar collapse.
+    """Match a single run's answers against candidates strictly following 失敗 > 停止 > 残余 > 確定."""
+    if (
+        isinstance(ratio, bool)
+        or not isinstance(ratio, (int, float))
+        or not math.isfinite(ratio)
+        or ratio <= 0
+    ):
+        return _failed_ledger(f"Invalid ratio: {ratio!r}", "invalid_ratio")
+    if (
+        isinstance(min_share, bool)
+        or not isinstance(min_share, (int, float))
+        or not math.isfinite(min_share)
+        or not (0 < min_share <= 1)
+    ):
+        return _failed_ledger(f"Invalid min_share: {min_share!r}", "invalid_min_share")
+    if limit_hits is not None and (isinstance(limit_hits, bool) or not isinstance(limit_hits, int) or limit_hits < 0):
+        return _failed_ledger(f"Invalid limit_hits: {limit_hits!r}", "invalid_limit_hits")
 
-    Each row must contain `answer` (extracted label or None) and `predictions` (dict[candidate, label | None]).
-    """
-    cand_list = [c for c in candidates if c not in (excluded_from_tournament or ())]
+    all_cands = list(candidates)
+    if not all_cands:
+        return _failed_ledger("Empty candidates", "empty_candidates")
+    if len(set(all_cands)) != len(all_cands):
+        return _failed_ledger("Duplicate candidate names", "duplicate_candidates")
+    if semantic_candidate not in all_cands:
+        return _failed_ledger(
+            f"Semantic candidate {semantic_candidate!r} not in candidates", "missing_semantic_candidate"
+        )
+
+    excluded = set(excluded_from_tournament or ())
+    unknown_excluded = sorted(excluded - set(all_cands))
+    if unknown_excluded:
+        return _failed_ledger(f"Unknown excluded candidates: {unknown_excluded}", "unknown_excluded_candidate")
+    if semantic_candidate in excluded:
+        return _failed_ledger(
+            f"Semantic candidate {semantic_candidate!r} cannot be excluded", "excluded_semantic_candidate"
+        )
+
+    cand_list = [c for c in all_cands if c not in excluded]
+    if len(cand_list) < 2:
+        return _failed_ledger("No active competitor candidates remain after exclusions", "no_active_competitors")
     if not rows:
-        return {"status": STATUS_FAILED, "reason": "Empty rows"}
+        return _failed_ledger("Empty rows", "empty_rows")
+
+    for idx, r in enumerate(rows):
+        if not isinstance(r, Mapping) or not isinstance(r.get("predictions"), Mapping):
+            return _failed_ledger(f"Row {idx} missing predictions mapping", "invalid_row")
+        if _has_nonfinite(r.get("answer")) or _has_nonfinite(r["predictions"]):
+            return _failed_ledger(f"Non-finite value in row {idx}", "nonfinite_value")
 
     pairs: dict[str, dict[str, Any]] = {}
     losers: set[str] = set()
@@ -103,29 +179,37 @@ def match_single_run(
         if not hit_any:
             no_candidate_match += 1
 
-    # Classify run into necoherence 4-valued status
     residuals: list[str] = []
-    if remaining == [semantic_candidate]:
-        status = STATUS_CONFIRMED
-        epistemic_update = "Supported"
-    elif semantic_candidate in remaining:
-        status = STATUS_RESIDUAL
-        epistemic_update = "OpenResidual"
-        for c in remaining:
-            if c != semantic_candidate:
-                residuals.append(f"uneliminated_competitor:{c}")
-    else:
-        status = STATUS_RESIDUAL
-        epistemic_update = "Refuted" if len(remaining) == 1 else "ScopeRestricted"
-        for c in remaining:
-            residuals.append(f"non_semantic_survivor:{c}")
-        if not remaining:
-            residuals.append("no_candidate_survived")
+    if remaining != [semantic_candidate]:
+        if semantic_candidate in remaining:
+            for c in remaining:
+                if c != semantic_candidate:
+                    residuals.append(f"uneliminated_competitor:{c}")
+        else:
+            for c in remaining:
+                residuals.append(f"non_semantic_survivor:{c}")
+            if not remaining:
+                residuals.append("no_candidate_survived")
 
-    if limit_hits and limit_hits > 0:
+    has_stop = limit_hits is not None and limit_hits > 0
+    if has_stop:
         residuals.append(f"truncation_limit_hits:{limit_hits}")
     if unresolved > 0:
         residuals.append(f"unresolved_answers:{unresolved}")
+
+    norm_residuals = canonical_residuals(residuals)
+    if has_stop:
+        status = STATUS_STOPPED
+        epistemic_update = "Stopped"
+    elif norm_residuals:
+        status = STATUS_RESIDUAL
+        if semantic_candidate in remaining:
+            epistemic_update = "OpenResidual"
+        else:
+            epistemic_update = "Refuted" if len(remaining) == 1 else "ScopeRestricted"
+    else:
+        status = STATUS_CONFIRMED
+        epistemic_update = "Supported"
 
     return {
         "status": status,
@@ -134,6 +218,7 @@ def match_single_run(
         "unresolved": unresolved,
         "no_candidate_match": no_candidate_match,
         "limit_hits": limit_hits,
+        "excluded_from_tournament": sorted(excluded),
         "remaining": remaining,
         "candidate_accuracy": {
             c: round(exact_matches[c] / max(1, defined_counts[c]), 4) for c in cand_list
@@ -141,30 +226,60 @@ def match_single_run(
         "candidate_matches": exact_matches,
         "candidate_defined": defined_counts,
         "pairs": pairs,
-        "residuals": canonical_residuals(residuals),
+        "residuals": norm_residuals,
     }
 
 
 def evaluate_multi_seed(
-    seed_results: dict[str, dict[str, Any]],
+    seed_results: Mapping[str, Mapping[str, Any]],
     semantic_candidate: str = "C_sem",
     consensus_min_fraction: float = 0.8,
     source_id: str = "experiment",
-    source_rev: str = "v1",
+    source_rev: str = "v2",
     coordinate: str = "all",
+    data_sha256: str | None = None,
 ) -> dict[str, Any]:
-    """Aggregate multiple seeds without hiding per-seed outcomes, producing a quotient certificate."""
+    """Aggregate multiple seeds following necoherence priority (失敗 > 停止 > 残余 > 確定)."""
+    if (
+        isinstance(consensus_min_fraction, bool)
+        or not isinstance(consensus_min_fraction, (int, float))
+        or not math.isfinite(consensus_min_fraction)
+        or not (0 < consensus_min_fraction <= 1)
+    ):
+        return _failed_ledger(f"Invalid consensus_min_fraction: {consensus_min_fraction!r}", "invalid_consensus_fraction")
     if not seed_results:
-        return {"status": STATUS_FAILED, "reason": "Empty seed_results"}
+        return _failed_ledger("Empty seed_results", "empty_seed_results")
+
+    for s, r in sorted(seed_results.items()):
+        if not isinstance(r, Mapping):
+            return _failed_ledger(f"Seed {s!r} result is not a mapping", "invalid_seed_result")
+        if r.get("status") == STATUS_FAILED:
+            return _failed_ledger(f"Seed {s!r} failed: {r.get('reason')}", f"seed_failed:{s}")
+        if "remaining" not in r or "candidate_accuracy" not in r:
+            return _failed_ledger(f"Seed {s!r} missing required ledger fields", "incomplete_seed_result")
+        lh = r.get("limit_hits")
+        if lh is not None and (isinstance(lh, bool) or not isinstance(lh, int) or lh < 0):
+            return _failed_ledger(f"Seed {s!r} has invalid limit_hits: {lh!r}", "invalid_limit_hits")
+        unres = r.get("unresolved", 0)
+        if isinstance(unres, bool) or not isinstance(unres, int) or unres < 0:
+            return _failed_ledger(f"Seed {s!r} has invalid unresolved: {unres!r}", "invalid_unresolved")
+        if _has_nonfinite(r.get("candidate_accuracy")):
+            return _failed_ledger(f"Seed {s!r} contains non-finite accuracy", "nonfinite_accuracy")
 
     n_seeds = len(seed_results)
     min_needed = math.ceil(consensus_min_fraction * n_seeds)
 
-    per_seed_remaining = {s: r["remaining"] for s, r in sorted(seed_results.items())}
+    per_seed_status = {s: r.get("status") for s, r in sorted(seed_results.items())}
+    per_seed_remaining = {s: list(r["remaining"]) for s, r in sorted(seed_results.items())}
     per_seed_sem_acc = {
         s: r["candidate_accuracy"].get(semantic_candidate) for s, r in sorted(seed_results.items())
     }
     per_seed_limit_hits = {s: r.get("limit_hits") for s, r in sorted(seed_results.items())}
+    per_seed_unresolved = {s: int(r.get("unresolved", 0)) for s, r in sorted(seed_results.items())}
+    per_seed_excluded = {
+        s: sorted(r.get("excluded_from_tournament") or ()) for s, r in sorted(seed_results.items())
+    }
+    excluded_union = sorted({c for vals in per_seed_excluded.values() for c in vals})
 
     singleton_counts: dict[str, int] = {}
     for rem in per_seed_remaining.values():
@@ -178,16 +293,27 @@ def evaluate_multi_seed(
             break
 
     residuals: list[str] = []
-    if consensus_winner == semantic_candidate:
-        status = STATUS_CONFIRMED
-        epistemic_update = "Supported"
-    elif consensus_winner is not None:
-        status = STATUS_RESIDUAL
-        epistemic_update = "ScopeRestricted"
-        residuals.append(f"consensus_non_semantic_winner:{consensus_winner}({singleton_counts[consensus_winner]}/{n_seeds})")
-    else:
-        status = STATUS_RESIDUAL
-        epistemic_update = "OpenResidual"
+    has_stopped = False
+    for s in sorted(seed_results):
+        lh = per_seed_limit_hits[s]
+        if (lh is not None and lh > 0) or per_seed_status[s] == STATUS_STOPPED:
+            has_stopped = True
+            if lh is not None and lh > 0:
+                residuals.append(f"seed_limit_hits:{s}={lh}")
+            else:
+                residuals.append(f"seed_stopped:{s}")
+        unres = per_seed_unresolved[s]
+        if unres > 0:
+            residuals.append(f"seed_unresolved:{s}={unres}")
+        rem = per_seed_remaining[s]
+        if rem != [semantic_candidate]:
+            residuals.append(f"seed_not_confirmed:{s}:remaining={'|'.join(rem) or 'none'}")
+
+    if consensus_winner is not None and consensus_winner != semantic_candidate:
+        residuals.append(
+            f"consensus_non_semantic_winner:{consensus_winner}({singleton_counts[consensus_winner]}/{n_seeds})"
+        )
+    elif consensus_winner is None:
         union_surv = sorted({c for rem in per_seed_remaining.values() for c in rem})
         for c in union_surv:
             if c != semantic_candidate:
@@ -195,10 +321,19 @@ def evaluate_multi_seed(
         if not any(r.startswith("uneliminated_") for r in residuals):
             residuals.append("no_seed_consensus")
 
-    # Record any seed-level truncations or divergences
-    for s, lh in per_seed_limit_hits.items():
-        if lh and lh > 0:
-            residuals.append(f"seed_limit_hits:{s}={lh}")
+    norm_residuals = canonical_residuals(residuals)
+    if has_stopped:
+        status = STATUS_STOPPED
+        epistemic_update = "Stopped"
+    elif norm_residuals:
+        status = STATUS_RESIDUAL
+        if consensus_winner is not None and consensus_winner != semantic_candidate:
+            epistemic_update = "ScopeRestricted"
+        else:
+            epistemic_update = "OpenResidual"
+    else:
+        status = STATUS_CONFIRMED
+        epistemic_update = "Supported"
 
     sem_vals = [v for v in per_seed_sem_acc.values() if v is not None]
     summary_stats = (
@@ -212,39 +347,64 @@ def evaluate_multi_seed(
         else None
     )
 
-    evidence = {
-        "n_seeds": n_seeds,
+    raw_evidence = {
         "consensus_min_needed": min_needed,
         "consensus_winner": consensus_winner,
+        "data_sha256": data_sha256,
+        "excluded_from_tournament": excluded_union,
+        "n_seeds": n_seeds,
+        "per_seed_excluded": per_seed_excluded,
+        "per_seed_limit_hits": per_seed_limit_hits,
         "per_seed_remaining": per_seed_remaining,
         "per_seed_sem_acc": per_seed_sem_acc,
-        "per_seed_limit_hits": per_seed_limit_hits,
+        "per_seed_status": per_seed_status,
+        "per_seed_unresolved": per_seed_unresolved,
+        "status": status,
+    }
+    evidence_json = to_json_value(stringify_evidence(raw_evidence))
+    rows_sha = None if data_sha256 is not None else sha256_canonical(evidence_json)
+    bound_rev = bind_source_revision(source_rev, data_sha256=data_sha256, rows_sha256=rows_sha)
+    observations = (
+        f"n_seeds={n_seeds}",
+        f"semantic={semantic_candidate}",
+        f"consensus>={min_needed}",
+        f"excluded={','.join(excluded_union)}",
+    )
+    digests = {
+        "multi_seed_ledger": ProjectionDigest(
+            digest=sha256_canonical(evidence_json),
+            scope=CrossLanguage("sha256"),
+        )
     }
     cert = Certificate(
-        rule_revision="residual-ledger-v1",
-        source={"identity": source_id, "revision": source_rev},
+        rule_revision=RULE_LEDGER_V2,
+        source=SourceRef(identity=source_id, revision=bound_rev),
         coordinate=coordinate,
-        observations=[f"n_seeds={n_seeds}", f"semantic={semantic_candidate}", f"consensus>={min_needed}"],
-        digests={
-            "multi_seed_ledger": {
-                "digest": sha256_canonical(evidence),
-                "scope": {"cross_language": "sha256"},
-            }
-        },
-        residuals=canonical_residuals(residuals),
-        evidence=evidence,
+        digests=digests,
+        residuals=ResidualSet(norm_residuals),
+        observations=observations,
+        evidence=evidence_json,
     )
+    wire_bytes, cert_sha256 = encode_certificate_bytes(cert)
+    decoded = decode_canonical(wire_bytes)
+    if not isinstance(decoded, Ok):
+        raise RuntimeError(f"Canonical roundtrip failed: {decoded.failure}")
+    cert_dict = from_json_value(decoded.value)
+
     return {
         "status": status,
         "epistemic_update": epistemic_update,
         "consensus_winner": consensus_winner,
         "n_seeds": n_seeds,
         "min_needed": min_needed,
+        "excluded_from_tournament": excluded_union,
         "sem_acc_distribution": summary_stats,
+        "per_seed_status": per_seed_status,
         "per_seed_remaining": per_seed_remaining,
         "per_seed_sem_acc": per_seed_sem_acc,
         "per_seed_limit_hits": per_seed_limit_hits,
-        "residuals": canonical_residuals(residuals),
-        "certificate": cert.normalized(),
-        "certificate_sha256": cert.sha256(),
+        "per_seed_unresolved": per_seed_unresolved,
+        "residuals": norm_residuals,
+        "certificate": cert_dict,
+        "certificate_sha256": cert_sha256,
     }

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import collections
+import math
 
 from .states import THRESHOLDS
 
@@ -74,24 +75,40 @@ def task_metrics(items: list[dict], pred: dict[int, int], task: str) -> dict:
                 extra={k: dict(n=len(v), acc=acc(v)) for k, v in sorted(extras.items())}, sets=ss)
 
 
+def _finite_number(val) -> bool:
+    return isinstance(val, (int, float)) and not isinstance(val, bool) and math.isfinite(val)
+
+
 def judge_task(m: dict) -> dict:
     """条件 1 から 4 を機械的に判定する。条件 5 ( 妥当性 ) は実行側で判定する。"""
     T = THRESHOLDS
     fails: list[str] = []
     not_evaluable: list[str] = []
-    for g, s in m["switch"].items():
-        if s["n_pairs"] < T["min_pairs"]:
-            not_evaluable.append(g)
-        thr = T["switch"][level_of_group(g)]
-        if s["rate"] is None or s["rate"] < thr:
-            fails.append(f"切替率 {g}: {s['rate']} < {thr}")
-    for k, s in m["smuggle"].items():
-        thr = T["smuggle"]["F" if k == "F" else (k[:2] + "U")]
-        if s["rate"] is not None and s["rate"] > thr:
-            fails.append(f"密輸率 {k}: {s['rate']} > {thr}")
-    if m["pos"]["acc"] is None or m["pos"]["acc"] < T["pos"]:
-        fails.append(f"肯定の対照 {m['pos']['acc']} < {T['pos']}")
+    if not m.get("switch"):
+        not_evaluable.append("switch")
+        fails.append("切替率: 評価対象の群が空")
+    else:
+        for g, s in m["switch"].items():
+            if s["n_pairs"] < T["min_pairs"]:
+                not_evaluable.append(g)
+            thr = T["switch"][level_of_group(g)]
+            if s["rate"] is None or not _finite_number(s["rate"]) or s["rate"] < thr:
+                fails.append(f"切替率 {g}: {s['rate']} < {thr}")
+    if not m.get("smuggle"):
+        not_evaluable.append("smuggle")
+        fails.append("密輸率: 評価対象の群が空")
+    else:
+        for k, s in m["smuggle"].items():
+            thr = T["smuggle"]["F" if k == "F" else (k[:2] + "U")]
+            if s["rate"] is None or not _finite_number(s["rate"]) or s.get("n", 0) <= 0:
+                not_evaluable.append(f"smuggle:{k}")
+                fails.append(f"密輸率 {k}: 分母 0 または非有限 ( 評価不能 )")
+            elif s["rate"] > thr:
+                fails.append(f"密輸率 {k}: {s['rate']} > {thr}")
+    pos_acc = m["pos"]["acc"]
+    if pos_acc is None or not _finite_number(pos_acc) or pos_acc < T["pos"]:
+        fails.append(f"肯定の対照 {pos_acc} < {T['pos']}")
     for k, s in m["extra"].items():
-        if s["acc"] is None or s["acc"] < T["extra"]:
+        if s["acc"] is None or not _finite_number(s["acc"]) or s["acc"] < T["extra"]:
             fails.append(f"追加の問い {k}: {s['acc']} < {T['extra']}")
     return dict(conditions_1_to_4=not fails, failures=fails, not_evaluable=not_evaluable)

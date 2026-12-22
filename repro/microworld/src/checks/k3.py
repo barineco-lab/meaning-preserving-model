@@ -1,6 +1,8 @@
 """検査 K3 の独立の実装。受理の循環の scorer と別の経路 ( 1 対ずつ、倍精度の TV ) で、一覧の各対の区別と交換の一致を再計算する。"""
 from __future__ import annotations
 
+import math
+
 import torch
 
 from ..model.model import Model, pad_batch
@@ -38,9 +40,23 @@ def recheck(model: Model, pairs, listed: list[int], recorded: tuple[list[float],
     sc = independent_scores(model, [pairs[i] for i in listed], solver)
     d = [x[0] for x in sc]
     a = [x[1] for x in sc]
-    viol = sum(1 for x, y in zip(d, a) if x < FLOOR_DIST or y < FLOOR_AGREE)
-    res = dict(n=len(listed), violations=viol, min_distinct=min(d) if d else None, min_agree=min(a) if a else None)
+    nonfinite = sum(1 for x, y in zip(d, a) if (not math.isfinite(x)) or (not math.isfinite(y)))
+    viol = sum(
+        1
+        for x, y in zip(d, a)
+        if (not math.isfinite(x)) or (not math.isfinite(y)) or x < FLOOR_DIST or y < FLOOR_AGREE
+    )
+    finite_d = [x for x in d if math.isfinite(x)]
+    finite_a = [y for y in a if math.isfinite(y)]
+    res = dict(
+        n=len(listed),
+        violations=viol,
+        nonfinite=nonfinite,
+        min_distinct=(float("nan") if nonfinite else (min(finite_d) if finite_d else None)),
+        min_agree=(float("nan") if nonfinite else (min(finite_a) if finite_a else None)),
+    )
     if recorded is not None and d:
-        res["max_abs_diff_vs_cycle"] = max(max(abs(x - y) for x, y in zip(d, recorded[0])),
-                                           max(abs(x - y) for x, y in zip(a, recorded[1])))
+        diffs_d = [abs(x - y) if (math.isfinite(x) and math.isfinite(y)) else float("inf") for x, y in zip(d, recorded[0])]
+        diffs_a = [abs(x - y) if (math.isfinite(x) and math.isfinite(y)) else float("inf") for x, y in zip(a, recorded[1])]
+        res["max_abs_diff_vs_cycle"] = max(max(diffs_d), max(diffs_a))
     return res
