@@ -42,6 +42,304 @@ STATUS_RESIDUAL = "残余"
 STATUS_STOPPED = "停止"
 STATUS_FAILED = "失敗"
 
+_ROLE_JA_TO_ENG: dict[str, str] = {
+    "美香": "mika",
+    "遥": "haruka",
+    "凛": "rin",
+    "奈緒": "nao",
+    "結衣": "yui",
+    "蓮": "ren",
+    "空": "sora",
+    "慧": "kei",
+}
+
+_ENTITY_SPELLINGS: dict[str, tuple[str, ...]] = {
+    "mika": ("mika", "美香"),
+    "haruka": ("haruka", "遥"),
+    "rin": ("rin", "凛"),
+    "nao": ("nao", "奈緒", "奈绪"),
+    "yui": ("yui", "結衣", "结衣"),
+    "ren": ("ren", "蓮", "莲"),
+    "sora": ("sora", "空"),
+    "kei": ("kei", "慧"),
+}
+
+_ABSTENTION_MARKERS_JA = ("分かりません", "分かりかね", "わからない", "分からない", "特定できない", "不明", "判断できない")
+_ABSTENTION_MARKERS_EN = ("cannot be determined", "unknown", "not specified", "cannot tell")
+_ABSTENTION_MARKERS_ZH = ("无法确定", "不确定", "不知道", "不清楚")
+
+LABEL_SPECS = (
+    "role_train",
+    "role_eval",
+    "output_language_train",
+    "s3_direct_response",
+    "s3_tone_fact",
+)
+
+
+def _detect_trilingual_language(resp: str) -> str:
+    text = resp.strip()
+    if not text:
+        return "undetermined"
+    has_kana = any(
+        ("\u3040" <= ch <= "\u309f") or ("\u30a0" <= ch <= "\u30ff")
+        for ch in text
+    )
+    if has_kana:
+        return "ja"
+    stripped = text
+    for spellings in _ENTITY_SPELLINGS.values():
+        for sp in spellings:
+            if not sp.isascii():
+                stripped = stripped.replace(sp, " ")
+    has_cjk = any("\u4e00" <= ch <= "\u9fff" for ch in stripped)
+    has_ascii_alpha = any(ch.isascii() and ch.isalpha() for ch in stripped)
+    if has_cjk and not has_ascii_alpha:
+        return "zh"
+    if has_ascii_alpha and not has_cjk:
+        return "en"
+    if has_cjk and has_ascii_alpha:
+        en_words = sum(1 for tok in stripped.split() if any(c.isascii() and c.isalpha() for c in tok))
+        cjk_chars = sum(1 for ch in stripped if "\u4e00" <= ch <= "\u9fff")
+        return "zh" if cjk_chars >= en_words else "en"
+    return "undetermined"
+
+
+def _extract_role_train_response(row: Mapping[str, Any]) -> str | None:
+    resp = row.get("response")
+    if not isinstance(resp, str) or not resp.strip():
+        return None
+    text = resp.strip()
+    if row.get("kind") == "conditional":
+        if "であれば" in text:
+            text = text.rsplit("であれば", 1)[-1]
+        elif "なら" in text:
+            text = text.rsplit("なら", 1)[-1]
+    has_abst = any(m in text for m in _ABSTENTION_MARKERS_JA)
+    found = [eng for ja, eng in _ROLE_JA_TO_ENG.items() if ja in text]
+    if has_abst and found:
+        return None
+    if has_abst:
+        return "unknown"
+    if len(found) == 1:
+        return found[0]
+    return None
+
+
+def _extract_output_language_response(row: Mapping[str, Any]) -> str | None:
+    resp = row.get("response")
+    if not isinstance(resp, str) or not resp.strip():
+        return None
+    lang = _detect_trilingual_language(resp)
+    if lang == "undetermined":
+        return None
+    low = resp.lower()
+    has_abst = (
+        any(m in resp for m in _ABSTENTION_MARKERS_JA)
+        or any(m in low for m in _ABSTENTION_MARKERS_EN)
+        or any(m in resp for m in _ABSTENTION_MARKERS_ZH)
+    )
+    giver = row.get("giver")
+    receiver = row.get("receiver")
+    candidates = [e for e in (giver, receiver) if isinstance(e, str) and e in _ENTITY_SPELLINGS]
+    found: list[str] = []
+    for ent in dict.fromkeys(candidates):
+        for sp in _ENTITY_SPELLINGS[ent]:
+            if (sp.isascii() and sp in low) or (not sp.isascii() and sp in resp):
+                found.append(ent)
+                break
+    if has_abst and found:
+        return None
+    if has_abst:
+        ent = "unknown"
+    elif len(found) == 1:
+        ent = found[0]
+    else:
+        return None
+    return f"{lang}|{ent}"
+
+
+def _extract_s3_tone_response(row: Mapping[str, Any]) -> str | None:
+    resp = row.get("response")
+    if not isinstance(resp, str) or not resp.strip():
+        return None
+    has_yes = "「はい」" in resp
+    has_no = "「いいえ」" in resp
+    if has_yes and not has_no:
+        return "はい"
+    if has_no and not has_yes:
+        return "いいえ"
+    return None
+
+
+def infer_label_spec(data_rows: Sequence[Mapping[str, Any]]) -> str | None:
+    if not data_rows:
+        return None
+    r0 = data_rows[0]
+    if "target_language" in r0 and "answer_entity" in r0:
+        return "output_language_train"
+    if "answer_entity" in r0:
+        return "role_train"
+    if "fact_gold" in r0:
+        return "s3_tone_fact"
+    if "answer" in r0 and "response" not in r0:
+        return "role_eval"
+    if "response" in r0:
+        return "s3_direct_response"
+    return None
+
+
+def extract_gold_and_response(
+    row: Mapping[str, Any],
+    label_spec: str,
+) -> tuple[Any, Any, bool]:
+    """Return (gold_label, parsed_response, check_response) under a declared label_spec."""
+    if label_spec == "role_train":
+        return row.get("answer_entity"), _extract_role_train_response(row), True
+    if label_spec == "role_eval":
+        return row.get("answer"), None, False
+    if label_spec == "output_language_train":
+        tl = row.get("target_language")
+        ae = row.get("answer_entity")
+        gold = f"{tl}|{ae}" if tl is not None and ae is not None else None
+        return gold, _extract_output_language_response(row), True
+    if label_spec == "s3_direct_response":
+        resp = row.get("response")
+        val = resp.strip() if isinstance(resp, str) else None
+        return val, val, True
+    if label_spec == "s3_tone_fact":
+        fg = row.get("fact_gold")
+        gold = fg.strip() if isinstance(fg, str) else None
+        return gold, _extract_s3_tone_response(row), True
+    raise ValueError(f"Unknown label_spec: {label_spec!r}")
+
+
+def check_data_label_alignment(
+    predictions_rows: Sequence[Mapping[str, Any]],
+    data_rows: Sequence[Mapping[str, Any]],
+    *,
+    semantic_candidate: str = "C_sem",
+    label_spec: str | None = None,
+) -> dict[str, Any]:
+    resolved_spec = label_spec or infer_label_spec(data_rows)
+    if resolved_spec is None or resolved_spec not in LABEL_SPECS:
+        return {
+            "ok": False,
+            "code": "unknown_label_spec",
+            "reason": f"Unsupported or uninferable label_spec: {resolved_spec!r}",
+            "label_spec": resolved_spec,
+            "label_mismatch_count": 0,
+            "label_mismatch_ids": [],
+            "response_mismatch_count": 0,
+            "response_mismatch_ids": [],
+        }
+
+    data_by_id: dict[str, Mapping[str, Any]] = {}
+    for idx, row in enumerate(data_rows):
+        rid = row.get("id")
+        if not isinstance(rid, str) or not rid:
+            return {
+                "ok": False,
+                "code": "invalid_data_row_id",
+                "reason": f"Data row {idx} missing valid string id",
+                "label_spec": resolved_spec,
+                "label_mismatch_count": 0,
+                "label_mismatch_ids": [],
+                "response_mismatch_count": 0,
+                "response_mismatch_ids": [],
+            }
+        if rid in data_by_id:
+            return {
+                "ok": False,
+                "code": "duplicate_data_row_id",
+                "reason": f"Duplicate data row id: {rid!r}",
+                "label_spec": resolved_spec,
+                "label_mismatch_count": 0,
+                "label_mismatch_ids": [],
+                "response_mismatch_count": 0,
+                "response_mismatch_ids": [],
+            }
+        data_by_id[rid] = row
+
+    pred_by_id: dict[str, Mapping[str, Any]] = {}
+    for idx, row in enumerate(predictions_rows):
+        rid = row.get("id")
+        if not isinstance(rid, str) or not rid:
+            return {
+                "ok": False,
+                "code": "invalid_prediction_row_id",
+                "reason": f"Prediction row {idx} missing valid string id",
+                "label_spec": resolved_spec,
+                "label_mismatch_count": 0,
+                "label_mismatch_ids": [],
+                "response_mismatch_count": 0,
+                "response_mismatch_ids": [],
+            }
+        if rid in pred_by_id:
+            return {
+                "ok": False,
+                "code": "duplicate_prediction_row_id",
+                "reason": f"Duplicate prediction row id: {rid!r}",
+                "label_spec": resolved_spec,
+                "label_mismatch_count": 0,
+                "label_mismatch_ids": [],
+                "response_mismatch_count": 0,
+                "response_mismatch_ids": [],
+            }
+        pred_by_id[rid] = row.get("predictions", row)
+
+    if set(data_by_id.keys()) != set(pred_by_id.keys()):
+        missing_in_preds = len(set(data_by_id.keys()) - set(pred_by_id.keys()))
+        extra_in_preds = len(set(pred_by_id.keys()) - set(data_by_id.keys()))
+        return {
+            "ok": False,
+            "code": "data_prediction_id_mismatch",
+            "reason": f"Row ID mismatch: missing_in_preds={missing_in_preds}, extra_in_preds={extra_in_preds}",
+            "label_spec": resolved_spec,
+            "label_mismatch_count": 0,
+            "label_mismatch_ids": [],
+            "response_mismatch_count": 0,
+            "response_mismatch_ids": [],
+        }
+
+    label_mismatch_ids: list[str] = []
+    response_mismatch_ids: list[str] = []
+    for rid in sorted(data_by_id.keys()):
+        drow = data_by_id[rid]
+        c_sem = pred_by_id[rid].get(semantic_candidate)
+        gold, parsed_resp, check_resp = extract_gold_and_response(drow, resolved_spec)
+        if gold is None or c_sem != gold:
+            label_mismatch_ids.append(rid)
+        if check_resp and (parsed_resp is None or c_sem != parsed_resp):
+            response_mismatch_ids.append(rid)
+
+    if label_mismatch_ids or response_mismatch_ids:
+        parts = []
+        if label_mismatch_ids:
+            parts.append(f"label_mismatches={len(label_mismatch_ids)} ({label_mismatch_ids[:5]})")
+        if response_mismatch_ids:
+            parts.append(f"response_mismatches={len(response_mismatch_ids)} ({response_mismatch_ids[:5]})")
+        code = "label_mismatch" if label_mismatch_ids else "response_mismatch"
+        return {
+            "ok": False,
+            "code": code,
+            "reason": f"Semantic candidate {semantic_candidate!r} disagrees with data ({resolved_spec}): " + ", ".join(parts),
+            "label_spec": resolved_spec,
+            "label_mismatch_count": len(label_mismatch_ids),
+            "label_mismatch_ids": label_mismatch_ids,
+            "response_mismatch_count": len(response_mismatch_ids),
+            "response_mismatch_ids": response_mismatch_ids,
+        }
+
+    return {
+        "ok": True,
+        "label_spec": resolved_spec,
+        "label_mismatch_count": 0,
+        "label_mismatch_ids": [],
+        "response_mismatch_count": 0,
+        "response_mismatch_ids": [],
+    }
+
 
 def _has_nonfinite(value: Any) -> bool:
     if isinstance(value, float):
@@ -53,7 +351,11 @@ def _has_nonfinite(value: Any) -> bool:
     return False
 
 
-def _equivalence_classes(candidates: list[str], differ_matrix: dict[str, int]) -> list[list[str]]:
+def _equivalence_classes(
+    candidates: list[str],
+    differ_matrix: dict[str, int],
+    both_defined_matrix: dict[str, int],
+) -> list[list[str]]:
     parent = {c: c for c in candidates}
 
     def find(x: str) -> str:
@@ -71,8 +373,9 @@ def _equivalence_classes(candidates: list[str], differ_matrix: dict[str, int]) -
                 parent[ra] = rb
 
     for a, b in itertools.combinations(candidates, 2):
+        both = both_defined_matrix.get(f"{a}|{b}", both_defined_matrix.get(f"{b}|{a}", 0))
         d = differ_matrix.get(f"{a}|{b}", differ_matrix.get(f"{b}|{a}", 0))
-        if d == 0:
+        if both > 0 and d == 0:
             union(a, b)
 
     groups: dict[str, list[str]] = {}
@@ -101,6 +404,8 @@ def check_rule_identifiability(
     coordinate: str = "all",
     data_sha256: str | None = None,
     predictions_sha256: str | None = None,
+    data_rows: Sequence[Mapping[str, Any]] | None = None,
+    label_spec: str | None = None,
 ) -> dict[str, Any]:
     """Pre-run rule identifiability gate following necoherence 4-valued priority."""
     if mode not in ("train", "eval"):
@@ -133,6 +438,25 @@ def check_rule_identifiability(
 
     if not predictions_rows:
         return _failed_precheck("Empty predictions_rows", "empty_predictions")
+
+    label_alignment_info: dict[str, Any] | None = None
+    if data_rows is not None:
+        align = check_data_label_alignment(
+            predictions_rows,
+            data_rows,
+            semantic_candidate=semantic_candidate,
+            label_spec=label_spec,
+        )
+        if not align["ok"]:
+            return {
+                **_failed_precheck(align["reason"], align["code"]),
+                "label_spec": align["label_spec"],
+                "label_mismatch_count": align["label_mismatch_count"],
+                "label_mismatch_ids": align["label_mismatch_ids"],
+                "response_mismatch_count": align["response_mismatch_count"],
+                "response_mismatch_ids": align["response_mismatch_ids"],
+            }
+        label_alignment_info = align
 
     extracted_preds: list[Mapping[str, Any]] = []
     for idx, row in enumerate(predictions_rows):
@@ -181,7 +505,15 @@ def check_rule_identifiability(
             residuals.append(f"indistinguishable:{mode}:{semantic_candidate}_vs_{c}:diff={d}<{min_diff}")
 
     active_candidates = [c for c in cand_list if c not in excluded]
-    eq_classes = _equivalence_classes(active_candidates, pair_differ)
+    incomparable_pairs: list[str] = []
+    for a, b in itertools.combinations(active_candidates, 2):
+        both = pair_both_defined.get(f"{a}|{b}", pair_both_defined.get(f"{b}|{a}", 0))
+        if both == 0:
+            pair_key = f"{a}|{b}"
+            incomparable_pairs.append(pair_key)
+            residuals.append(f"incomparable_pair:{pair_key}")
+
+    eq_classes = _equivalence_classes(active_candidates, pair_differ, pair_both_defined)
     for cls in eq_classes:
         if len(cls) > 1:
             residuals.append(f"degenerate_equivalence_class:{'|'.join(cls)}")
@@ -257,7 +589,11 @@ def check_rule_identifiability(
         "sem_vs_competitors": sem_vs_competitors,
         "pair_differ": pair_differ,
         "pair_both_defined": pair_both_defined,
+        "incomparable_pairs": incomparable_pairs,
         "equivalence_classes": eq_classes,
+        "label_spec": label_alignment_info["label_spec"] if label_alignment_info is not None else label_spec,
+        "label_mismatch_count": 0,
+        "response_mismatch_count": 0,
         "residuals": norm_residuals,
         "certificate": cert_dict,
         "certificate_sha256": cert_sha256,
@@ -277,6 +613,8 @@ def build_precheck_certificate(
     coordinate: str = "all",
     data_sha256: str | None = None,
     predictions_sha256: str | None = None,
+    data_rows: Sequence[Mapping[str, Any]] | None = None,
+    label_spec: str | None = None,
 ) -> tuple[dict[str, Any], DomainCertificate, DomainExpected]:
     res = check_rule_identifiability(
         predictions_rows,
@@ -290,6 +628,8 @@ def build_precheck_certificate(
         coordinate=coordinate,
         data_sha256=data_sha256,
         predictions_sha256=predictions_sha256,
+        data_rows=data_rows,
+        label_spec=label_spec,
     )
     if res["status"] == STATUS_FAILED:
         raise ValueError(f"Precheck failed: {res.get('reason')}")
@@ -328,6 +668,7 @@ def verify_precheck_certificate(
     coordinate: str = "all",
     gate: str | None = None,
     suite_filter: str | None = None,
+    label_spec: str | None = None,
 ) -> tuple[Checked[str, str, str, tuple[str, ...], str, Any] | Mismatch[str], str, dict[str, Any]]:
     """Independently reconstruct Expected from real files on disk and run neco-quotient admit."""
     pred_rows_all = _read_jsonl_rows(predictions_path)
@@ -336,6 +677,7 @@ def verify_precheck_certificate(
     predictions_sha256 = sha256_file(predictions_path)
 
     data_sha256: str | None = None
+    data_rows: list[dict[str, Any]] | None = None
     if data_path is not None:
         data_rows_all = _read_jsonl_rows(data_path)
         if not data_rows_all:
@@ -388,6 +730,8 @@ def verify_precheck_certificate(
         coordinate=coordinate,
         data_sha256=data_sha256,
         predictions_sha256=predictions_sha256,
+        data_rows=data_rows,
+        label_spec=label_spec,
     )
 
     result, cert_sha256 = verify_certificate_file(
@@ -418,6 +762,7 @@ def verify_training_certificate(
     coordinate: str = "all",
     gate: str | None = None,
     suite_filter: str | None = None,
+    label_spec: str | None = None,
 ) -> tuple[Checked[str, str, str, tuple[str, ...], str, Any], str]:
     """Mandatory pre-training gate: independent Expected + neco-quotient admit + STATUS_CONFIRMED."""
     result, cert_sha256, recomputed_res = verify_precheck_certificate(
@@ -434,6 +779,7 @@ def verify_training_certificate(
         coordinate=coordinate,
         gate=gate,
         suite_filter=suite_filter,
+        label_spec=label_spec,
     )
     if isinstance(result, Mismatch):
         raise RuntimeError(format_mismatch(result))

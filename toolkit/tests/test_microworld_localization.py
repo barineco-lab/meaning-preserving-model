@@ -22,6 +22,7 @@ from src.curriculum import judge as J  # noqa: E402
 from src.eval import identify as ID  # noqa: E402
 from src.eval import metrics as M  # noqa: E402
 from src.localization.compare_pathways import (  # noqa: E402
+    compare_predictions,
     run_neco_morph_solver,
     verify_python_certificate_in_rust,
     verify_rust_certificate_in_python,
@@ -602,3 +603,94 @@ out_res.write_text(json.dumps({{"input_sha256": sha, "source_revision": f"{{doc[
     expected_space_sha = hashlib.sha256(space_out.read_bytes()).hexdigest()
     assert res["input_sha256"] == expected_space_sha
     assert res["source_revision"] == f"v1:sha256:{expected_space_sha}"
+
+
+def test_compare_predictions_rejects_v1_v2_mix_and_verifies_v1_historical(tmp_path: Path) -> None:
+    sdir = REPO_ROOT / "repro" / "summaries" / "microworld-equivalence"
+    tb_v1_path = REPO_ROOT / "benchmarks" / "microworld-equivalence" / "shared_testbed_v1.json"
+    tb_v1 = json.loads(tb_v1_path.read_text(encoding="utf-8"))
+    tb_v1_sha = hashlib.sha256(tb_v1_path.read_bytes()).hexdigest()
+
+    h3_v1 = json.loads((sdir / "h3_neco_morph_results.json").read_text(encoding="utf-8"))
+    h2_v1_preds = json.loads((sdir / "h2_causal_loc_predictions.json").read_text(encoding="utf-8"))
+    h2_v1_cert_path = sdir / "h2_causal_loc_certificate.json"
+
+    # 1. Historical v1 vs v1 succeeds when explicit v1 testbed + H2 certificate are supplied
+    cmp_v1 = compare_predictions(
+        h3_v1,
+        h2_v1_preds,
+        testbed=tb_v1,
+        testbed_file_sha256=tb_v1_sha,
+        neural_cert_path=h2_v1_cert_path,
+    )
+    assert cmp_v1["arm"] == "causal_loc"
+    assert cmp_v1["overall_response_agreement"] > 0.85
+
+    # 2. v1 neural predictions vs v2 ground truth must fail before returning any score
+    tb_v2 = build_shared_testbed(seed=2026)
+    tb_v2_path = tmp_path / "shared_testbed_v2.json"
+    tb_v2_path.write_text(json.dumps(tb_v2, ensure_ascii=False) + "\n", encoding="utf-8")
+    tb_v2_sha = hashlib.sha256(tb_v2_path.read_bytes()).hexdigest()
+
+    morph_v2 = {
+        "predictions": {
+            sn: [
+                {"id": r["id"], "task": r["task"], "answer": r["answer"], "pred": r["answer"], "correct": True}
+                for r in rows
+            ]
+            for sn, rows in tb_v2["eval_splits"].items()
+        },
+        "counterfactual_predictions": [
+            {
+                "id": p["id"],
+                "intervention": p["intervention"],
+                "expected": p["expected_answer"],
+                "pred": p["expected_answer"],
+                "ok": True,
+            }
+            for p in tb_v2["counterfactual_pairs"]
+        ],
+    }
+
+    with pytest.raises(ValueError):
+        compare_predictions(
+            morph_v2,
+            h2_v1_preds,
+            testbed=tb_v2,
+            testbed_file_sha256=tb_v2_sha,
+            neural_cert_path=h2_v1_cert_path,
+        )
+
+    # Also fails even without testbed argument (unprovenanced or mismatched answers)
+    with pytest.raises(ValueError):
+        compare_predictions(morph_v2, h2_v1_preds)
+
+    # 3. v2 vs v2 with matching testbed_file_sha256 and eval_sha256 succeeds
+    neural_v2 = {
+        "arm": "causal_loc",
+        "seed": 101,
+        "source_identity": tb_v2["source_identity"],
+        "source_revision": tb_v2["source_revision"],
+        "eval_sha256": tb_v2["eval_sha256"],
+        "testbed_file_sha256": tb_v2_sha,
+        "predictions": morph_v2["predictions"],
+        "counterfactual_predictions": morph_v2["counterfactual_predictions"],
+    }
+    cmp_v2 = compare_predictions(
+        morph_v2,
+        neural_v2,
+        testbed=tb_v2,
+        testbed_file_sha256=tb_v2_sha,
+    )
+    assert cmp_v2["overall_response_agreement"] == 1.0
+
+    # Wrong testbed_file_sha256 is rejected even if answers match
+    neural_v2_bad_sha = copy.deepcopy(neural_v2)
+    neural_v2_bad_sha["testbed_file_sha256"] = "0" * 64
+    with pytest.raises(ValueError):
+        compare_predictions(
+            morph_v2,
+            neural_v2_bad_sha,
+            testbed=tb_v2,
+            testbed_file_sha256=tb_v2_sha,
+        )

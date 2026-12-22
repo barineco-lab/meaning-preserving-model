@@ -78,6 +78,7 @@ from toolkit.identifiability import (  # noqa: E402
     format_mismatch,
     from_json_value,
     sha256_canonical,
+    sha256_file,
     stringify_evidence,
     to_json_value,
     verify_certificate_file,
@@ -826,6 +827,7 @@ def run_h2_ablation(
     device: torch.device,
     out_dir: Path,
     workers: int = 1,
+    testbed_file_sha256: str | None = None,
 ) -> dict[str, Any]:
     """H2 3-arm ablation (`lm_only` vs `probe_aux` vs `causal_loc`) across identical seeds."""
     schedule = (
@@ -899,20 +901,22 @@ def run_h2_ablation(
 
         recomputed_eval_sha = compute_testbed_eval_sha256(testbed)
         cert_path = out_dir / f"h2_{arm}_certificate.json"
+        h2_evidence: dict[str, Any] = {
+            "arm": arm,
+            "convergence_rate": round(conv_rate, 4),
+            "eval_sha256": recomputed_eval_sha,
+            "interventions": agg_iia,
+            "probes": agg_probes,
+            "splits": agg_splits,
+            "testbed_file_sha256": testbed_file_sha256,
+        }
         _, cert_sha = emit_neco_quotient_certificate(
             rule_revision="microworld-equivalence-v1",
             source_identity=testbed["source_identity"],
             source_revision=testbed["source_revision"],
             coordinate=f"mpm-neural-{arm}",
             observations=[f"arm={arm}", f"n_seeds={len(seeds)}", f"split_layer={SPLIT_LAYER}"],
-            evidence={
-                "arm": arm,
-                "convergence_rate": round(conv_rate, 4),
-                "eval_sha256": recomputed_eval_sha,
-                "interventions": agg_iia,
-                "probes": agg_probes,
-                "splits": agg_splits,
-            },
+            evidence=h2_evidence,
             residuals=residuals,
             out_path=cert_path,
         )
@@ -924,6 +928,10 @@ def run_h2_ablation(
                 {
                     "arm": arm,
                     "seed": per_seed[best_seed_idx]["seed"],
+                    "source_identity": testbed["source_identity"],
+                    "source_revision": testbed["source_revision"],
+                    "eval_sha256": recomputed_eval_sha,
+                    "testbed_file_sha256": testbed_file_sha256,
                     "certificate_sha256": cert_sha,
                     "predictions": best_preds,
                     "counterfactual_predictions": best_cf_preds,
@@ -1017,6 +1025,7 @@ def main() -> None:
             device,
             args.out_dir,
             workers=args.workers,
+            testbed_file_sha256=sha256_file(args.testbed),
         )
         (args.out_dir / "h2_localization_ablation.json").write_text(
             json.dumps(h2, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"

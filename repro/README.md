@@ -13,6 +13,7 @@
   - 参照マイクロワールド ( `summaries/microworld/` ) : 論理判断の相転移・排他枠同定と文字単位モデルの評価 JSON
   - 参照マイクロワールド同値性比較 ( `summaries/microworld-equivalence/` ) : 連続モデルの同値性比較 ( 下方不変性・因果局在化 ) と、明示商 `neco-morph` 照合・相互検証証明書
   - 統合評価 ( v2・v2.1 系列、`summaries/track2b/` ) : 単体シード評価と、3 部品同時合成・実務日本語 24 文の要約 JSON
+  - 現行規則の判定一覧 ( `summaries/current_rule_judgments.json` ) : 元の計測 JSON 群をそのまま保存した上で、全 672 件の残余記録に現行規則 ( `residual-ledger-v2` ) を適用して導いた判定と元ファイルの SHA-256 を対応付けた一覧
 - 加算的意味編集の再現スクリプト ( `logical_learning/` ) :
   - 役割合成と根拠依拠のデータ生成: `prepare_v2.py` と `prepare_s3.py`
   - 出力言語 v2 のデータ生成と学習: `prepare_output_language_v2.py` と `train_output_language_v2.py`

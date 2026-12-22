@@ -51,10 +51,22 @@ def _run_precheck(args: argparse.Namespace) -> int:
         _emit(res, args.output)
         return 1
 
+    data_rows: list[dict[str, Any]] | None = None
+    if args.data is not None:
+        data_rows = _read_jsonl(args.data)
+        if not data_rows:
+            res = {
+                "status": STATUS_FAILED,
+                "reason": f"Empty or missing data file: {args.data}",
+                "residuals": ["failed:empty_data"],
+            }
+            _emit(res, args.output)
+            return 1
+
     if args.suite:
-        if args.data is not None:
-            data_rows = _read_jsonl(args.data)
-            allowed_ids = {r["id"] for r in data_rows if r.get("suite") == args.suite}
+        if data_rows is not None:
+            data_rows = [r for r in data_rows if r.get("suite") == args.suite]
+            allowed_ids = {r["id"] for r in data_rows}
             pred_rows = [r for r in pred_rows if r.get("id") in allowed_ids]
         else:
             pred_rows = [r for r in pred_rows if r.get("suite") == args.suite]
@@ -92,6 +104,8 @@ def _run_precheck(args: argparse.Namespace) -> int:
         coordinate=args.coordinate,
         data_sha256=data_sha,
         predictions_sha256=preds_sha,
+        data_rows=data_rows,
+        label_spec=args.label_spec,
     )
     if args.cert_out is not None and "certificate" in res:
         cert, _ = decode_certificate_bytes(canonical_json_bytes(to_json_value(res["certificate"])))
@@ -122,33 +136,83 @@ def _run_ledger(args: argparse.Namespace) -> int:
         return 1
 
     candidates = list(first_preds.keys())
-    pred_map = {r["id"]: r["predictions"] for r in pred_rows if "id" in r and "predictions" in r}
+    pred_map: dict[str, dict[str, Any]] = {}
+    for idx, r in enumerate(pred_rows):
+        rid = r.get("id")
+        if not isinstance(rid, str) or not rid or not isinstance(r.get("predictions"), dict):
+            res = {
+                "status": STATUS_FAILED,
+                "reason": f"Prediction row {idx} missing valid id or predictions mapping",
+                "residuals": ["failed:invalid_predictions"],
+            }
+            _emit(res, args.output)
+            return 1
+        if rid in pred_map:
+            res = {
+                "status": STATUS_FAILED,
+                "reason": f"Duplicate item ID in predictions file: {rid!r}",
+                "residuals": ["failed:duplicate_prediction_ids"],
+            }
+            _emit(res, args.output)
+            return 1
+        pred_map[rid] = r["predictions"]
+
+    expected_item_ids = list(pred_map.keys())
     seed_res: dict[str, dict[str, Any]] = {}
+    run_sha256s: dict[str, str] = {}
     for rp in args.runs:
+        run_id = rp.stem
+        if run_id in seed_res:
+            res = {
+                "status": STATUS_FAILED,
+                "reason": f"Duplicate run identifier {run_id!r} from {rp}",
+                "residuals": ["failed:duplicate_run_id"],
+            }
+            _emit(res, args.output)
+            return 1
         jrows = _read_jsonl(rp)
         if not jrows:
-            seed_res[rp.stem] = {
+            seed_res[run_id] = {
                 "status": STATUS_FAILED,
                 "reason": f"Empty or missing run file: {rp}",
                 "residuals": ["failed:empty_rows"],
             }
             continue
+        run_sha = sha256_file(rp)
+        run_sha256s[run_id] = run_sha
         missing = [r.get("id") for r in jrows if r.get("id") not in pred_map]
         if missing:
-            seed_res[rp.stem] = {
+            seed_res[run_id] = {
                 "status": STATUS_FAILED,
                 "reason": f"Unknown item IDs in {rp}: {missing[:5]}",
                 "residuals": ["failed:unknown_item_ids"],
             }
             continue
         merged = [{"id": r["id"], "answer": r.get("answer"), "predictions": pred_map[r["id"]]} for r in jrows]
-        lh = sum(bool(r.get("limit_hit")) for r in jrows) if any("limit_hit" in r for r in jrows) else None
-        seed_res[rp.stem] = match_single_run(
+        invalid_lh = [
+            r.get("limit_hit")
+            for r in jrows
+            if "limit_hit" in r and r["limit_hit"] is not None and not isinstance(r["limit_hit"], bool)
+        ]
+        if invalid_lh:
+            seed_res[run_id] = {
+                "status": STATUS_FAILED,
+                "reason": f"Non-boolean limit_hit value in {rp}: {invalid_lh[:5]}",
+                "residuals": ["failed:invalid_limit_hit"],
+            }
+            continue
+        if all("limit_hit" in r and isinstance(r["limit_hit"], bool) for r in jrows):
+            lh: int | None = sum(int(r["limit_hit"]) for r in jrows)
+        else:
+            lh = None
+        seed_res[run_id] = match_single_run(
             merged,
             candidates=candidates,
             semantic_candidate=args.semantic,
             limit_hits=lh,
             excluded_from_tournament=set(args.exclude),
+            expected_item_ids=expected_item_ids,
+            run_sha256=run_sha,
         )
 
     res = evaluate_multi_seed(
@@ -157,7 +221,8 @@ def _run_ledger(args: argparse.Namespace) -> int:
         source_id=args.source_id or args.predictions.stem,
         source_rev=args.source_rev,
         coordinate=args.coordinate,
-        data_sha256=sha256_file(args.predictions),
+        predictions_sha256=sha256_file(args.predictions),
+        run_sha256s=run_sha256s,
     )
     if args.cert_out is not None and "certificate" in res:
         cert, _ = decode_certificate_bytes(canonical_json_bytes(to_json_value(res["certificate"])))
@@ -181,6 +246,7 @@ def _run_verify(args: argparse.Namespace) -> int:
             coordinate=args.coordinate,
             gate=args.gate,
             suite_filter=args.suite,
+            label_spec=args.label_spec,
         )
     except Exception as exc:
         _emit({"status": "Error", "error": str(exc)}, args.output)
@@ -246,6 +312,7 @@ def main(argv: list[str] | None = None) -> int:
     p_pre.add_argument("--source-rev", default="v2")
     p_pre.add_argument("--coordinate", default="all")
     p_pre.add_argument("--suite", "--suite-filter", dest="suite")
+    p_pre.add_argument("--label-spec")
     p_pre.add_argument("--cert-out", type=Path)
     p_pre.add_argument("--output", type=Path)
 
@@ -273,6 +340,7 @@ def main(argv: list[str] | None = None) -> int:
     p_ver.add_argument("--source-rev", default="v2")
     p_ver.add_argument("--coordinate", default="all")
     p_ver.add_argument("--suite", "--suite-filter", dest="suite")
+    p_ver.add_argument("--label-spec")
     p_ver.add_argument("--allow-residual", action="store_true")
     p_ver.add_argument("--output", type=Path)
 

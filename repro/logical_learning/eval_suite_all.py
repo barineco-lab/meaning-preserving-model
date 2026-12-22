@@ -179,17 +179,19 @@ def eval_e16(model, tok, batch: int, limit: int = 0) -> dict:
 
     all_rows = []
     buckets: dict[str, list[dict]] = {}
-    for it, resp in zip(items, outs):
+    bucket_lhs: dict[str, int] = {}
+    for it, resp, lh in zip(items, outs, lhs):
         ans = parse_e16_answer(resp)
         preds = e16_predictions(it)
         row = {"id": it["id"], "answer": ans, "predictions": preds, "qtype": it["qtype"], "train_verb": it["train_verb"]}
         all_rows.append(row)
         bkey = f"{it['qtype']}|{'trained' if it['train_verb'] else 'untrained'}"
         buckets.setdefault(bkey, []).append(row)
+        bucket_lhs[bkey] = bucket_lhs.get(bkey, 0) + int(bool(lh))
 
     overall = match_single_run(all_rows, candidates=tuple(E16_CANDIDATES), limit_hits=sum(lhs))
     by_bucket = {
-        k: match_single_run(v, candidates=tuple(E16_CANDIDATES))
+        k: match_single_run(v, candidates=tuple(E16_CANDIDATES), limit_hits=bucket_lhs.get(k, 0))
         for k, v in sorted(buckets.items())
     }
     return {"n_items": len(items), "limit_hits": int(sum(lhs)), "overall": overall, "by_bucket": by_bucket}

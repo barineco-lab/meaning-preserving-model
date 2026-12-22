@@ -869,6 +869,8 @@ def main() -> None:
         coordinate="train_all",
         data_sha256=sha256_file(data_path),
         predictions_sha256=sha256_file(preds_path),
+        data_rows=rows,
+        label_spec="output_language_train",
     )
     if cert_res["status"] != STATUS_CONFIRMED:
         raise RuntimeError(f"Identifiability check failed: {cert_res['residuals']}")
@@ -884,6 +886,7 @@ def main() -> None:
         source_id="output-language-v2-train",
         source_rev="v2",
         coordinate="train_all",
+        label_spec="output_language_train",
     )
 
     print("output-language-v2 train rows:", len(rows))

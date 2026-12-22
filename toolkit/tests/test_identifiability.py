@@ -238,6 +238,131 @@ def test_precheck_boundary_counterexamples() -> None:
     assert g_excl["certificate"]["evidence"]["excluded_from_gate"] == ["C_c2"]
 
 
+def test_precheck_incomparable_pairs_and_label_response_alignment(tmp_path: Path) -> None:
+    # 1. Pair with zero jointly-defined items must be recorded as incomparable, NOT equivalent
+    incomp_rows = [
+        {
+            "id": f"i{k}",
+            "predictions": {
+                "C_sem": "A" if k % 2 == 0 else "B",
+                "C_only_even": ("B" if k % 2 == 0 else None),
+                "C_only_odd": ("A" if k % 2 == 1 else None),
+            },
+        }
+        for k in range(20)
+    ]
+    g_incomp = check_rule_identifiability(
+        incomp_rows,
+        candidates=("C_sem", "C_only_even", "C_only_odd"),
+        mode="eval",
+        min_diff=5,
+    )
+    assert g_incomp["status"] == STATUS_RESIDUAL
+    assert "C_only_even|C_only_odd" in g_incomp["incomparable_pairs"]
+    assert "incomparable_pair:C_only_even|C_only_odd" in g_incomp["residuals"]
+    assert not any(
+        r.startswith("degenerate_equivalence_class:") for r in g_incomp["residuals"]
+    )
+    assert all(len(cls) == 1 for cls in g_incomp["equivalence_classes"])
+
+    # 2. Replacing role-v2.1 labels & responses with C_part must fail precheck and verify
+    b = REPO_ROOT / "benchmarks" / "role-composition" / "v2.1"
+    orig_data = [
+        json.loads(line)
+        for line in (b / "role-v2-train.jsonl").read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    orig_preds = [
+        json.loads(line)
+        for line in (b / "role-v2-train-predictions.jsonl").read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    preds_by_id = {p["id"]: p["predictions"] for p in orig_preds}
+    eng_to_ja = {
+        "mika": "美香",
+        "haruka": "遥",
+        "rin": "凛",
+        "nao": "奈緒",
+        "yui": "結衣",
+        "ren": "蓮",
+        "sora": "空",
+        "kei": "慧",
+    }
+
+    poisoned_data = []
+    for row in orig_data:
+        r = dict(row)
+        c_part = preds_by_id[r["id"]].get("C_part")
+        if c_part is not None and c_part != preds_by_id[r["id"]]["C_sem"]:
+            r["answer_entity"] = c_part
+            if r["kind"] == "conditional":
+                other_ent = r["receiver"] if c_part == r["giver"] else r["giver"]
+                r["response"] = f"記述では{eng_to_ja[other_ent]}ですが、仮に二人の立場が逆であれば{eng_to_ja[c_part]}です。"
+            else:
+                r["response"] = eng_to_ja[c_part]
+        poisoned_data.append(r)
+
+    poisoned_data_path = tmp_path / "poisoned-train.jsonl"
+    poisoned_data_path.write_text(
+        "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in poisoned_data),
+        encoding="utf-8",
+    )
+
+    g_poison = check_rule_identifiability(
+        orig_preds,
+        candidates=list(orig_preds[0]["predictions"].keys()),
+        mode="train",
+        min_diff=64,
+        data_rows=poisoned_data,
+        label_spec="role_train",
+    )
+    assert g_poison["status"] == STATUS_FAILED
+    assert g_poison["label_mismatch_count"] > 0
+    assert len(g_poison["label_mismatch_ids"]) > 0
+
+    # CLI precheck with --data must reject poisoned labels
+    p_cli = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "toolkit.identifiability.cli",
+            "precheck",
+            "--predictions",
+            str(b / "role-v2-train-predictions.jsonl"),
+            "--data",
+            str(poisoned_data_path),
+            "--mode",
+            "train",
+            "--min-diff",
+            "64",
+        ],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        text=True,
+    )
+    assert p_cli.returncode == 1
+    assert json.loads(p_cli.stdout)["status"] == STATUS_FAILED
+
+    # 3. Conditional response with swapped conclusion entity must fail response alignment
+    cond_only = [dict(r) for r in orig_data if r["kind"] == "conditional"][:10]
+    cond_preds = [p for p in orig_preds if p["id"] in {r["id"] for r in cond_only}]
+    # Swap premise and conclusion names in row 0 while keeping answer_entity intact
+    r0 = cond_only[0]
+    wrong_ent = r0["receiver"] if r0["answer_entity"] == r0["giver"] else r0["giver"]
+    r0["response"] = f"記述では{eng_to_ja[r0['answer_entity']]}ですが、仮に二人の立場が逆であれば{eng_to_ja[wrong_ent]}です。"
+    g_cond_bad = check_rule_identifiability(
+        cond_preds,
+        candidates=list(cond_preds[0]["predictions"].keys()),
+        mode="train",
+        min_diff=1,
+        data_rows=cond_only,
+        label_spec="role_train",
+    )
+    assert g_cond_bad["status"] == STATUS_FAILED
+    assert g_cond_bad["response_mismatch_count"] == 1
+    assert r0["id"] in g_cond_bad["response_mismatch_ids"]
+
+
 def test_seed_power_and_matched_conditions_four_valued() -> None:
     assert check_seed_power(2, estimated_sd=0.05, target_effect=0.10, min_seeds=3)["status"] == STATUS_RESIDUAL
     assert check_seed_power(5, estimated_sd=0.02, target_effect=0.10, min_seeds=3)["status"] == STATUS_CONFIRMED
@@ -298,6 +423,213 @@ def test_ledger_four_valued_priority_limits_unresolved_and_exclusions() -> None:
     assert evaluate_multi_seed({"s1": r_ok, "s2": r_unres, "s3": r_stop})["status"] == STATUS_STOPPED
     r_fail = match_single_run([], candidates=("C_sem", "C_part"))
     assert evaluate_multi_seed({"s1": r_ok, "s2": r_stop, "s3": r_fail})["status"] == STATUS_FAILED
+
+
+def test_ledger_item_validation_unmeasured_limits_duplicate_runs_and_provenance(tmp_path: Path) -> None:
+    pred_rows = [
+        {"id": f"i{k}", "predictions": {"C_sem": "A" if k % 2 == 0 else "B", "C_part": "B" if k % 2 == 0 else "A"}}
+        for k in range(20)
+    ]
+    preds_path = tmp_path / "preds.jsonl"
+    preds_path.write_text("\n".join(json.dumps(r) for r in pred_rows) + "\n", encoding="utf-8")
+
+    # 1. Missing items (1 of 20) -> STATUS_FAILED
+    one_row = [{"id": "i0", "answer": "A", "predictions": pred_rows[0]["predictions"]}]
+    assert (
+        match_single_run(
+            one_row,
+            candidates=("C_sem", "C_part"),
+            limit_hits=0,
+            expected_item_ids=[r["id"] for r in pred_rows],
+        )["status"]
+        == STATUS_FAILED
+    )
+
+    # 2. Duplicate item repeated 10 times -> STATUS_FAILED
+    dup_rows = [{"id": "i0", "answer": "A", "predictions": pred_rows[0]["predictions"]} for _ in range(10)]
+    assert match_single_run(dup_rows, candidates=("C_sem", "C_part"), limit_hits=0)["status"] == STATUS_FAILED
+
+    # 3. Different item sets across seeds -> STATUS_FAILED
+    set_a = [
+        {"id": f"i{k}", "answer": r["predictions"]["C_sem"], "predictions": r["predictions"]}
+        for k, r in enumerate(pred_rows[:10])
+    ]
+    set_b = [
+        {"id": f"i{k + 10}", "answer": r["predictions"]["C_sem"], "predictions": r["predictions"]}
+        for k, r in enumerate(pred_rows[10:])
+    ]
+    res_a = match_single_run(set_a, candidates=("C_sem", "C_part"), limit_hits=0)
+    res_b = match_single_run(set_b, candidates=("C_sem", "C_part"), limit_hits=0)
+    assert evaluate_multi_seed({"s1": res_a, "s2": res_b})["status"] == STATUS_FAILED
+
+    # 4. Unmeasured limit_hits (None) -> STATUS_RESIDUAL (never STATUS_CONFIRMED)
+    full_rows = [
+        {"id": r["id"], "answer": r["predictions"]["C_sem"], "predictions": r["predictions"]}
+        for r in pred_rows
+    ]
+    res_unmeasured = match_single_run(full_rows, candidates=("C_sem", "C_part"), limit_hits=None)
+    assert res_unmeasured["status"] == STATUS_RESIDUAL
+    assert evaluate_multi_seed({"s1": res_unmeasured})["status"] == STATUS_RESIDUAL
+
+    partial_lh = tmp_path / "partial_lh.jsonl"
+    partial_lh.write_text(
+        "\n".join(
+            json.dumps(
+                {"id": r["id"], "answer": r["predictions"]["C_sem"], **({"limit_hit": False} if idx == 0 else {})}
+            )
+            for idx, r in enumerate(pred_rows)
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    p_partial = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "toolkit.identifiability.cli",
+            "ledger",
+            "--predictions",
+            str(preds_path),
+            "--runs",
+            str(partial_lh),
+        ],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        text=True,
+    )
+    assert p_partial.returncode == 1
+    out_partial = json.loads(p_partial.stdout)
+    assert out_partial["status"] == STATUS_RESIDUAL
+
+    # CLI: 1 of 20 items -> STATUS_FAILED
+    one_run = tmp_path / "one_run.jsonl"
+    one_run.write_text(json.dumps({"id": "i0", "answer": "A", "limit_hit": False}) + "\n", encoding="utf-8")
+    p_one = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "toolkit.identifiability.cli",
+            "ledger",
+            "--predictions",
+            str(preds_path),
+            "--runs",
+            str(one_run),
+        ],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        text=True,
+    )
+    assert p_one.returncode == 1
+    assert json.loads(p_one.stdout)["status"] == STATUS_FAILED
+
+    # 5. Two run files with identical stem -> STATUS_FAILED (no silent overwrite)
+    d1 = tmp_path / "dir1"
+    d2 = tmp_path / "dir2"
+    d1.mkdir()
+    d2.mkdir()
+    run_bad = d1 / "seed1.jsonl"
+    run_good = d2 / "seed1.jsonl"
+    run_bad.write_text(
+        "\n".join(
+            json.dumps({"id": r["id"], "answer": r["predictions"]["C_part"], "limit_hit": False})
+            for r in pred_rows
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    run_good.write_text(
+        "\n".join(
+            json.dumps({"id": r["id"], "answer": r["predictions"]["C_sem"], "limit_hit": False})
+            for r in pred_rows
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    p_dup_stem = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "toolkit.identifiability.cli",
+            "ledger",
+            "--predictions",
+            str(preds_path),
+            "--runs",
+            str(run_bad),
+            str(run_good),
+        ],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        text=True,
+    )
+    assert p_dup_stem.returncode == 1
+    assert json.loads(p_dup_stem.stdout)["status"] == STATUS_FAILED
+
+    run_v1 = tmp_path / "run_s1.jsonl"
+    run_v1.write_text(
+        "\n".join(
+            json.dumps({"id": r["id"], "answer": r["predictions"]["C_sem"], "limit_hit": False})
+            for r in pred_rows
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    p_ok1 = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "toolkit.identifiability.cli",
+            "ledger",
+            "--predictions",
+            str(preds_path),
+            "--runs",
+            str(run_v1),
+        ],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        text=True,
+    )
+    assert p_ok1.returncode == 0, p_ok1.stderr
+    out1 = json.loads(p_ok1.stdout)
+    assert out1["status"] == STATUS_CONFIRMED
+    ev1 = out1["certificate"]["evidence"]
+    assert ev1["data_sha256"] is None
+    assert ev1["predictions_sha256"] == sha256_file(preds_path)
+    assert ev1["item_ids_sha256"] == sha256_canonical(sorted(r["id"] for r in pred_rows))
+    assert ev1["run_sha256s"] == {"run_s1": sha256_file(run_v1)}
+
+    # Change run file content (flip 1 answer) -> certificate source must change
+    run_v1.write_text(
+        "\n".join(
+            json.dumps(
+                {
+                    "id": r["id"],
+                    "answer": r["predictions"]["C_part"] if idx == 0 else r["predictions"]["C_sem"],
+                    "limit_hit": False,
+                }
+            )
+            for idx, r in enumerate(pred_rows)
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    p_ok2 = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "toolkit.identifiability.cli",
+            "ledger",
+            "--predictions",
+            str(preds_path),
+            "--runs",
+            str(run_v1),
+        ],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        text=True,
+    )
+    out2 = json.loads(p_ok2.stdout)
+    assert out2["certificate"]["source"] != out1["certificate"]["source"]
+    assert out2["certificate"]["evidence"]["run_sha256s"]["run_s1"] == sha256_file(run_v1)
 
 
 def test_cli_non_zero_exit_empty_jsonl_and_verify(tmp_path: Path) -> None:
@@ -796,3 +1128,41 @@ def test_adapter_card_renderer_and_all_four_public_parts_consistency() -> None:
         # Verify no accidental LFS pointer in safetensors
         head = (part_dir / "adapter_model.safetensors").read_bytes()[:64]
         assert not head.startswith(b"version https://git-lfs.github.com/spec/v1")
+
+
+def test_current_rule_judgments_manifest_covers_all_672_records_and_matches_adapter_cards() -> None:
+    from toolkit.identifiability.ledger import RULE_LEDGER_V2, build_current_rule_judgments
+
+    summaries_dir = REPO_ROOT / "repro" / "summaries"
+    manifest_path = summaries_dir / "current_rule_judgments.json"
+    assert manifest_path.is_file(), "current_rule_judgments.json must exist"
+
+    saved = json.loads(manifest_path.read_text(encoding="utf-8"))
+    recomputed = build_current_rule_judgments(summaries_dir)
+    assert saved == recomputed
+    assert saved["rule_revision"] == RULE_LEDGER_V2
+    assert saved["total_records"] == 672
+    assert len(saved["records"]) == 672
+
+    # Every source file hash matches the untouched historical summary file on disk
+    for rel_path, expected_sha in saved["source_files"].items():
+        assert sha256_file(summaries_dir / rel_path) == expected_sha
+
+    for rec in saved["records"]:
+        unres = rec["unresolved"]
+        lh = rec["limit_hits"]
+        st = rec["current_status"]
+        if lh is not None and lh > 0:
+            assert st == STATUS_STOPPED
+        elif lh is None or (isinstance(unres, int) and unres > 0) or rec["remaining"] != ["C_sem"]:
+            assert st != STATUS_CONFIRMED
+
+    role_seeds = {
+        rec["source_file"]: rec["current_status"]
+        for rec in saved["records"]
+        if rec["source_file"].startswith("track2b/eval_nat_ja_role_v2_1_s") and rec["record_path"] == "ledger"
+    }
+    assert len(role_seeds) == 5
+    assert all(st == STATUS_RESIDUAL for st in role_seeds.values())
+    role_card = (REPO_ROOT / "parts" / "qwen3-4b-role-v2" / "ADAPTER_CARD.md").read_text(encoding="utf-8")
+    assert "残余" in role_card

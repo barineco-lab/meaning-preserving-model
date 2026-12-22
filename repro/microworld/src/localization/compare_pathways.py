@@ -173,23 +173,166 @@ def run_neco_morph_solver(
     return json.loads(out_results.read_text(encoding="utf-8"))
 
 
+def expected_testbed_eval_sha256(testbed: dict[str, Any]) -> tuple[str, str]:
+    """Return (verification_mode, expected_eval_sha256) for a testbed document.
+
+    For historical `v1` records, saved H2 certificates store the original `eval_sha256` embedded in
+    `shared_testbed_v1.json`, which differs from the current full-body `compute_testbed_eval_sha256`.
+    For `v2` and later, the recomputed full-body SHA-256 is mandatory.
+    """
+    rev = str(testbed.get("source_revision", ""))
+    recomputed = compute_testbed_eval_sha256(testbed)
+    if rev == "v1" and isinstance(testbed.get("eval_sha256"), str) and testbed["eval_sha256"]:
+        return "historical_v1_stored_eval_sha256", str(testbed["eval_sha256"])
+    return "recomputed_eval_sha256", recomputed
+
+
+def verify_prediction_testbed_provenance(
+    neural_preds_doc: dict[str, Any],
+    *,
+    testbed: dict[str, Any],
+    testbed_file_sha256: str | None = None,
+    neural_cert_path: Path | None = None,
+) -> dict[str, str]:
+    """Verify that neural predictions match the exact testbed revision and SHA-256 before comparison."""
+    expected_rev = str(testbed.get("source_revision", ""))
+    expected_identity = str(testbed.get("source_identity", ""))
+    eval_mode, expected_eval_sha = expected_testbed_eval_sha256(testbed)
+    recomputed_eval_sha = compute_testbed_eval_sha256(testbed)
+    allowed_eval_shas = (
+        {expected_eval_sha, recomputed_eval_sha} if expected_rev == "v1" else {recomputed_eval_sha}
+    )
+
+    doc_identity = neural_preds_doc.get("source_identity")
+    if doc_identity is not None and doc_identity != expected_identity:
+        raise ValueError(
+            f"Neural predictions source_identity mismatch: {doc_identity!r} != {expected_identity!r}"
+        )
+
+    doc_rev = neural_preds_doc.get("source_revision")
+    if doc_rev is not None and doc_rev != expected_rev:
+        raise ValueError(
+            f"Neural predictions source_revision mismatch: {doc_rev!r} != {expected_rev!r}"
+        )
+
+    doc_file_sha = neural_preds_doc.get("testbed_file_sha256")
+    doc_eval_sha = neural_preds_doc.get("eval_sha256")
+    verified_via = "prediction_metadata"
+
+    if doc_file_sha is not None or doc_eval_sha is not None:
+        if testbed_file_sha256 is not None and doc_file_sha is not None and doc_file_sha != testbed_file_sha256:
+            raise ValueError(
+                f"Neural predictions testbed_file_sha256 mismatch: {doc_file_sha!r} != {testbed_file_sha256!r}"
+            )
+        if doc_eval_sha is not None and doc_eval_sha not in allowed_eval_shas:
+            raise ValueError(
+                f"Neural predictions eval_sha256 mismatch ({eval_mode}): "
+                f"{doc_eval_sha!r} not in {sorted(allowed_eval_shas)!r}"
+            )
+        if expected_rev != "v1":
+            if doc_eval_sha is None:
+                raise ValueError("Non-v1 neural predictions must record eval_sha256")
+            if testbed_file_sha256 is not None and doc_file_sha is None:
+                raise ValueError("Non-v1 neural predictions must record testbed_file_sha256")
+    else:
+        if neural_cert_path is None or not neural_cert_path.is_file():
+            raise ValueError(
+                "Neural predictions lack testbed SHA-256 provenance and no H2 certificate was provided"
+            )
+        cert_sha = sha256_file(neural_cert_path)
+        if neural_preds_doc.get("certificate_sha256") != cert_sha:
+            raise ValueError(
+                f"Neural predictions certificate_sha256 mismatch: "
+                f"{neural_preds_doc.get('certificate_sha256')!r} != {cert_sha!r}"
+            )
+        cert_doc = json.loads(neural_cert_path.read_text(encoding="utf-8"))
+        cert_rev = cert_doc.get("source", {}).get("revision")
+        if cert_rev != expected_rev:
+            raise ValueError(
+                f"H2 certificate source.revision mismatch: {cert_rev!r} != {expected_rev!r}"
+            )
+        cert_ev = cert_doc.get("evidence", {})
+        cert_eval_sha = cert_ev.get("eval_sha256")
+        if cert_eval_sha not in allowed_eval_shas:
+            raise ValueError(
+                f"H2 certificate eval_sha256 mismatch ({eval_mode}): "
+                f"{cert_eval_sha!r} not in {sorted(allowed_eval_shas)!r}"
+            )
+        cert_file_sha = cert_ev.get("testbed_file_sha256")
+        if testbed_file_sha256 is not None and cert_file_sha is not None and cert_file_sha != testbed_file_sha256:
+            raise ValueError(
+                f"H2 certificate testbed_file_sha256 mismatch: {cert_file_sha!r} != {testbed_file_sha256!r}"
+            )
+        verified_via = f"h2_certificate:{eval_mode}"
+
+    return {
+        "source_revision": expected_rev,
+        "eval_sha256_mode": eval_mode,
+        "expected_eval_sha256": expected_eval_sha,
+        "verified_via": verified_via,
+    }
+
+
 def compare_predictions(
     morph_results: dict[str, Any],
     neural_preds_doc: dict[str, Any],
+    *,
+    testbed: dict[str, Any] | None = None,
+    testbed_file_sha256: str | None = None,
+    neural_cert_path: Path | None = None,
 ) -> dict[str, Any]:
     """Compute exact item-by-item response and counterfactual intervention congruence."""
+    if testbed is not None:
+        verify_prediction_testbed_provenance(
+            neural_preds_doc,
+            testbed=testbed,
+            testbed_file_sha256=testbed_file_sha256,
+            neural_cert_path=neural_cert_path,
+        )
+    else:
+        m_file_sha = morph_results.get("testbed_file_sha256")
+        n_file_sha = neural_preds_doc.get("testbed_file_sha256")
+        m_eval_sha = morph_results.get("eval_sha256")
+        n_eval_sha = neural_preds_doc.get("eval_sha256")
+        has_shared_file_sha = m_file_sha is not None and n_file_sha is not None
+        has_shared_eval_sha = m_eval_sha is not None and n_eval_sha is not None
+        if not has_shared_file_sha and not has_shared_eval_sha:
+            raise ValueError(
+                "compare_predictions requires either `testbed` provenance verification or matching "
+                "`testbed_file_sha256`/`eval_sha256` on both prediction documents"
+            )
+        if has_shared_file_sha and m_file_sha != n_file_sha:
+            raise ValueError(f"testbed_file_sha256 mismatch: {m_file_sha!r} != {n_file_sha!r}")
+        if has_shared_eval_sha and m_eval_sha != n_eval_sha:
+            raise ValueError(f"eval_sha256 mismatch: {m_eval_sha!r} != {n_eval_sha!r}")
+
     split_agreement: dict[str, Any] = {}
     total_items = 0
     total_agree = 0
     total_both_correct = 0
 
+    if set(morph_results["predictions"].keys()) != set(neural_preds_doc["predictions"].keys()):
+        raise ValueError(
+            f"Split key mismatch: {sorted(morph_results['predictions'].keys())} != "
+            f"{sorted(neural_preds_doc['predictions'].keys())}"
+        )
+
     for split_name, m_rows in morph_results["predictions"].items():
         n_rows = neural_preds_doc["predictions"][split_name]
         n_by_id = {r["id"]: r for r in n_rows}
+        if len(n_by_id) != len(n_rows) or len(m_rows) != len(n_rows):
+            raise ValueError(f"Split {split_name!r} row count or ID uniqueness mismatch")
         agree = 0
         both_ok = 0
         for mr in m_rows:
+            if mr["id"] not in n_by_id:
+                raise ValueError(f"Missing prediction ID {mr['id']!r} in split {split_name!r}")
             nr = n_by_id[mr["id"]]
+            if "answer" in mr and "answer" in nr and mr["answer"] != nr["answer"]:
+                raise ValueError(
+                    f"Ground-truth answer mismatch for {mr['id']!r} in split {split_name!r}: "
+                    f"{mr['answer']!r} != {nr['answer']!r}"
+                )
             if mr["pred"] == nr["pred"]:
                 agree += 1
             if mr["correct"] and nr["correct"]:
@@ -205,10 +348,20 @@ def compare_predictions(
         }
 
     m_cf = {r["id"]: r for r in morph_results["counterfactual_predictions"]}
+    n_cf_rows = neural_preds_doc["counterfactual_predictions"]
+    if len(m_cf) != len(morph_results["counterfactual_predictions"]) or len(m_cf) != len(n_cf_rows):
+        raise ValueError("Counterfactual prediction count or ID uniqueness mismatch")
     cf_by_kind: dict[str, list[int]] = {}
     cf_both_ok_by_kind: dict[str, list[int]] = {}
-    for nr in neural_preds_doc["counterfactual_predictions"]:
+    for nr in n_cf_rows:
+        if nr["id"] not in m_cf:
+            raise ValueError(f"Missing counterfactual ID {nr['id']!r}")
         mr = m_cf[nr["id"]]
+        if "expected" in mr and "expected" in nr and mr["expected"] != nr["expected"]:
+            raise ValueError(
+                f"Counterfactual expected answer mismatch for {nr['id']!r}: "
+                f"{mr['expected']!r} != {nr['expected']!r}"
+            )
         k = nr["intervention"]
         cf_by_kind.setdefault(k, []).append(int(mr["pred"] == nr["pred"]))
         cf_both_ok_by_kind.setdefault(k, []).append(int(mr["ok"] and nr["ok"]))
@@ -286,11 +439,19 @@ def main() -> None:
     )
 
     comparisons: dict[str, Any] = {}
+    prediction_file_sha256s: dict[str, str] = {}
     for arm in ("lm_only", "probe_aux", "causal_loc"):
         pred_file = sdir / f"h2_{arm}_predictions.json"
         if pred_file.exists():
             neural_doc = json.loads(pred_file.read_text(encoding="utf-8"))
-            comparisons[arm] = compare_predictions(morph_res, neural_doc)
+            comparisons[arm] = compare_predictions(
+                morph_res,
+                neural_doc,
+                testbed=testbed,
+                testbed_file_sha256=testbed_file_sha,
+                neural_cert_path=sdir / f"h2_{arm}_certificate.json",
+            )
+            prediction_file_sha256s[arm] = sha256_file(pred_file)
 
     residuals: list[str] = list(morph_res.get("residuals", []))
     if "causal_loc" in comparisons:
@@ -316,6 +477,7 @@ def main() -> None:
             "comparisons": comparisons,
             "eval_sha256": recomputed_eval_sha,
             "input_sha256": space_input_sha,
+            "prediction_file_sha256s": prediction_file_sha256s,
             "space_input_sha256": space_input_sha,
             "testbed_file_sha256": testbed_file_sha,
             "neco_morph_certificate_sha256": parity["sha256"],
@@ -382,6 +544,7 @@ def main() -> None:
         "neco_morph_split_metrics": morph_res["split_metrics"],
         "h4_comparisons": comparisons,
         "h4_certificate_sha256": h4_sha,
+        "prediction_file_sha256s": prediction_file_sha256s,
         "space_input_sha256": space_input_sha,
         "testbed_file_sha256": testbed_file_sha,
         "residuals": canonical_residuals(residuals),

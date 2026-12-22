@@ -167,6 +167,8 @@ def bind_source_revision(
     *,
     data_sha256: str | None = None,
     predictions_sha256: str | None = None,
+    item_ids_sha256: str | None = None,
+    runs_sha256: str | None = None,
     rows_sha256: str | None = None,
 ) -> str:
     parts = [base_rev]
@@ -174,7 +176,17 @@ def bind_source_revision(
         parts.append(f"data_sha256:{data_sha256}")
     if predictions_sha256 is not None:
         parts.append(f"preds_sha256:{predictions_sha256}")
-    if data_sha256 is None and predictions_sha256 is None and rows_sha256 is not None:
+    if item_ids_sha256 is not None:
+        parts.append(f"items_sha256:{item_ids_sha256}")
+    if runs_sha256 is not None:
+        parts.append(f"runs_sha256:{runs_sha256}")
+    if (
+        data_sha256 is None
+        and predictions_sha256 is None
+        and item_ids_sha256 is None
+        and runs_sha256 is None
+        and rows_sha256 is not None
+    ):
         parts.append(f"rows_sha256:{rows_sha256}")
     return ":".join(parts)
 

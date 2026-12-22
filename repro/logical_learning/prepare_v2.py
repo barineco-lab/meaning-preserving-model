@@ -807,6 +807,8 @@ def main() -> None:
         coordinate="train_all",
         data_sha256=sha256_file(train_data_path),
         predictions_sha256=sha256_file(train_preds_path),
+        data_rows=train_rows,
+        label_spec="role_train",
     )
     nat_pre, nat_cert, _ = build_precheck_certificate(
         nat_preds,
@@ -819,6 +821,8 @@ def main() -> None:
         coordinate="eval_all",
         data_sha256=sha256_file(nat_data_path),
         predictions_sha256=sha256_file(nat_preds_path),
+        data_rows=nat_rows,
+        label_spec="role_eval",
     )
 
     if train_pre["status"] != STATUS_CONFIRMED:
@@ -839,6 +843,7 @@ def main() -> None:
         source_id=train_source_id,
         source_rev=source_rev,
         coordinate="train_all",
+        label_spec="role_train",
     )
     eval_adm, _, eval_recomp = verify_precheck_certificate(
         eval_cert_path,
@@ -851,6 +856,7 @@ def main() -> None:
         source_id=eval_source_id,
         source_rev=source_rev,
         coordinate="eval_all",
+        label_spec="role_eval",
     )
     if not isinstance(eval_adm, Checked):
         raise RuntimeError(format_mismatch(eval_adm))

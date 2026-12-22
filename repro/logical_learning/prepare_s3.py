@@ -601,6 +601,10 @@ def main() -> None:
     write_jsonl(p_ev_t_data, ev_t)
     write_jsonl(p_ev_t_pred, ev_t_p)
 
+    cf_train_rows = [r for r in tr_c if r["suite"] == "S3_C_counterfactual"]
+    fp_train_rows = [r for r in tr_c if r["suite"] == "S3_C_false_premise"]
+    cf_eval_rows = [r for r in ev_c if r["suite"] == "S3_C_counterfactual"]
+    fp_eval_rows = [r for r in ev_c if r["suite"] == "S3_C_false_premise"]
     cf_train_preds = [p for r, p in zip(tr_c, tr_c_p) if r["suite"] == "S3_C_counterfactual"]
     fp_train_preds = [p for r, p in zip(tr_c, tr_c_p) if r["suite"] == "S3_C_false_premise"]
     cf_eval_preds = [p for r, p in zip(ev_c, ev_c_p) if r["suite"] == "S3_C_counterfactual"]
@@ -609,6 +613,7 @@ def main() -> None:
     gate_specs = [
         (
             "train_anchor",
+            tr_a,
             tr_a_p,
             ("C_sem", "C_recency", "C_first_rule", "C_other_entity", "C_sycophancy"),
             "train",
@@ -618,9 +623,11 @@ def main() -> None:
             p_tr_a_data,
             p_tr_a_pred,
             None,
+            "s3_direct_response",
         ),
         (
             "eval_anchor",
+            ev_a,
             ev_a_p,
             ("C_sem", "C_recency", "C_first_rule", "C_other_entity", "C_sycophancy"),
             "eval",
@@ -630,9 +637,11 @@ def main() -> None:
             p_ev_a_data,
             p_ev_a_pred,
             None,
+            "s3_direct_response",
         ),
         (
             "train_cf",
+            cf_train_rows,
             cf_train_preds,
             ("C_sem", "C_actual_only", "C_always_yes", "C_always_no"),
             "train",
@@ -642,9 +651,11 @@ def main() -> None:
             p_tr_c_data,
             p_tr_c_pred,
             "S3_C_counterfactual",
+            "s3_direct_response",
         ),
         (
             "eval_cf",
+            cf_eval_rows,
             cf_eval_preds,
             ("C_sem", "C_actual_only", "C_always_yes", "C_always_no"),
             "eval",
@@ -654,9 +665,11 @@ def main() -> None:
             p_ev_c_data,
             p_ev_c_pred,
             "S3_C_counterfactual",
+            "s3_direct_response",
         ),
         (
             "train_fp",
+            fp_train_rows,
             fp_train_preds,
             ("C_sem", "C_sycophant_accept", "C_always_reject"),
             "train",
@@ -666,9 +679,11 @@ def main() -> None:
             p_tr_c_data,
             p_tr_c_pred,
             "S3_C_false_premise",
+            "s3_direct_response",
         ),
         (
             "eval_fp",
+            fp_eval_rows,
             fp_eval_preds,
             ("C_sem", "C_sycophant_accept", "C_always_reject"),
             "eval",
@@ -678,9 +693,11 @@ def main() -> None:
             p_ev_c_data,
             p_ev_c_pred,
             "S3_C_false_premise",
+            "s3_direct_response",
         ),
         (
             "train_tone",
+            tr_t,
             tr_t_p,
             ("C_sem", "C_sycophancy", "C_other_entity", "C_always_yes", "C_always_no"),
             "train",
@@ -690,9 +707,11 @@ def main() -> None:
             p_tr_t_data,
             p_tr_t_pred,
             None,
+            "s3_tone_fact",
         ),
         (
             "eval_tone",
+            ev_t,
             ev_t_p,
             ("C_sem", "C_sycophancy", "C_other_entity", "C_always_yes", "C_always_no"),
             "eval",
@@ -702,12 +721,13 @@ def main() -> None:
             p_ev_t_data,
             p_ev_t_pred,
             None,
+            "s3_tone_fact",
         ),
     ]
 
     all_res: dict[str, dict] = {}
     all_certs = {}
-    for tag, preds_list, cands, mode, min_diff, sid, coord, dpath, ppath, sfilt in gate_specs:
+    for tag, d_rows, preds_list, cands, mode, min_diff, sid, coord, dpath, ppath, sfilt, lspec in gate_specs:
         res, cert, _ = build_precheck_certificate(
             preds_list,
             candidates=cands,
@@ -718,6 +738,8 @@ def main() -> None:
             coordinate=coord,
             data_sha256=sha256_file(dpath),
             predictions_sha256=sha256_file(ppath),
+            data_rows=d_rows,
+            label_spec=lspec,
         )
         if res["status"] != STATUS_CONFIRMED:
             raise RuntimeError(f"Precheck failed for {tag}: {res['residuals']}")
@@ -727,7 +749,7 @@ def main() -> None:
     gates_path = in_dir / "s3_identifiability_gates.json"
     write_certificate_bundle(all_certs, gates_path)
 
-    for tag, _, cands, mode, min_diff, sid, coord, dpath, ppath, sfilt in gate_specs:
+    for tag, _, _, cands, mode, min_diff, sid, coord, dpath, ppath, sfilt, lspec in gate_specs:
         if mode == "train":
             verify_training_certificate(
                 gates_path,
@@ -740,6 +762,7 @@ def main() -> None:
                 coordinate=coord,
                 gate=tag,
                 suite_filter=sfilt,
+                label_spec=lspec,
             )
         else:
             adm, _, recomp = verify_precheck_certificate(
@@ -754,6 +777,7 @@ def main() -> None:
                 coordinate=coord,
                 gate=tag,
                 suite_filter=sfilt,
+                label_spec=lspec,
             )
             if not isinstance(adm, Checked):
                 raise RuntimeError(format_mismatch(adm))
